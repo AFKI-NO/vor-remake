@@ -1539,342 +1539,345 @@
   <div class="studio">
     <div class="frames-stage">
       <main class="device-frame" aria-label="VÖR Mine jobber">
-      <div class="dynamic-island" aria-hidden="true"></div>
+        <div class="dynamic-island" aria-hidden="true"></div>
 
-      <div class="app-viewport" id="appViewport">
-        <!-- Status Bar (13:58 · 70%) -->
-        <header class="status-bar" aria-hidden="true">
-          <span>13:58</span>
-          <div class="status-icons">
-            <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
-              <rect x="0" y="7" width="3" height="5" rx="1" />
-              <rect x="4.5" y="5" width="3" height="7" rx="1" />
-              <rect x="9" y="2.5" width="3" height="9.5" rx="1" />
-              <rect x="13.5" y="0" width="3" height="12" rx="1" />
-            </svg>
-            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6"
-              stroke-linecap="round">
-              <path d="M1.5 4.2C5.1 1 10.9 1 14.5 4.2" />
-              <path d="M4.2 7C6.4 5.1 9.6 5.1 11.8 7" />
-              <circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none" />
-            </svg>
-            <div class="battery-pill">
-              <div class="battery-body">
-                <div class="battery-fill"></div>
-              </div>
-              <div class="battery-cap"></div>
-            </div>
-          </div>
-        </header>
-
-        <!-- Top Navigation Bar (VÖR + Pull-Down Role Menu + "?" Help Icon) -->
-        <nav class="nav-bar" id="navBar" aria-label="Hovednavigasjon">
-          <div class="brand-group">
-            <span class="brand-wordmark">VÖR</span>
-            <div class="role-pill-wrap">
-              <button class="role-pill" id="roleToggle" type="button" aria-haspopup="menu" aria-expanded="false"
-                aria-label="Velg rolle mellom Kunde og Leverandør">
-                <span id="roleLabel">Kunde</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
-              <div class="ios-context-menu" id="roleMenu" role="menu">
-                <div class="menu-caption">Velg rolle</div>
-                <button type="button" class="menu-item role-opt" data-role="Kunde">
-                  <span class="menu-item-left">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                      <circle cx="12" cy="7" r="4" />
-                    </svg>
-                    <span>Kunde</span>
-                  </span>
-                  <svg class="role-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)"
-                    stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </button>
-                <button type="button" class="menu-item role-opt" data-role="Leverandør">
-                  <span class="menu-item-left">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--label-secondary)"
-                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path
-                        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                    </svg>
-                    <span>Leverandør</span>
-                  </span>
-                  <svg class="role-check" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <span class="nav-collapsed-title" aria-hidden="true">Mine jobber</span>
-
-          <button class="tap-44" id="howBtn" type="button" aria-label="Slik fungerer Vör">
-            <span class="nav-circle-btn">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-                <path d="M12 17h.01" />
+        <div class="app-viewport" id="appViewport">
+          <!-- Status Bar (13:58 · 70%) -->
+          <header class="status-bar" aria-hidden="true">
+            <span>13:58</span>
+            <div class="status-icons">
+              <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+                <rect x="0" y="7" width="3" height="5" rx="1" />
+                <rect x="4.5" y="5" width="3" height="7" rx="1" />
+                <rect x="9" y="2.5" width="3" height="9.5" rx="1" />
+                <rect x="13.5" y="0" width="3" height="12" rx="1" />
               </svg>
-            </span>
-          </button>
-        </nav>
-
-        <!-- Scrollable Jobs Feed -->
-        <div class="scroll-content" id="scrollArea">
-          <!-- iOS Large Title -->
-          <div class="large-title-row">
-            <h1 class="large-title">Mine jobber</h1>
-          </div>
-
-          <!-- Integrated iOS Search Bar -->
-          <div class="search-wrap">
-            <div class="search-field">
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6"
                 stroke-linecap="round">
-                <circle cx="9" cy="9" r="6" />
-                <path d="M13.5 13.5L17.5 17.5" />
+                <path d="M1.5 4.2C5.1 1 10.9 1 14.5 4.2" />
+                <path d="M4.2 7C6.4 5.1 9.6 5.1 11.8 7" />
+                <circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none" />
               </svg>
-              <input class="search-input" id="searchInput" type="search" placeholder="Søk på ref, tittel eller kategori"
-                aria-label="Søk på ref, tittel eller kategori">
-              <button class="search-clear" id="searchClear" type="button" aria-label="Tøm søk">✕</button>
-            </div>
-          </div>
-
-          <!-- Single-Row Fluid Segmented Filter Control -->
-          <div class="segmented-control" id="tabSegment" role="tablist" aria-label="Filtrer jobber etter status">
-            <div class="seg-thumb" id="segThumb"></div>
-            <button class="seg-btn active" type="button" role="tab" data-tab="0" aria-selected="true">Venter
-              (1)</button>
-            <button class="seg-btn" type="button" role="tab" data-tab="1" aria-selected="false">Pågår (0)</button>
-            <button class="seg-btn" type="button" role="tab" data-tab="2" aria-selected="false">Tidligere (4)</button>
-          </div>
-
-          <!-- Dynamic Jobs Container -->
-          <section class="job-feed" id="jobFeed" aria-live="polite"></section>
-        </div>
-
-        <!-- Floating Primary Action CTA — "Film ny jobb" -->
-        <div class="floating-cta-wrap">
-          <button class="film-fab" id="filmJobBtn" type="button">
-            <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2.5" y="6" width="12.5" height="10" rx="2.5" />
-              <path d="M15 9.5l4.5-2.5v8L15 12.5" />
-            </svg>
-            Film ny jobb
-          </button>
-        </div>
-
-        <!-- Native Frosted Bottom iOS Tab Bar -->
-        <nav class="ios-tab-bar" aria-label="Bunnnavigasjon">
-          <button type="button" class="tab-item active" id="tabJobberBtn">
-            <span class="tab-icon-wrap">
-              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="7" width="20" height="14" rx="2.5" />
-                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-                <path d="M2 12h20" />
-              </svg>
-            </span>
-            <span class="tab-lbl">Jobber</span>
-          </button>
-
-          <a href="varsler.html" class="tab-item" id="notifBtn" aria-label="Varsler, 9 pluss uleste">
-            <span class="tab-icon-wrap">
-              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-              </svg>
-              <span class="ios-red-badge" id="notifBadge">8</span>
-            </span>
-            <span class="tab-lbl">Varsler</span>
-          </a>
-
-          <a href="profil.html" class="tab-item" id="menuBtn">
-            <span class="tab-icon-wrap">
-              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-                stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <circle cx="12" cy="9.5" r="2.7" />
-                <path d="M7.2 18.2a5.5 5.5 0 0 1 9.6 0" />
-              </svg>
-            </span>
-            <span class="tab-lbl">Meny</span>
-          </a>
-        </nav>
-
-        <div class="toast" id="toast" role="status" aria-live="polite">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--ios-green)" stroke-width="2.4"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4.5 10.5L8.2 14.2L15.8 6.5" />
-          </svg>
-          <span id="toastText">Oppdatert</span>
-        </div>
-      </div>
-
-      <div class="sheet-scrim" id="sheetScrim"></div>
-
-      <!-- Sheet 1: Video Preview Player -->
-      <div class="sheet" id="videoSheet" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
-        <div class="sheet-grab-area" data-sheet-handle>
-          <div class="sheet-grabber"></div>
-        </div>
-        <div class="sheet-header">
-          <h2 class="sheet-title" id="videoTitle">Din video</h2>
-          <button class="glass-icon-btn" data-close-sheet aria-label="Lukk video">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1"
-              stroke-linecap="round">
-              <path d="M2 2l10 10M12 2L2 12" />
-            </svg>
-          </button>
-        </div>
-        <div class="sheet-body">
-          <div class="player-stage">
-            <img
-              src="data:image/jpeg;base64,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"
-              alt="Video av stikkontakt på vegg">
-            <div class="player-bar">
-              <button id="playPauseBtn" type="button"
-                style="appearance:none;border:none;background:none;color:#fff;cursor:pointer;font-size:14px;padding:0 4px;">⏸</button>
-              <div class="player-track">
-                <div class="player-prog" id="playerProg"></div>
-              </div>
-              <span id="playerTime">0:00 / 0:24</span>
-            </div>
-          </div>
-          <p style="margin:0;font-size:14px;color:var(--label-secondary);line-height:1.45;">
-            <strong style="color:var(--label-primary);">Forberedelse og kontroll</strong> · Autorisert elektriker.
-            Opptaket er delt med potensielle leverandører sammen med AI-estimatet.
-          </p>
-        </div>
-      </div>
-
-      <!-- Sheet 2: Notifications ("Varsler") -->
-      <div class="sheet" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
-        <div class="sheet-grab-area" data-sheet-handle>
-          <div class="sheet-grabber"></div>
-        </div>
-        <div class="sheet-header">
-          <h2 class="sheet-title" id="notifTitle">Varsler</h2>
-          <button id="markReadBtn" type="button"
-            style="appearance:none;border:none;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:600;cursor:pointer;">Marker
-            alle lest</button>
-        </div>
-        <div class="sheet-body" id="notifList">
-          <div class="notif-item"><span class="notif-dot"></span>
-            <div>
-              <div style="font-size:14.5px;font-weight:600;">3 elektrikere vurderer forespørselen din</div>
-              <div style="font-size:13px;color:var(--label-secondary);">Forberedelse og kontroll · 14 min siden</div>
-            </div>
-          </div>
-          <div class="notif-item"><span class="notif-dot"></span>
-            <div>
-              <div style="font-size:14.5px;font-weight:600;">AI-estimatet er klart</div>
-              <div style="font-size:13px;color:var(--label-secondary);">Estimat 1 800–3 200 kr · I dag 13:41</div>
-            </div>
-          </div>
-          <div class="notif-item read"><span class="notif-dot"></span>
-            <div>
-              <div style="font-size:14.5px;font-weight:600;">Jobb fullført — Maling av murvegg</div>
-              <div style="font-size:13px;color:var(--label-secondary);">Kvittering lagret under Tidligere · 19. nov.
+              <div class="battery-pill">
+                <div class="battery-body">
+                  <div class="battery-fill"></div>
+                </div>
+                <div class="battery-cap"></div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
+          </header>
 
-      <!-- Sheet 3: How Vör Works -->
-      <div class="sheet" id="howSheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
-        <div class="sheet-grab-area" data-sheet-handle>
-          <div class="sheet-grabber"></div>
-        </div>
-        <div class="sheet-header">
-          <h2 class="sheet-title" id="howTitle">Slik fungerer Vör</h2>
-          <button class="glass-icon-btn" data-close-sheet aria-label="Lukk">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1"
-              stroke-linecap="round">
-              <path d="M2 2l10 10M12 2L2 12" />
+          <!-- Top Navigation Bar (VÖR + Pull-Down Role Menu + "?" Help Icon) -->
+          <nav class="nav-bar" id="navBar" aria-label="Hovednavigasjon">
+            <div class="brand-group">
+              <span class="brand-wordmark">VÖR</span>
+              <div class="role-pill-wrap">
+                <button class="role-pill" id="roleToggle" type="button" aria-haspopup="menu" aria-expanded="false"
+                  aria-label="Velg rolle mellom Kunde og Leverandør">
+                  <span id="roleLabel">Kunde</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <div class="ios-context-menu" id="roleMenu" role="menu">
+                  <div class="menu-caption">Velg rolle</div>
+                  <button type="button" class="menu-item role-opt" data-role="Kunde">
+                    <span class="menu-item-left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                      <span>Kunde</span>
+                    </span>
+                    <svg class="role-check" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                      stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </button>
+                  <button type="button" class="menu-item role-opt" data-role="Leverandør">
+                    <span class="menu-item-left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--label-secondary)"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                          d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                      </svg>
+                      <span>Leverandør</span>
+                    </span>
+                    <svg class="role-check" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                      stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <span class="nav-collapsed-title" aria-hidden="true">Mine jobber</span>
+
+            <button class="tap-44" id="howBtn" type="button" aria-label="Slik fungerer Vör">
+              <span class="nav-circle-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <path d="M12 17h.01" />
+                </svg>
+              </span>
+            </button>
+          </nav>
+
+          <!-- Scrollable Jobs Feed -->
+          <div class="scroll-content" id="scrollArea">
+            <!-- iOS Large Title -->
+            <div class="large-title-row">
+              <h1 class="large-title">Mine jobber</h1>
+            </div>
+
+            <!-- Integrated iOS Search Bar -->
+            <div class="search-wrap">
+              <div class="search-field">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round">
+                  <circle cx="9" cy="9" r="6" />
+                  <path d="M13.5 13.5L17.5 17.5" />
+                </svg>
+                <input class="search-input" id="searchInput" type="search"
+                  placeholder="Søk på ref, tittel eller kategori" aria-label="Søk på ref, tittel eller kategori">
+                <button class="search-clear" id="searchClear" type="button" aria-label="Tøm søk">✕</button>
+              </div>
+            </div>
+
+            <!-- Single-Row Fluid Segmented Filter Control -->
+            <div class="segmented-control" id="tabSegment" role="tablist" aria-label="Filtrer jobber etter status">
+              <div class="seg-thumb" id="segThumb"></div>
+              <button class="seg-btn active" type="button" role="tab" data-tab="0" aria-selected="true">Venter
+                (1)</button>
+              <button class="seg-btn" type="button" role="tab" data-tab="1" aria-selected="false">Pågår (0)</button>
+              <button class="seg-btn" type="button" role="tab" data-tab="2" aria-selected="false">Tidligere (4)</button>
+            </div>
+
+            <!-- Dynamic Jobs Container -->
+            <section class="job-feed" id="jobFeed" aria-live="polite"></section>
+          </div>
+
+          <!-- Floating Primary Action CTA — "Film ny jobb" -->
+          <div class="floating-cta-wrap">
+            <button class="film-fab" id="filmJobBtn" type="button">
+              <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="6" width="12.5" height="10" rx="2.5" />
+                <path d="M15 9.5l4.5-2.5v8L15 12.5" />
+              </svg>
+              Film ny jobb
+            </button>
+          </div>
+
+          <!-- Native Frosted Bottom iOS Tab Bar -->
+          <nav class="ios-tab-bar" aria-label="Bunnnavigasjon">
+            <button type="button" class="tab-item active" id="tabJobberBtn">
+              <span class="tab-icon-wrap">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2.5" />
+                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                  <path d="M2 12h20" />
+                </svg>
+              </span>
+              <span class="tab-lbl">Jobber</span>
+            </button>
+
+            <a href="varsler.html" class="tab-item" id="notifBtn" aria-label="Varsler, 9 pluss uleste">
+              <span class="tab-icon-wrap">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span class="ios-red-badge" id="notifBadge">8</span>
+              </span>
+              <span class="tab-lbl">Varsler</span>
+            </a>
+
+            <a href="profil.html" class="tab-item" id="menuBtn">
+              <span class="tab-icon-wrap">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="9.5" r="2.7" />
+                  <path d="M7.2 18.2a5.5 5.5 0 0 1 9.6 0" />
+                </svg>
+              </span>
+              <span class="tab-lbl">Profil</span>
+            </a>
+          </nav>
+
+          <div class="toast" id="toast" role="status" aria-live="polite">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--ios-green)" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 10.5L8.2 14.2L15.8 6.5" />
             </svg>
-          </button>
+            <span id="toastText">Oppdatert</span>
+          </div>
         </div>
-        <div class="sheet-body">
-          <div class="step-card"><span class="step-num">1</span>
-            <div>
-              <div style="font-weight:600;font-size:15px;">Film jobben på 20 sekunder</div>
-              <div style="font-size:13px;color:var(--label-secondary);">Vis området og forklar kort hva du trenger hjelp
-                med.</div>
-            </div>
-          </div>
-          <div class="step-card"><span class="step-num">2</span>
-            <div>
-              <div style="font-weight:600;font-size:15px;">Få umiddelbart AI-estimat</div>
-              <div style="font-size:13px;color:var(--label-secondary);">Se forventet pris, arbeidstid og spesifikasjon
-                før du sender.</div>
-            </div>
-          </div>
-          <div class="step-card"><span class="step-num">3</span>
-            <div>
-              <div style="font-weight:600;font-size:15px;">Velg riktig fagperson</div>
-              <div style="font-size:13px;color:var(--label-secondary);">Motta konkrete forslag fra godkjente
-                leverandører i nærheten.</div>
-            </div>
-          </div>
-          <button class="btn-pill btn-primary" id="startFromGuideBtn" type="button">Film ny jobb</button>
-        </div>
-      </div>
 
-      <!-- Sheet 4: Menu -->
-      <div class="sheet" id="menuSheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
-        <div class="sheet-grab-area" data-sheet-handle>
-          <div class="sheet-grabber"></div>
-        </div>
-        <div class="sheet-header">
-          <h2 class="sheet-title" id="menuTitle">Meny</h2>
-          <button class="glass-icon-btn" data-close-sheet aria-label="Lukk">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1"
-              stroke-linecap="round">
-              <path d="M2 2l10 10M12 2L2 12" />
-            </svg>
-          </button>
-        </div>
-        <div class="sheet-body">
-          <button class="step-card" style="width:100%;text-align:left;cursor:pointer;color:inherit;font-family:inherit;"
-            data-menu-action="Min profil">
-            <span class="step-num">👤</span>
-            <div>
-              <div style="font-weight:600;font-size:15px;">Min profil og adresser</div>
-              <div style="font-size:13px;color:var(--label-secondary);">Kundekonto · Oslo</div>
-            </div>
-          </button>
-          <button class="step-card" style="width:100%;text-align:left;cursor:pointer;color:inherit;font-family:inherit;"
-            data-menu-action="Kvitteringer">
-            <span class="step-num">🧾</span>
-            <div>
-              <div style="font-weight:600;font-size:15px;">Betalinger og kvitteringer</div>
-              <div style="font-size:13px;color:var(--label-secondary);">4 tidligere oppdrag</div>
-            </div>
-          </button>
-          <button class="step-card" style="width:100%;text-align:left;cursor:pointer;color:inherit;font-family:inherit;"
-            id="menuHowBtn">
-            <span class="step-num">?</span>
-            <div>
-              <div style="font-weight:600;font-size:15px;">Slik fungerer Vör</div>
-              <div style="font-size:13px;color:var(--label-secondary);">Steg-for-steg veiledning</div>
-            </div>
-          </button>
-        </div>
-      </div>
+        <div class="sheet-scrim" id="sheetScrim"></div>
 
-      <div class="home-indicator" aria-hidden="true"></div>
+        <!-- Sheet 1: Video Preview Player -->
+        <div class="sheet" id="videoSheet" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+          <div class="sheet-grab-area" data-sheet-handle>
+            <div class="sheet-grabber"></div>
+          </div>
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="videoTitle">Din video</h2>
+            <button class="glass-icon-btn" data-close-sheet aria-label="Lukk video">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round">
+                <path d="M2 2l10 10M12 2L2 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="sheet-body">
+            <div class="player-stage">
+              <img
+                src="data:image/jpeg;base64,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"
+                alt="Video av stikkontakt på vegg">
+              <div class="player-bar">
+                <button id="playPauseBtn" type="button"
+                  style="appearance:none;border:none;background:none;color:#fff;cursor:pointer;font-size:14px;padding:0 4px;">⏸</button>
+                <div class="player-track">
+                  <div class="player-prog" id="playerProg"></div>
+                </div>
+                <span id="playerTime">0:00 / 0:24</span>
+              </div>
+            </div>
+            <p style="margin:0;font-size:14px;color:var(--label-secondary);line-height:1.45;">
+              <strong style="color:var(--label-primary);">Forberedelse og kontroll</strong> · Autorisert elektriker.
+              Opptaket er delt med potensielle leverandører sammen med AI-estimatet.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sheet 2: Notifications ("Varsler") -->
+        <div class="sheet" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
+          <div class="sheet-grab-area" data-sheet-handle>
+            <div class="sheet-grabber"></div>
+          </div>
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="notifTitle">Varsler</h2>
+            <button id="markReadBtn" type="button"
+              style="appearance:none;border:none;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:600;cursor:pointer;">Marker
+              alle lest</button>
+          </div>
+          <div class="sheet-body" id="notifList">
+            <div class="notif-item"><span class="notif-dot"></span>
+              <div>
+                <div style="font-size:14.5px;font-weight:600;">3 elektrikere vurderer forespørselen din</div>
+                <div style="font-size:13px;color:var(--label-secondary);">Forberedelse og kontroll · 14 min siden</div>
+              </div>
+            </div>
+            <div class="notif-item"><span class="notif-dot"></span>
+              <div>
+                <div style="font-size:14.5px;font-weight:600;">AI-estimatet er klart</div>
+                <div style="font-size:13px;color:var(--label-secondary);">Estimat 1 800–3 200 kr · I dag 13:41</div>
+              </div>
+            </div>
+            <div class="notif-item read"><span class="notif-dot"></span>
+              <div>
+                <div style="font-size:14.5px;font-weight:600;">Jobb fullført — Maling av murvegg</div>
+                <div style="font-size:13px;color:var(--label-secondary);">Kvittering lagret under Tidligere · 19. nov.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sheet 3: How Vör Works -->
+        <div class="sheet" id="howSheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+          <div class="sheet-grab-area" data-sheet-handle>
+            <div class="sheet-grabber"></div>
+          </div>
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="howTitle">Slik fungerer Vör</h2>
+            <button class="glass-icon-btn" data-close-sheet aria-label="Lukk">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round">
+                <path d="M2 2l10 10M12 2L2 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="sheet-body">
+            <div class="step-card"><span class="step-num">1</span>
+              <div>
+                <div style="font-weight:600;font-size:15px;">Film jobben på 20 sekunder</div>
+                <div style="font-size:13px;color:var(--label-secondary);">Vis området og forklar kort hva du trenger
+                  hjelp
+                  med.</div>
+              </div>
+            </div>
+            <div class="step-card"><span class="step-num">2</span>
+              <div>
+                <div style="font-weight:600;font-size:15px;">Få umiddelbart AI-estimat</div>
+                <div style="font-size:13px;color:var(--label-secondary);">Se forventet pris, arbeidstid og spesifikasjon
+                  før du sender.</div>
+              </div>
+            </div>
+            <div class="step-card"><span class="step-num">3</span>
+              <div>
+                <div style="font-weight:600;font-size:15px;">Velg riktig fagperson</div>
+                <div style="font-size:13px;color:var(--label-secondary);">Motta konkrete forslag fra godkjente
+                  leverandører i nærheten.</div>
+              </div>
+            </div>
+            <button class="btn-pill btn-primary" id="startFromGuideBtn" type="button">Film ny jobb</button>
+          </div>
+        </div>
+
+        <!-- Sheet 4: Menu -->
+        <div class="sheet" id="menuSheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+          <div class="sheet-grab-area" data-sheet-handle>
+            <div class="sheet-grabber"></div>
+          </div>
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="menuTitle">Meny</h2>
+            <button class="glass-icon-btn" data-close-sheet aria-label="Lukk">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round">
+                <path d="M2 2l10 10M12 2L2 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="sheet-body">
+            <button class="step-card"
+              style="width:100%;text-align:left;cursor:pointer;color:inherit;font-family:inherit;"
+              data-menu-action="Min profil">
+              <span class="step-num">👤</span>
+              <div>
+                <div style="font-weight:600;font-size:15px;">Min profil og adresser</div>
+                <div style="font-size:13px;color:var(--label-secondary);">Kundekonto · Oslo</div>
+              </div>
+            </button>
+            <button class="step-card"
+              style="width:100%;text-align:left;cursor:pointer;color:inherit;font-family:inherit;"
+              data-menu-action="Kvitteringer">
+              <span class="step-num">🧾</span>
+              <div>
+                <div style="font-weight:600;font-size:15px;">Betalinger og kvitteringer</div>
+                <div style="font-size:13px;color:var(--label-secondary);">4 tidligere oppdrag</div>
+              </div>
+            </button>
+            <button class="step-card"
+              style="width:100%;text-align:left;cursor:pointer;color:inherit;font-family:inherit;" id="menuHowBtn">
+              <span class="step-num">?</span>
+              <div>
+                <div style="font-weight:600;font-size:15px;">Slik fungerer Vör</div>
+                <div style="font-size:13px;color:var(--label-secondary);">Steg-for-steg veiledning</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="home-indicator" aria-hidden="true"></div>
       </main>
 
       <main class="device-frame reference-frame" aria-label="Original skjermbilde IMG_4507">
