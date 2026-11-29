@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="no" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>VÖR — Ditt estimat (IMG_4508)</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+
+      --studio-bg: #08080D;
+      --studio-glow: radial-gradient(circle at 50% 0%, rgba(132, 114, 255, 0.16), transparent 62%);
+      --bezel-bg: #18181D;
+      --bezel-border: rgba(255, 255, 255, 0.14);
+
+      --bg-canvas: #0E0D16;
+      --bg-grouped: #1A1927;
+      --bg-elevated: #242336;
+      --bg-elevated-press: #2E2D45;
+      --bg-chrome: rgba(16, 15, 25, 0.76);
+      --bg-glass-btn: rgba(255, 255, 255, 0.09);
+      --bg-glass-btn-press: rgba(255, 255, 255, 0.17);
+      --bg-sheet: #191826;
+      --scrim: rgba(4, 4, 10, 0.56);
+
+      --separator: rgba(255, 255, 255, 0.09);
+      --rim-light: rgba(255, 255, 255, 0.14);
+      --card-border: rgba(255, 255, 255, 0.08);
+
+      --label-primary: #F5F5F7;
+      --label-secondary: rgba(235, 235, 245, 0.65);
+      --label-tertiary: rgba(235, 235, 245, 0.40);
+
+      --accent: #B4A5FF;
+      --accent-fill: #8472FF;
+      --accent-soft: rgba(180, 165, 255, 0.15);
+      --hero-glow: radial-gradient(120% 80% at 50% 0%, rgba(132, 114, 255, 0.20), rgba(132, 114, 255, 0.02) 60%, transparent 100%);
+      --cta-bg: #F5F5F7;
+      --cta-text: #0E0D16;
+      --cta-press: #DCDCE4;
+      --seg-bg: rgba(255, 255, 255, 0.07);
+      --seg-thumb: #312F47;
+      --seg-thumb-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 0.5px 0 rgba(255, 255, 255, 0.22);
+
+      --ios-green: #30D158;
+      --ios-green-soft: rgba(48, 209, 88, 0.15);
+      --ios-amber: #FF9F0A;
+      --ios-amber-soft: rgba(255, 159, 10, 0.14);
+      --ios-red: #FF453A;
+      --switch-off: rgba(120, 120, 128, 0.36);
+
+      --radius-card: 22px;
+      --radius-tile: 16px;
+      --radius-pill: 999px;
+      --chrome-blur: blur(28px) saturate(190%);
+    }
+
+    [data-theme="light"] {
+      --studio-bg: #E7E7EE;
+      --studio-glow: radial-gradient(circle at 50% 0%, rgba(91, 70, 232, 0.10), transparent 60%);
+      --bezel-bg: #1D1D22;
+      --bezel-border: rgba(0, 0, 0, 0.18);
+
+      --bg-canvas: #F2F2F7;
+      --bg-grouped: #FFFFFF;
+      --bg-elevated: #F4F4F9;
+      --bg-elevated-press: #E6E6EE;
+      --bg-chrome: rgba(242, 242, 247, 0.80);
+      --bg-glass-btn: rgba(120, 120, 128, 0.12);
+      --bg-glass-btn-press: rgba(120, 120, 128, 0.22);
+      --bg-sheet: #F8F8FB;
+      --scrim: rgba(0, 0, 0, 0.32);
+
+      --separator: rgba(60, 60, 67, 0.11);
+      --rim-light: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(60, 60, 67, 0.08);
+
+      --label-primary: #1C1C1E;
+      --label-secondary: rgba(60, 60, 67, 0.66);
+      --label-tertiary: rgba(60, 60, 67, 0.40);
+
+      --accent: #5B46E8;
+      --accent-fill: #5B46E8;
+      --accent-soft: rgba(91, 70, 232, 0.11);
+      --hero-glow: radial-gradient(120% 80% at 50% 0%, rgba(91, 70, 232, 0.10), transparent 72%);
+      --cta-bg: #1C1C1E;
+      --cta-text: #FFFFFF;
+      --cta-press: #3A3A3C;
+      --seg-bg: rgba(118, 118, 128, 0.12);
+      --seg-thumb: #FFFFFF;
+      --seg-thumb-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+      --ios-green: #248A3D;
+      --ios-green-soft: rgba(36, 138, 61, 0.12);
+      --ios-amber: #C97A00;
+      --ios-amber-soft: rgba(201, 122, 0, 0.12);
+      --switch-off: rgba(120, 120, 128, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--label-primary);
+      background: var(--studio-bg);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 280ms ease, color 280ms ease;
+      overscroll-behavior: none;
+    }
+
+    .studio {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 24px 28px;
+      background-image: var(--studio-glow);
+      gap: 20px;
+    }
+
+    .frames-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 52px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .device-frame {
+      position: relative;
+      width: 393px;
+      height: 852px;
+      max-height: calc(100dvh - 88px);
+      background: var(--bg-canvas);
+      border-radius: 50px;
+      box-shadow: 0 0 0 9px var(--bezel-bg), 0 0 0 10.5px var(--bezel-border), 0 34px 90px rgba(0, 0, 0, 0.52);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      isolation: isolate;
+      transition: background-color 280ms ease;
+    }
+
+    .reference-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      border-radius: inherit;
+      background: #2C293B;
+      scrollbar-width: none;
+    }
+
+    .reference-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .reference-screenshot {
+      width: 100%;
+      min-height: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 34px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .home-indicator {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--label-primary);
+      opacity: 0.32;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .studio-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bg-chrome);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--label-secondary);
+    }
+
+    .studio-bar .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--label-tertiary);
+    }
+
+    .theme-toggle {
+      appearance: none;
+      border: none;
+      background: var(--bg-glass-btn);
+      color: var(--label-primary);
+      font: inherit;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 500px) {
+      .studio {
+        padding: 0;
+        display: block;
+        height: 100dvh;
+      }
+
+      .frames-stage {
+        display: block;
+      }
+
+      .device-frame {
+        width: 100%;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .device-frame.reference-frame {
+        display: none;
+      }
+
+      .dynamic-island,
+      .status-bar,
+      .home-indicator,
+      .studio-bar {
+        display: none;
+      }
+
+      .nav-bar {
+        padding-top: max(12px, env(safe-area-inset-top));
+      }
+
+      .bottom-dock {
+        padding-bottom: max(18px, env(safe-area-inset-bottom));
+      }
+    }
+
+    .app-viewport {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      transform-origin: center top;
+      will-change: transform;
+    }
+
+    /* Status Bar (14:02 · 68%) */
+    .status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      padding: 15px 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      pointer-events: none;
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .battery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .battery-body {
+      width: 24px;
+      height: 12px;
+      border-radius: 3.5px;
+      border: 1.2px solid currentColor;
+      padding: 1.5px;
+      display: flex;
+    }
+
+    .battery-fill {
+      height: 100%;
+      width: 68%;
+      border-radius: 1.5px;
+      background: currentColor;
+    }
+
+    .battery-cap {
+      width: 1.5px;
+      height: 4px;
+      border-radius: 0 1px 1px 0;
+      background: currentColor;
+      opacity: 0.6;
+    }
+
+    /* Translucent Frosted Navigation Bar with Contextual Live Price on Scroll */
+    .nav-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 54px 16px 12px;
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      align-items: center;
+      z-index: 40;
+      background: var(--bg-chrome);
+      backdrop-filter: var(--chrome-blur);
+      -webkit-backdrop-filter: var(--chrome-blur);
+    }
+
+    .nav-bar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -18px;
+      height: 18px;
+      background: linear-gradient(to bottom, var(--bg-chrome), transparent);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .nav-bar.scrolled::after {
+      opacity: 1;
+    }
+
+    .nav-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .nav-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .nav-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 220ms ease, opacity 180ms ease;
+    }
+
+    .nav-bar.scrolled .nav-sub {
+      max-height: 18px;
+      opacity: 1;
+      margin-top: 1px;
+    }
+
+    .glass-circle-btn {
+      appearance: none;
+      border: none;
+      text-decoration: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-glass-btn);
+      box-shadow: inset 0 0.5px 0 var(--rim-light);
+      color: var(--label-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 100ms ease-out, background-color 140ms ease;
+    }
+
+    .glass-circle-btn:active {
+      transform: scale(0.92);
+      background: var(--bg-glass-btn-press);
+    }
+
+    /* Full Scrollable Estimate Canvas */
+    .scroll-content {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 112px 16px 142px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scrollbar-width: none;
+    }
+
+    .scroll-content::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Hero AI Estimate Card */
+    .hero-card {
+      background: var(--bg-grouped);
+      background-image: var(--hero-glow);
+      border-radius: var(--radius-card);
+      border: 0.5px solid var(--card-border);
+      box-shadow: inset 0 0.5px 0 var(--rim-light);
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: background-color 280ms ease;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .ai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 0.5px solid rgba(180, 165, 255, 0.24);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-heading {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.024em;
+      line-height: 1.15;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1.34fr 0.86fr;
+      gap: 10px;
+    }
+
+    .metric-tile {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-tile);
+      border: 0.5px solid var(--card-border);
+      box-shadow: inset 0 0.5px 0 var(--rim-light);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--label-secondary);
+    }
+
+    .metric-value {
+      font-size: 19.5px;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--label-primary);
+      transition: opacity 160ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .metric-value.updating {
+      opacity: 0.35;
+      transform: translateY(-2px);
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--label-tertiary);
+    }
+
+    .disclaimer-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--label-secondary);
+    }
+
+    .hairline {
+      height: 0.5px;
+      background: var(--separator);
+    }
+
+    .scope-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scope-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--label-secondary);
+    }
+
+    .scope-text {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      letter-spacing: -0.004em;
+      color: var(--label-primary);
+    }
+
+    /* Sections & Inset Cards */
+    .section-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-label {
+      margin: 0;
+      padding: 0 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--label-secondary);
+    }
+
+    .inset-card {
+      background: var(--bg-grouped);
+      border-radius: var(--radius-card);
+      border: 0.5px solid var(--card-border);
+      box-shadow: inset 0 0.5px 0 var(--rim-light);
+      overflow: hidden;
+      transition: background-color 280ms ease;
+    }
+
+    /* Assumptions Checklist */
+    .assumption-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      transition: opacity 200ms ease;
+    }
+
+    .assumption-item.dimmed {
+      opacity: 0.45;
+    }
+
+    .assumption-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .assumption-text {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: var(--label-primary);
+    }
+
+    .row-divider {
+      height: 0.5px;
+      background: var(--separator);
+      margin-left: 50px;
+    }
+
+    .row-divider.full {
+      margin-left: 16px;
+    }
+
+    /* Fluid Segmented Control */
+    .tier-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .segmented-control {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 3px;
+      border-radius: 13px;
+      background: var(--seg-bg);
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .seg-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 3);
+      border-radius: 10px;
+      background: var(--seg-thumb);
+      box-shadow: var(--seg-thumb-shadow);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 2;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--label-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 180ms ease;
+    }
+
+    .seg-btn.active {
+      color: var(--label-primary);
+    }
+
+    .tier-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      gap: 8px;
+    }
+
+    .tier-desc {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--label-secondary);
+    }
+
+    .area-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Materials Toggle & Spec Accordion */
+    .option-row,
+    .spec-row {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 120ms ease;
+    }
+
+    .option-row:active,
+    .spec-row:active {
+      background: var(--bg-elevated-press);
+    }
+
+    .option-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .option-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .option-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--label-primary);
+    }
+
+    .option-sub {
+      font-size: 13px;
+      color: var(--label-secondary);
+      line-height: 1.35;
+    }
+
+    .savings-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--bg-elevated);
+      color: var(--label-secondary);
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .savings-pill.active {
+      background: var(--ios-green-soft);
+      color: var(--ios-green);
+    }
+
+    .ios-switch {
+      position: relative;
+      width: 51px;
+      height: 31px;
+      border-radius: 999px;
+      background: var(--switch-off);
+      flex-shrink: 0;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ios-switch[aria-checked="true"] {
+      background: var(--ios-green);
+    }
+
+    .ios-switch-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), 0 1px 1px rgba(0, 0, 0, 0.12);
+      will-change: transform;
+      transition: transform 260ms cubic-bezier(0.25, 1.15, 0.4, 1);
+    }
+
+    .ios-switch[aria-checked="true"] .ios-switch-knob {
+      transform: translateX(20px);
+    }
+
+    .row-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .spec-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .chevron {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chevron.open {
+      transform: rotate(180deg);
+    }
+
+    .drawer-clip {
+      overflow: hidden;
+      height: 0;
+    }
+
+    .spec-details {
+      padding: 4px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spec-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 13.5px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+    }
+
+    .spec-line span {
+      color: var(--label-secondary);
+    }
+
+    .spec-line strong {
+      color: var(--label-primary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .loc-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ios-amber);
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--ios-amber-soft);
+      flex-shrink: 0;
+    }
+
+    .loc-status-pill.set {
+      color: var(--ios-green);
+      background: var(--ios-green-soft);
+    }
+
+    /* Expiry & Privacy Card */
+    .trust-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .countdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .countdown-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .countdown-clock {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-sub {
+      font-size: 12px;
+      color: var(--label-secondary);
+    }
+
+    .privacy-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--bg-elevated);
+    }
+
+    .privacy-icon {
+      color: var(--ios-green);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .privacy-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.42;
+      color: var(--label-secondary);
+    }
+
+    .privacy-text strong {
+      color: var(--label-primary);
+      font-weight: 600;
+    }
+
+    /* Translucent Floating Bottom CTA Dock */
+    .bottom-dock {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 16px 30px;
+      background: var(--bg-chrome);
+      backdrop-filter: var(--chrome-blur);
+      -webkit-backdrop-filter: var(--chrome-blur);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 40;
+    }
+
+    .bottom-dock::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -24px;
+      height: 24px;
+      background: linear-gradient(to top, var(--bg-chrome), transparent);
+      pointer-events: none;
+    }
+
+    .dock-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--label-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dock-meta strong {
+      color: var(--label-primary);
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .btn-pill {
+      appearance: none;
+      border: none;
+      width: 100%;
+      height: 52px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: -0.012em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 100ms ease-out, background-color 140ms ease;
+    }
+
+    .btn-pill:active {
+      transform: scale(0.975);
+    }
+
+    .btn-primary {
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-primary:active {
+      background: var(--cta-press);
+    }
+
+    .btn-secondary {
+      background: var(--bg-glass-btn);
+      color: var(--label-primary);
+      box-shadow: inset 0 0.5px 0 var(--rim-light);
+    }
+
+    /* Interruptible Sheets */
+    .sheet-scrim {
+      position: absolute;
+      inset: 0;
+      background: var(--scrim);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 48;
+    }
+
+    .sheet-scrim.active {
+      pointer-events: auto;
+    }
+
+    .sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg-sheet);
+      border-radius: 28px 28px 0 0;
+      border-top: 0.5px solid var(--rim-light);
+      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.45);
+      z-index: 52;
+      transform: translateY(105%);
+      will-change: transform;
+      display: flex;
+      flex-direction: column;
+      touch-action: none;
+    }
+
+    .sheet-grab-area {
+      padding: 10px 0 8px;
+      display: flex;
+      justify-content: center;
+      cursor: grab;
+    }
+
+    .sheet-grabber {
+      width: 38px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--label-tertiary);
+      opacity: 0.7;
+    }
+
+    .sheet-header {
+      padding: 4px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sheet-body {
+      padding: 0 18px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sheet-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 13px;
+      border: 1px solid var(--card-border);
+      background: var(--bg-elevated);
+      color: var(--label-primary);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .sheet-input:focus {
+      border-color: var(--accent);
+    }
+
+    .loc-option {
+      appearance: none;
+      border: 0.5px solid var(--card-border);
+      background: var(--bg-grouped);
+      color: var(--label-primary);
+      font-family: inherit;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 100ms ease-out;
+    }
+
+    .loc-option:active {
+      transform: scale(0.98);
+    }
+
+    .summary-box {
+      background: var(--bg-grouped);
+      border-radius: 16px;
+      border: 0.5px solid var(--card-border);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--label-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-row strong {
+      color: var(--label-primary);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: absolute;
+      top: 108px;
+      left: 50%;
+      transform: translate(-50%, -18px) scale(0.94);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(28, 28, 38, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 0.5px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 58;
+      transition: opacity 220ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+
+      .sheet {
+        transition: opacity 180ms ease !important;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+
+      .nav-bar,
+      .bottom-dock,
+      .studio-bar,
+      .toast {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: var(--bg-grouped) !important;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+
+      .hero-card,
+      .inset-card,
+      .metric-tile {
+        border: 1.5px solid var(--label-secondary) !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="studio">
+    <div class="frames-stage">
+      <main class="device-frame" aria-label="VÖR Ditt estimat">
+        <div class="dynamic-island" aria-hidden="true"></div>
+
+        <div class="app-viewport" id="appViewport">
+          <!-- Status Bar (14:02 · 68%) -->
+          <header class="status-bar" aria-hidden="true">
+            <span>14:02</span>
+            <div class="status-icons">
+              <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+                <rect x="0" y="7" width="3" height="5" rx="1" />
+                <rect x="4.5" y="5" width="3" height="7" rx="1" />
+                <rect x="9" y="2.5" width="3" height="9.5" rx="1" />
+                <rect x="13.5" y="0" width="3" height="12" rx="1" />
+              </svg>
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round">
+                <path d="M1.5 4.2C5.1 1 10.9 1 14.5 4.2" />
+                <path d="M4.2 7C6.4 5.1 9.6 5.1 11.8 7" />
+                <circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none" />
+              </svg>
+              <div class="battery-pill">
+                <div class="battery-body">
+                  <div class="battery-fill"></div>
+                </div>
+                <div class="battery-cap"></div>
+              </div>
+            </div>
+          </header>
+
+          <!-- Frosted Translucent Navigation Bar -->
+          <nav class="nav-bar" id="navBar" aria-label="Navigasjon">
+            <a href="index.html" class="glass-circle-btn" id="backBtn" aria-label="Tilbake">
+              <svg width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 1.5L1.5 9L8.5 16.5" />
+              </svg>
+            </a>
+            <div class="nav-center">
+              <h1 class="nav-title">Ditt estimat</h1>
+              <span class="nav-sub" id="navPriceSub">3 500–6 500 kr · 1 dag</span>
+            </div>
+            <button class="glass-circle-btn" id="infoBtn" aria-label="Om AI-estimat">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="10" r="8" />
+                <path d="M10 9v4.5M10 6.2h.01" />
+              </svg>
+            </button>
+          </nav>
+
+          <!-- Complete Scrollable Estimate Document -->
+          <div class="scroll-content" id="scrollArea">
+
+            <!-- 1. Hero AI Estimate Card -->
+            <section class="hero-card" aria-label="Pris- og tidsestimat">
+              <div class="hero-top">
+                <h2 class="hero-heading">Ditt estimat</h2>
+              </div>
+
+              <div class="metric-grid">
+                <div class="metric-tile">
+                  <span class="metric-label">Pris</span>
+                  <span class="metric-value" id="heroPrice">3 500–6 500 kr</span>
+                  <span class="metric-sub">inkl. mva</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">Arbeidstid</span>
+                  <span class="metric-value" id="heroDuration">1 dag</span>
+                  <span class="metric-sub" id="heroHours">ca. 6–8 timer</span>
+                </div>
+              </div>
+
+              <div class="disclaimer-row">
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                  aria-hidden="true">
+                  <circle cx="10" cy="10" r="8" />
+                  <path d="M10 9v4M10 6.5h.01" stroke-linecap="round" />
+                </svg>
+                <span>AI-estimat — ikke et bindende tilbud</span>
+              </div>
+
+              <div class="hairline"></div>
+
+              <div class="scope-block">
+                <span class="scope-label">Beskrivelse av arbeidet</span>
+                <p class="scope-text">
+                  Kunden ønsker å male en murvegg/forblendet steinvegg på ca. 9 kvadratmeter. Arbeidet inkluderer
+                  grunning
+                  og to strøk med hvit maling tilpasset mur og stein.
+                </p>
+              </div>
+            </section>
+
+            <!-- 2. Assumptions Section -->
+            <section class="section-group" aria-label="Estimatet forutsetter">
+              <h3 class="section-label">Estimatet forutsetter</h3>
+              <div class="inset-card">
+                <div class="assumption-item">
+                  <span class="assumption-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16"
+                      fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M3.2 8.4L6.4 11.6L13 5" />
+                    </svg></span>
+                  <span class="assumption-text">Veggflaten er tørr og fri for fuktproblemer.</span>
+                </div>
+                <div class="row-divider"></div>
+                <div class="assumption-item">
+                  <span class="assumption-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16"
+                      fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M3.2 8.4L6.4 11.6L13 5" />
+                    </svg></span>
+                  <span class="assumption-text">Overflaten har god mekanisk heft uten løse steiner.</span>
+                </div>
+                <div class="row-divider"></div>
+                <div class="assumption-item">
+                  <span class="assumption-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16"
+                      fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M3.2 8.4L6.4 11.6L13 5" />
+                    </svg></span>
+                  <span class="assumption-text">Normal takhøyde og enkel tilkomst for malearbeid.</span>
+                </div>
+                <div class="row-divider"></div>
+                <div class="assumption-item" id="materialsAssumption">
+                  <span class="assumption-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16"
+                      fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M3.2 8.4L6.4 11.6L13 5" />
+                    </svg></span>
+                  <span class="assumption-text" id="materialsAssumptionText">Maling og forbruksmateriell er inkludert i
+                    prisen.</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. Quality Tier Selector & Estimated Area -->
+            <section class="section-group" aria-label="Velg kvalitetsnivå">
+              <h3 class="section-label">Kvalitetsnivå</h3>
+              <div class="inset-card tier-card">
+                <div class="segmented-control" id="tierSegment" role="tablist" aria-label="Kvalitetsnivå">
+                  <div class="seg-thumb" id="segThumb"></div>
+                  <button class="seg-btn" type="button" role="tab" data-index="0"
+                    aria-selected="false">Budsjett</button>
+                  <button class="seg-btn active" type="button" role="tab" data-index="1"
+                    aria-selected="true">Normalt</button>
+                  <button class="seg-btn" type="button" role="tab" data-index="2" aria-selected="false">Premium</button>
+                </div>
+                <div class="tier-meta">
+                  <span class="tier-desc" id="tierDesc">Kvalitets mur- og sperremaling</span>
+                  <span class="area-chip">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2.5 13.5L13.5 13.5L2.5 2.5Z" />
+                    </svg>
+                    Estimert areal: ca. 9 m²
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. Materials Toggle & Expandable Specification (Zero Truncation!) -->
+            <section class="section-group" aria-label="Tilvalg og spesifikasjon">
+              <h3 class="section-label">Tilvalg og spesifikasjon</h3>
+              <div class="inset-card">
+                <div class="option-row" id="materialsRow">
+                  <div class="option-body">
+                    <div class="option-title-line">
+                      <span class="option-title">Jeg har alle materialer</span>
+                      <span class="savings-pill" id="savingsPill">−1 250 NOK</span>
+                    </div>
+                    <span class="option-sub">Maling, grunning og forbruksmateriell</span>
+                  </div>
+                  <button class="ios-switch" id="materialsSwitch" type="button" role="switch" aria-checked="false"
+                    aria-label="Jeg har alle materialer, trekk fra 1250 NOK">
+                    <span class="ios-switch-knob"></span>
+                  </button>
+                </div>
+
+                <div class="row-divider full"></div>
+
+                <button class="spec-row" id="specToggle" type="button" aria-expanded="false" aria-controls="specDrawer">
+                  <span class="row-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path
+                        d="M6 3.5h6.5L16.5 7.5V16.5a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5v-11.5A1.5 1.5 0 0 1 6 3.5z" />
+                      <path d="M7.5 10.5h5M7.5 13.5h3.5" />
+                    </svg>
+                  </span>
+                  <span class="option-body">
+                    <span class="option-title">Forklaring</span>
+                    <span class="option-sub">Les detaljert spesifikasjon av utregningen</span>
+                  </span>
+                  <span class="spec-action">
+                    <span id="specActionText">Åpne</span>
+                    <svg class="chevron" id="specChevron" width="12" height="8" viewBox="0 0 12 8" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1.5 1.5L6 6L10.5 1.5" />
+                    </svg>
+                  </span>
+                </button>
+
+                <div class="drawer-clip" id="specDrawer">
+                  <div class="spec-details" id="specDetails">
+                    <div class="spec-line"><span>Areal &amp; underlag</span><strong>ca. 9 m² mur-/steinvegg</strong>
+                    </div>
+                    <div class="spec-line"><span>Grunning</span><strong>1 strøk mur- og sperregrunning</strong></div>
+                    <div class="spec-line"><span>Toppstrøk</span><strong id="specPaint">2 strøk kvalitets mur- og
+                        sperremaling</strong></div>
+                    <div class="spec-line"><span>Materialer</span><strong id="specMaterials">Inkludert (ca. 1 250
+                        kr)</strong></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5. Location -->
+            <section class="section-group" aria-label="Sted">
+              <h3 class="section-label">Sted</h3>
+              <div class="inset-card">
+                <button class="spec-row" id="locationRow" type="button">
+                  <span class="row-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10 17.5s6-4.7 6-9.5a6 6 0 1 0-12 0c0 4.8 6 9.5 6 9.5z" />
+                      <circle cx="10" cy="8" r="2.2" />
+                    </svg>
+                  </span>
+                  <span class="option-body">
+                    <span class="option-title" id="locTitle">Ukjent sted</span>
+                    <span class="option-sub" id="locSub">Legg til adresse for lokale leverandører</span>
+                  </span>
+                  <span class="loc-status-pill" id="locPill">Legg til ›</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- 6. Expiry & Privacy Assurance -->
+            <section class="section-group" aria-label="Gyldighet og personvern">
+              <h3 class="section-label">Gyldighet og personvern</h3>
+              <div class="inset-card trust-card">
+                <div class="countdown-row">
+                  <div class="countdown-left">
+                    <span class="row-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round">
+                        <circle cx="10" cy="10" r="7.5" />
+                        <path d="M10 6v4.2l2.8 1.6" />
+                      </svg>
+                    </span>
+                    <div>
+                      <div style="font-size:12px;color:var(--label-secondary);font-weight:500;">Tid igjen</div>
+                      <div class="countdown-clock" id="countdownClock">23:58:09</div>
+                    </div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="countdown-sub">Lagret til</div>
+                    <div style="font-size:12.5px;font-weight:600;">29. nov. 2026, 14:01</div>
+                  </div>
+                </div>
+
+                <div class="privacy-row">
+                  <svg class="privacy-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 2.5l6.5 2.5v4.6c0 4.2-2.7 7.2-6.5 8.4-3.8-1.2-6.5-4.2-6.5-8.4V5L10 2.5z" />
+                    <path d="M7.3 10.2l1.8 1.8 3.6-3.8" />
+                  </svg>
+                  <p class="privacy-text">
+                    <strong>Privat utkast.</strong> Ingen leverandører har sett denne forespørselen eller blitt
+                    kontaktet
+                    om den ennå.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Translucent Floating Bottom CTA Dock -->
+          <footer class="bottom-dock">
+            <div class="dock-meta">
+              <span id="dockTierLabel">Normalt · Inkl. materialer</span>
+              <strong id="dockPriceLabel">3 500–6 500 kr</strong>
+            </div>
+            <button class="btn-pill btn-primary" id="findProvidersBtn" type="button">
+              Finn leverandører
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </button>
+          </footer>
+
+          <div class="toast" id="toast" role="status" aria-live="polite">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--ios-green)" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 10.5L8.2 14.2L15.8 6.5" />
+            </svg>
+            <span id="toastText">Forespørsel sendt</span>
+          </div>
+        </div>
+
+        <div class="sheet-scrim" id="sheetScrim"></div>
+
+        <!-- Sheet 1: Location -->
+        <div class="sheet" id="locationSheet" role="dialog" aria-modal="true" aria-labelledby="locSheetTitle">
+          <div class="sheet-grab-area" data-sheet-handle>
+            <div class="sheet-grabber"></div>
+          </div>
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="locSheetTitle">Velg sted for oppdraget</h2>
+            <button class="glass-circle-btn" data-close-sheet aria-label="Lukk">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round">
+                <path d="M2 2l10 10M12 2L2 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="sheet-body">
+            <input class="sheet-input" id="locInput" type="text" placeholder="Søk etter adresse eller postnummer...">
+            <button class="loc-option" type="button" data-loc="Storgata 14B, 0184 Oslo">
+              <span class="row-icon" style="background:rgba(10,132,255,0.16);color:#0A84FF;">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M1.5 7.4L14.5 1.5L8.6 14.5L7.4 8.6L1.5 7.4Z" />
+                </svg>
+              </span>
+              <span class="option-body">
+                <span class="option-title">Bruk min nåværende posisjon</span>
+                <span class="option-sub">Storgata 14B, 0184 Oslo</span>
+              </span>
+            </button>
+            <button class="loc-option" type="button" data-loc="Rud, 1351 Bærum">
+              <span class="row-icon">📍</span>
+              <span class="option-body">
+                <span class="option-title">Rud, 1351 Bærum</span>
+                <span class="option-sub">Lagret profiladresse</span>
+              </span>
+            </button>
+            <button class="btn-pill btn-primary" id="saveLocBtn" type="button">Bekreft sted</button>
+          </div>
+        </div>
+
+        <!-- Sheet 2: Confirm Find Providers -->
+        <div class="sheet" id="publishSheet" role="dialog" aria-modal="true" aria-labelledby="publishTitle">
+          <div class="sheet-grab-area" data-sheet-handle>
+            <div class="sheet-grabber"></div>
+          </div>
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="publishTitle">Klar til å finne leverandører?</h2>
+            <button class="glass-circle-btn" data-close-sheet aria-label="Lukk">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round">
+                <path d="M2 2l10 10M12 2L2 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="sheet-body">
+            <p style="margin:0;font-size:14.5px;color:var(--label-secondary);line-height:1.45;">
+              Forespørselen sendes til kvalitetssikrede malere i ditt område. Du velger fritt om du vil godta et tilbud.
+            </p>
+            <div class="summary-box">
+              <div class="summary-row"><span>Valgt nivå</span><strong id="sheetTier">Normalt</strong></div>
+              <div class="summary-row"><span>Estimert pris</span><strong id="sheetPrice">3 500–6 500 kr</strong></div>
+              <div class="summary-row"><span>Materialer</span><strong id="sheetMat">Inkludert</strong></div>
+              <div class="summary-row"><span>Sted</span><strong id="sheetLoc">Ukjent sted</strong></div>
+            </div>
+            <button class="btn-pill btn-primary" id="confirmPublishBtn" type="button">Send forespørsel</button>
+            <button class="btn-pill btn-secondary" data-close-sheet type="button">Ikke ennå</button>
+          </div>
+        </div>
+
+        <!-- Sheet 3: About AI Estimate -->
+        <div class="sheet" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+          <div class="sheet-grab-area" data-sheet-handle>
+            <div class="sheet-grabber"></div>
+          </div>
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="infoTitle">Slik beregnes AI-estimatet</h2>
+            <button class="glass-circle-btn" data-close-sheet aria-label="Lukk">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round">
+                <path d="M2 2l10 10M12 2L2 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="sheet-body">
+            <p style="margin:0;font-size:14.5px;color:var(--label-secondary);line-height:1.5;">
+              VÖR analyserer videoen din for å anslå areal, overflate og nødvendig forarbeid basert på erfaringspriser
+              fra
+              norske håndverkere. Endelig pris avtales alltid direkte med valgt leverandør før arbeidet starter.
+            </p>
+            <button class="btn-pill btn-primary" data-close-sheet type="button">Forstått</button>
+          </div>
+        </div>
+
+        <div class="home-indicator" aria-hidden="true"></div>
+      </main>
+
+      <main class="device-frame reference-frame" aria-label="Original skjermbilde IMG_4508">
+        <div class="dynamic-island" aria-hidden="true"></div>
+        <div class="reference-viewport">
+          <img class="reference-screenshot" src="IMG_4508.png" alt="Original skjermbilde av Ditt estimat (IMG_4508)">
+        </div>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </main>
+    </div>
+
+    <div class="studio-bar" aria-label="Visningskontroller">
+      <span>IMG_4508 · Ditt estimat</span>
+      <span class="dot"></span>
+      <span>Tilpass kvalitet, materialer, spesifikasjon &amp; sted</span>
+      <span class="dot"></span>
+      <button class="theme-toggle" id="themeToggle" type="button">☀︎ Lys</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const project = (v, d = 0.998) => (v / 1000) * d / (1 - d);
+      const rubberband = (x, dim, c = 0.55) => x === 0 ? 0 : (x * dim * c) / (dim + c * Math.abs(x));
+      const fmt = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+      class AppleSpring {
+        constructor(val, { dampingRatio = 1.0, response = 0.36, onUpdate, onRest } = {}) {
+          this.value = val; this.target = val; this.velocity = 0;
+          this.dampingRatio = dampingRatio; this.response = response;
+          this.onUpdate = onUpdate || (() => { }); this.onRest = onRest || (() => { });
+          this.rafId = null; this.lastTime = 0;
+        }
+        setImmediate(val) { this.stop(); this.value = val; this.target = val; this.velocity = 0; this.onUpdate(val); }
+        animateTo(target, { velocity = null, dampingRatio, response } = {}) {
+          this.target = target;
+          if (velocity !== null) this.velocity = velocity;
+          if (dampingRatio !== undefined) this.dampingRatio = dampingRatio;
+          if (response !== undefined) this.response = response;
+          if (prefersReducedMotion()) { this.setImmediate(target); this.onRest(); return; }
+          if (!this.rafId) { this.lastTime = performance.now(); this.rafId = requestAnimationFrame(this._step); }
+        }
+        stop() { if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; } }
+        _step = (now) => {
+          const dt = Math.min((now - this.lastTime) / 1000, 0.032);
+          this.lastTime = now;
+          const omega = (2 * Math.PI) / Math.max(0.08, this.response);
+          let x = this.value - this.target, v = this.velocity;
+          const h = dt / 2;
+          for (let i = 0; i < 2; i++) {
+            const a = -omega * omega * x - 2 * this.dampingRatio * omega * v;
+            v += a * h; x += v * h;
+          }
+          this.value = this.target + x; this.velocity = v;
+          this.onUpdate(this.value);
+          if (Math.abs(x) < 0.08 && Math.abs(v) < 0.4) {
+            this.value = this.target; this.velocity = 0;
+            this.onUpdate(this.value); this.rafId = null; this.onRest(); return;
+          }
+          this.rafId = requestAnimationFrame(this._step);
+        };
+      }
+
+      /* Interruptible Sheet */
+      const appViewport = document.getElementById('appViewport');
+      const scrim = document.getElementById('sheetScrim');
+      let activeSheet = null;
+
+      class FluidSheet {
+        constructor(el) {
+          this.el = el; this.isOpen = false; this.height = 380; this.dragging = false; this.samples = [];
+          this.spring = new AppleSpring(500, {
+            dampingRatio: 1.0, response: 0.36,
+            onUpdate: (y) => this._apply(y),
+            onRest: () => {
+              if (!this.isOpen) {
+                this.el.style.visibility = 'hidden'; scrim.classList.remove('active');
+                if (activeSheet === this) activeSheet = null;
+              }
+            }
+          });
+          this.el.style.visibility = 'hidden';
+          const handle = this.el.querySelector('[data-sheet-handle]') || this.el;
+          handle.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button, input')) return;
+            this.spring.stop(); this.dragging = true; this.height = this.el.offsetHeight || 380;
+            this.startY = e.clientY; this.startSheetY = this.spring.value;
+            this.samples = [{ y: e.clientY, t: performance.now() }];
+            handle.setPointerCapture(e.pointerId);
+          });
+          handle.addEventListener('pointermove', (e) => {
+            if (!this.dragging) return;
+            let nextY = this.startSheetY + (e.clientY - this.startY);
+            if (nextY < 0) nextY = rubberband(nextY, 200, 0.42);
+            this.spring.value = nextY; this._apply(nextY);
+            const now = performance.now();
+            this.samples.push({ y: e.clientY, t: now });
+            while (this.samples.length > 6 || (this.samples.length > 2 && now - this.samples[0].t > 90)) this.samples.shift();
+          });
+          const end = () => {
+            if (!this.dragging) return;
+            this.dragging = false;
+            let vy = 0;
+            if (this.samples.length >= 2) {
+              const dt = (this.samples[this.samples.length - 1].t - this.samples[0].t) / 1000;
+              if (dt > 0.002) vy = (this.samples[this.samples.length - 1].y - this.samples[0].y) / dt;
+            }
+            if (this.spring.value + project(vy, 0.992) > this.height * 0.36) this.close(vy);
+            else { this.isOpen = true; this.spring.animateTo(0, { velocity: vy, dampingRatio: 0.84, response: 0.34 }); }
+          };
+          handle.addEventListener('pointerup', end);
+          handle.addEventListener('pointercancel', end);
+          this.el.querySelectorAll('[data-close-sheet]').forEach((b) => b.addEventListener('click', () => this.close()));
+        }
+        _apply(y) {
+          this.el.style.transform = `translate3d(0, ${y}px, 0)`;
+          const p = Math.max(0, Math.min(1, 1 - y / Math.max(this.height, 240)));
+          scrim.style.opacity = p.toFixed(3);
+          if (!prefersReducedMotion()) {
+            appViewport.style.transform = `scale(${(1 - p * 0.045).toFixed(4)}) translate3d(0, ${(p * 8).toFixed(2)}px, 0)`;
+            appViewport.style.borderRadius = `${(p * 16).toFixed(1)}px`;
+          }
+        }
+        open() {
+          if (activeSheet && activeSheet !== this) activeSheet.close();
+          activeSheet = this; this.el.style.visibility = 'visible';
+          this.height = this.el.offsetHeight || 380;
+          if (!this.isOpen && this.spring.value > this.height) this.spring.setImmediate(this.height + 24);
+          this.isOpen = true; scrim.classList.add('active');
+          this.spring.animateTo(0, { dampingRatio: 0.94, response: 0.36 });
+        }
+        close(vy = 0) {
+          this.isOpen = false; this.height = this.el.offsetHeight || 380;
+          this.spring.animateTo(this.height + 36, { velocity: vy, dampingRatio: 1.0, response: 0.32 });
+        }
+      }
+
+      const locationSheet = new FluidSheet(document.getElementById('locationSheet'));
+      const publishSheet = new FluidSheet(document.getElementById('publishSheet'));
+      const infoSheet = new FluidSheet(document.getElementById('infoSheet'));
+      scrim.addEventListener('click', () => activeSheet && activeSheet.close());
+
+      /* Scroll Edge & Nav Subheader Reveal */
+      const scrollArea = document.getElementById('scrollArea');
+      const navBar = document.getElementById('navBar');
+      scrollArea.addEventListener('scroll', () => navBar.classList.toggle('scrolled', scrollArea.scrollTop > 130), { passive: true });
+
+      /* Live Pricing State */
+      const TIERS = [
+        { name: 'Budsjett', min: 2600, max: 4500, mat: 950, duration: '1 dag', hours: 'ca. 5–6 timer', desc: 'Standard akryl- og murmaling', paint: '2 strøk standard murmaling' },
+        { name: 'Normalt', min: 3500, max: 6500, mat: 1250, duration: '1 dag', hours: 'ca. 6–8 timer', desc: 'Kvalitets mur- og sperremaling', paint: '2 strøk kvalitets mur- og sperremaling' },
+        { name: 'Premium', min: 5200, max: 8900, mat: 1850, duration: '1–2 dager', hours: 'inkl. spesialgrunning', desc: 'Eksklusiv silikat- og spesialmaling', paint: '2 strøk silikat- og spesialmaling' }
+      ];
+
+      let activeTier = 1;
+      let hasMaterials = false;
+      let chosenLocation = '';
+
+      const heroPrice = document.getElementById('heroPrice');
+      const heroDuration = document.getElementById('heroDuration');
+      const heroHours = document.getElementById('heroHours');
+      const navPriceSub = document.getElementById('navPriceSub');
+      const tierDesc = document.getElementById('tierDesc');
+      const savingsPill = document.getElementById('savingsPill');
+      const specPaint = document.getElementById('specPaint');
+      const specMaterials = document.getElementById('specMaterials');
+      const dockTierLabel = document.getElementById('dockTierLabel');
+      const dockPriceLabel = document.getElementById('dockPriceLabel');
+      const materialsAssumption = document.getElementById('materialsAssumption');
+      const materialsAssumptionText = document.getElementById('materialsAssumptionText');
+
+      function syncPriceUI(animate = true) {
+        const t = TIERS[activeTier];
+        const minP = hasMaterials ? t.min - t.mat : t.min;
+        const maxP = hasMaterials ? t.max - t.mat : t.max;
+        const rangeStr = `${fmt(minP)}–${fmt(maxP)} kr`;
+
+        const apply = () => {
+          heroPrice.textContent = rangeStr;
+          heroDuration.textContent = t.duration;
+          heroHours.textContent = t.hours;
+          navPriceSub.textContent = `${rangeStr} · ${t.duration}`;
+          tierDesc.textContent = t.desc;
+          savingsPill.textContent = `−${fmt(t.mat)} NOK`;
+          savingsPill.classList.toggle('active', hasMaterials);
+          specPaint.textContent = t.paint;
+          specMaterials.textContent = hasMaterials ? `Eier selv (−${fmt(t.mat)} kr)` : `Inkludert (ca. ${fmt(t.mat)} kr)`;
+          dockTierLabel.textContent = `${t.name} · ${hasMaterials ? 'Uten materialer' : 'Inkl. materialer'}`;
+          dockPriceLabel.textContent = rangeStr;
+          materialsAssumption.classList.toggle('dimmed', hasMaterials);
+          materialsAssumptionText.textContent = hasMaterials
+            ? 'Du stiller med maling, grunning og forbruksmateriell selv.'
+            : 'Maling og forbruksmateriell er inkludert i prisen.';
+        };
+
+        if (animate && !prefersReducedMotion()) {
+          heroPrice.classList.add('updating');
+          setTimeout(() => { apply(); heroPrice.classList.remove('updating'); }, 80);
+        } else {
+          apply();
+        }
+      }
+
+      /* Fluid Segmented Control */
+      const segEl = document.getElementById('tierSegment');
+      const segThumb = document.getElementById('segThumb');
+      const segBtns = Array.from(segEl.querySelectorAll('.seg-btn'));
+
+      const thumbSpring = new AppleSpring(1, {
+        dampingRatio: 0.88, response: 0.28,
+        onUpdate: (idx) => { segThumb.style.transform = `translate3d(${(idx * 100).toFixed(2)}%, 0, 0)`; }
+      });
+      thumbSpring.setImmediate(1);
+
+      function selectTier(idx, velocity = 0) {
+        activeTier = Math.max(0, Math.min(2, idx));
+        thumbSpring.animateTo(activeTier, { velocity, dampingRatio: velocity ? 0.8 : 0.9, response: 0.30 });
+        segBtns.forEach((b, i) => {
+          b.classList.toggle('active', i === activeTier);
+          b.setAttribute('aria-selected', String(i === activeTier));
+        });
+        syncPriceUI(true);
+      }
+
+      segBtns.forEach((btn) => btn.addEventListener('click', () => selectTier(Number(btn.dataset.index))));
+
+      let segDrag = false, segStartX = 0, segStartVal = 1, segSamples = [], segMoved = false;
+      segEl.addEventListener('pointerdown', (e) => {
+        segDrag = true; segMoved = false; segStartX = e.clientX; segStartVal = thumbSpring.value;
+        segSamples = [{ x: e.clientX, t: performance.now() }];
+      });
+      segEl.addEventListener('pointermove', (e) => {
+        if (!segDrag) return;
+        const dx = e.clientX - segStartX;
+        if (!segMoved && Math.abs(dx) < 8) return;
+        if (!segMoved) { segMoved = true; thumbSpring.stop(); segEl.setPointerCapture(e.pointerId); }
+        const segW = (segEl.clientWidth - 6) / 3;
+        let next = segStartVal + dx / segW;
+        if (next < 0) next = rubberband(next, 1.2, 0.35);
+        if (next > 2) next = 2 + rubberband(next - 2, 1.2, 0.35);
+        thumbSpring.value = next;
+        segThumb.style.transform = `translate3d(${(next * 100).toFixed(2)}%, 0, 0)`;
+        segSamples.push({ x: e.clientX, t: performance.now() });
+        if (segSamples.length > 5) segSamples.shift();
+      });
+      const endSeg = () => {
+        if (!segDrag) return;
+        segDrag = false;
+        if (!segMoved) return;
+        const segW = (segEl.clientWidth - 6) / 3;
+        let vx = 0;
+        if (segSamples.length >= 2) {
+          const dt = (segSamples[segSamples.length - 1].t - segSamples[0].t) / 1000;
+          if (dt > 0.002) vx = ((segSamples[segSamples.length - 1].x - segSamples[0].x) / dt) / segW;
+        }
+        const projected = thumbSpring.value + project(vx * 100, 0.985) / 100;
+        selectTier(Math.round(Math.max(0, Math.min(2, projected))), vx);
+      };
+      segEl.addEventListener('pointerup', endSeg);
+      segEl.addEventListener('pointercancel', endSeg);
+
+      /* Materials Switch */
+      const materialsSwitch = document.getElementById('materialsSwitch');
+      function toggleMaterials() {
+        hasMaterials = !hasMaterials;
+        materialsSwitch.setAttribute('aria-checked', String(hasMaterials));
+        syncPriceUI(true);
+      }
+      document.getElementById('materialsRow').addEventListener('click', toggleMaterials);
+      materialsSwitch.addEventListener('click', (e) => { e.stopPropagation(); toggleMaterials(); });
+
+      /* Specification Accordion */
+      const specDrawer = document.getElementById('specDrawer');
+      const specDetails = document.getElementById('specDetails');
+      const specToggle = document.getElementById('specToggle');
+      const specChevron = document.getElementById('specChevron');
+      const specActionText = document.getElementById('specActionText');
+      let specOpen = false;
+      const specSpring = new AppleSpring(0, {
+        dampingRatio: 1.0, response: 0.34,
+        onUpdate: (h) => { specDrawer.style.height = `${Math.max(0, h).toFixed(1)}px`; }
+      });
+      specToggle.addEventListener('click', () => {
+        specOpen = !specOpen;
+        specToggle.setAttribute('aria-expanded', String(specOpen));
+        specChevron.classList.toggle('open', specOpen);
+        specActionText.textContent = specOpen ? 'Skjul' : 'Åpne';
+        specSpring.animateTo(specOpen ? specDetails.scrollHeight : 0, { dampingRatio: 1.0, response: 0.34 });
+      });
+
+      /* Location Setter */
+      const locTitle = document.getElementById('locTitle');
+      const locSub = document.getElementById('locSub');
+      const locPill = document.getElementById('locPill');
+      const locInput = document.getElementById('locInput');
+
+      function setLocation(addr) {
+        if (!addr.trim()) return;
+        chosenLocation = addr.trim();
+        locTitle.textContent = chosenLocation.split(',')[0];
+        locSub.textContent = chosenLocation;
+        locPill.textContent = 'Valgt ✓';
+        locPill.classList.add('set');
+        locationSheet.close();
+        showToast('Sted lagret');
+      }
+      document.getElementById('locationRow').addEventListener('click', () => { locInput.value = chosenLocation; locationSheet.open(); });
+      document.querySelectorAll('.loc-option').forEach((b) => b.addEventListener('click', () => setLocation(b.dataset.loc)));
+      document.getElementById('saveLocBtn').addEventListener('click', () => setLocation(locInput.value || 'Storgata 14B, 0184 Oslo'));
+
+      /* Live Countdown Timer (23:58:09) */
+      let remainingSec = 23 * 3600 + 58 * 60 + 9;
+      const clockEl = document.getElementById('countdownClock');
+      setInterval(() => {
+        if (remainingSec > 0) remainingSec--;
+        const h = String(Math.floor(remainingSec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((remainingSec % 3600) / 60)).padStart(2, '0');
+        const s = String(remainingSec % 60).padStart(2, '0');
+        clockEl.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+
+      /* Actions */
+      const toastEl = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+      }
+
+      document.getElementById('findProvidersBtn').addEventListener('click', () => {
+        const t = TIERS[activeTier];
+        const minP = hasMaterials ? t.min - t.mat : t.min;
+        const maxP = hasMaterials ? t.max - t.mat : t.max;
+        document.getElementById('sheetTier').textContent = t.name;
+        document.getElementById('sheetPrice').textContent = `${fmt(minP)}–${fmt(maxP)} kr`;
+        document.getElementById('sheetMat').textContent = hasMaterials ? 'Eier selv' : 'Inkludert';
+        document.getElementById('sheetLoc').textContent = chosenLocation || 'Ukjent sted';
+        publishSheet.open();
+      });
+
+      document.getElementById('confirmPublishBtn').addEventListener('click', () => {
+        publishSheet.close();
+        showToast('Forespørsel sendt til leverandører');
+      });
+      document.getElementById('infoBtn').addEventListener('click', () => infoSheet.open());
+
+      const themeToggle = document.getElementById('themeToggle');
+      themeToggle.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        themeToggle.textContent = next === 'dark' ? '☀︎ Lys' : '☾ Mørk';
+      });
+
+      syncPriceUI(false);
+    })();
+  </script>
+</body>
+
+</html>

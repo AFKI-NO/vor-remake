@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="no" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>VÖR — Rediger (IMG_4506)</title>
+<style>
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+
+    /* Dark Mode — Elevated Apple Obsidian-Indigo Semantic Palette */
+    --studio-bg: #08080D;
+    --studio-glow: radial-gradient(circle at 50% 0%, rgba(124, 106, 246, 0.14), transparent 62%);
+    --bezel-bg: #18181D;
+    --bezel-border: rgba(255, 255, 255, 0.14);
+
+    --bg-canvas: #0E0D16;
+    --bg-grouped: #1A1927;
+    --bg-elevated: #242336;
+    --bg-elevated-press: #2E2D45;
+    --bg-chrome: rgba(16, 15, 25, 0.72);
+    --bg-glass-btn: rgba(255, 255, 255, 0.09);
+    --bg-glass-btn-press: rgba(255, 255, 255, 0.17);
+    --bg-sheet: #191826;
+    --scrim: rgba(4, 4, 10, 0.56);
+
+    --separator: rgba(255, 255, 255, 0.09);
+    --rim-light: rgba(255, 255, 255, 0.13);
+    --card-border: rgba(255, 255, 255, 0.07);
+
+    --label-primary: #F5F5F7;
+    --label-secondary: rgba(235, 235, 245, 0.64);
+    --label-tertiary: rgba(235, 235, 245, 0.38);
+
+    --accent: #B4A5FF;
+    --accent-fill: #8472FF;
+    --accent-soft: rgba(180, 165, 255, 0.15);
+    --cta-bg: #F5F5F7;
+    --cta-text: #0E0D16;
+    --cta-press: #DCDCE4;
+    --secondary-btn-bg: rgba(255, 255, 255, 0.10);
+    --secondary-btn-text: #F5F5F7;
+
+    --ios-green: #30D158;
+    --ios-amber: #FF9F0A;
+    --ios-red: #FF453A;
+    --ios-blue: #0A84FF;
+
+    --map-land: #1D2130;
+    --map-water: #151C2B;
+    --map-park: #1C2B27;
+    --map-building: #25293B;
+    --map-road-minor: #2C3147;
+    --map-road-major: #3A405C;
+    --map-label: rgba(235, 235, 245, 0.42);
+
+    --slider-track: rgba(255, 255, 255, 0.14);
+    --slider-thumb: #FFFFFF;
+    --slider-thumb-shadow: 0 3px 10px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255, 255, 255, 0.25);
+
+    --radius-card: 20px;
+    --radius-pill: 999px;
+    --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --chrome-blur: blur(28px) saturate(190%);
+  }
+
+  [data-theme="light"] {
+    --studio-bg: #E7E7EE;
+    --studio-glow: radial-gradient(circle at 50% 0%, rgba(91, 70, 232, 0.10), transparent 60%);
+    --bezel-bg: #1D1D22;
+    --bezel-border: rgba(0, 0, 0, 0.18);
+
+    --bg-canvas: #F2F2F7;
+    --bg-grouped: #FFFFFF;
+    --bg-elevated: #F2F2F7;
+    --bg-elevated-press: #E5E5EA;
+    --bg-chrome: rgba(242, 242, 247, 0.78);
+    --bg-glass-btn: rgba(120, 120, 128, 0.12);
+    --bg-glass-btn-press: rgba(120, 120, 128, 0.22);
+    --bg-sheet: #F8F8FB;
+    --scrim: rgba(0, 0, 0, 0.32);
+
+    --separator: rgba(60, 60, 67, 0.12);
+    --rim-light: rgba(255, 255, 255, 0.8);
+    --card-border: rgba(60, 60, 67, 0.08);
+
+    --label-primary: #1C1C1E;
+    --label-secondary: rgba(60, 60, 67, 0.66);
+    --label-tertiary: rgba(60, 60, 67, 0.38);
+
+    --accent: #5B46E8;
+    --accent-fill: #5B46E8;
+    --accent-soft: rgba(91, 70, 232, 0.11);
+    --cta-bg: #1C1C1E;
+    --cta-text: #FFFFFF;
+    --cta-press: #3A3A3C;
+    --secondary-btn-bg: rgba(120, 120, 128, 0.14);
+    --secondary-btn-text: #1C1C1E;
+
+    --map-land: #EAECEF;
+    --map-water: #C9DEF5;
+    --map-park: #D3EBD5;
+    --map-building: #DFE3E8;
+    --map-road-minor: #FFFFFF;
+    --map-road-major: #FFFFFF;
+    --map-label: rgba(60, 60, 67, 0.55);
+
+    --slider-track: rgba(120, 120, 128, 0.18);
+    --slider-thumb: #FFFFFF;
+    --slider-thumb-shadow: 0 3px 10px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+    --shadow-float: 0 10px 28px rgba(0, 0, 0, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--label-primary);
+    background: var(--studio-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 280ms ease, color 280ms ease;
+    overscroll-behavior: none;
+  }
+
+  /* Studio Desktop Presentation Wrapper */
+  .studio {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 24px 28px;
+    background-image: var(--studio-glow);
+    gap: 20px;
+  }
+
+  .frames-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 52px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .device-frame {
+    position: relative;
+    width: 393px;
+    height: 852px;
+    max-height: calc(100dvh - 88px);
+    background: var(--bg-canvas);
+    border-radius: 50px;
+    box-shadow:
+      0 0 0 9px var(--bezel-bg),
+      0 0 0 10.5px var(--bezel-border),
+      0 34px 90px rgba(0, 0, 0, 0.52);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    isolation: isolate;
+    transition: background-color 280ms ease;
+  }
+
+  .reference-viewport {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    border-radius: inherit;
+    background: #2C293B;
+    scrollbar-width: none;
+  }
+
+  .reference-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reference-screenshot {
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    object-position: top center;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .dynamic-island {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 34px;
+    background: #000000;
+    border-radius: 20px;
+    z-index: 60;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+  }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--label-primary);
+    opacity: 0.32;
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  /* Studio Meta Bar (Desktop Only) */
+  .studio-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--bg-chrome);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--label-secondary);
+    letter-spacing: 0.01em;
+  }
+
+  .studio-bar .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--label-tertiary);
+  }
+
+  .theme-toggle {
+    appearance: none;
+    border: none;
+    background: var(--bg-glass-btn);
+    color: var(--label-primary);
+    font: inherit;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    touch-action: manipulation;
+    transition: transform 100ms ease-out, background-color 140ms ease;
+  }
+
+  .theme-toggle:active {
+    transform: scale(0.95);
+    background: var(--bg-glass-btn-press);
+  }
+
+  /* Full-bleed Native Experience on Phones */
+  @media (max-width: 500px) {
+    .studio {
+      padding: 0;
+      display: block;
+      height: 100dvh;
+    }
+    .frames-stage {
+      display: block;
+    }
+    .device-frame {
+      width: 100%;
+      height: 100dvh;
+      max-height: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .device-frame.reference-frame {
+      display: none;
+    }
+    .dynamic-island, .status-bar, .home-indicator, .studio-bar {
+      display: none;
+    }
+    .nav-bar {
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+    .bottom-dock {
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
+    }
+  }
+
+  /* App Viewport — scales back gently when modal sheet opens */
+  .app-viewport {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg-canvas);
+    transform-origin: center top;
+    will-change: transform;
+    transition: border-radius 280ms ease;
+  }
+
+  /* iOS Status Bar */
+  .status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    padding: 15px 26px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+    pointer-events: none;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    color: var(--label-primary);
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .battery-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .battery-body {
+    width: 24px;
+    height: 12px;
+    border-radius: 3.5px;
+    border: 1.2px solid currentColor;
+    padding: 1.5px;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  .battery-fill {
+    height: 100%;
+    width: 70%;
+    border-radius: 1.5px;
+    background: currentColor;
+  }
+
+  .battery-cap {
+    width: 1.5px;
+    height: 4px;
+    border-radius: 0 1px 1px 0;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  /* Translucent Frosted Navigation Bar (Apple §12) */
+  .nav-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 54px 16px 12px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    z-index: 40;
+    background: var(--bg-chrome);
+    backdrop-filter: var(--chrome-blur);
+    -webkit-backdrop-filter: var(--chrome-blur);
+    transition: background-color 280ms ease;
+  }
+
+  /* Scroll Edge Effect instead of hard 1px border (§12) */
+  .nav-bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -18px;
+    height: 18px;
+    background: linear-gradient(to bottom, var(--bg-chrome), transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .nav-bar.scrolled::after {
+    opacity: 1;
+  }
+
+  .nav-leading {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .nav-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .nav-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: var(--label-primary);
+  }
+
+  .nav-dirty-pill {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-2px);
+    transition: max-height 240ms ease, opacity 220ms ease, transform 240ms ease;
+  }
+
+  .nav-dirty-pill.visible {
+    max-height: 18px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 1px;
+  }
+
+  .nav-trailing {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .glass-circle-btn {
+    appearance: none;
+    border: none;
+    text-decoration: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--bg-glass-btn);
+    box-shadow: inset 0 0.5px 0 var(--rim-light);
+    color: var(--label-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 100ms ease-out, background-color 140ms ease;
+  }
+
+  .glass-circle-btn:active {
+    transform: scale(0.92);
+    background: var(--bg-glass-btn-press);
+  }
+
+  .nav-text-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    padding: 8px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    touch-action: manipulation;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.94);
+    transition: opacity 200ms ease, transform 200ms ease, background-color 140ms ease;
+  }
+
+  .nav-text-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  .nav-text-btn:active {
+    transform: scale(0.94);
+    background: var(--accent-soft);
+  }
+
+  /* Scroll Container — Content glides underneath top & bottom translucent chrome */
+  .scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 112px 16px 128px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scrollbar-width: none;
+  }
+
+  .scroll-content::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* iOS Section Labels */
+  .section-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--label-secondary);
+    padding: 0 14px;
+    margin: 0;
+  }
+
+  /* iOS Inset Grouped Card */
+  .inset-card {
+    background: var(--bg-grouped);
+    border-radius: var(--radius-card);
+    border: 0.5px solid var(--card-border);
+    box-shadow: inset 0 0.5px 0 var(--rim-light);
+    overflow: hidden;
+    transition: background-color 280ms ease, border-color 280ms ease;
+  }
+
+  /* Map + Address Unified Card */
+  .map-hero {
+    position: relative;
+    height: 154px;
+    width: 100%;
+    background: var(--map-land);
+    overflow: hidden;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .map-hero:active .map-svg {
+    transform: scale(1.02);
+  }
+
+  .map-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .map-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.18) 100%);
+    pointer-events: none;
+  }
+
+  .map-pin-wrap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .map-pin-halo {
+    position: absolute;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: rgba(132, 114, 255, 0.22);
+    border: 1px solid rgba(180, 165, 255, 0.35);
+    animation: pinPulse 3.6s ease-out infinite;
+  }
+
+  @keyframes pinPulse {
+    0% { transform: scale(0.75); opacity: 0.85; }
+    70% { transform: scale(1.18); opacity: 0; }
+    100% { transform: scale(1.18); opacity: 0; }
+  }
+
+  .map-avatar-pin {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    padding: 2.5px;
+    background: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+
+  .map-avatar-pin img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.06);
+  }
+
+  .map-expand-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(20, 20, 30, 0.64);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.24), 0 4px 12px rgba(0, 0, 0, 0.24);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 100ms ease-out, background-color 140ms ease;
+  }
+
+  .map-expand-btn:active {
+    transform: scale(0.91);
+    background: rgba(20, 20, 30, 0.82);
+  }
+
+  .map-coords-chip {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(16, 15, 25, 0.62);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    pointer-events: none;
+  }
+
+  /* Interactive Inset Rows */
+  .list-row {
+    width: 100%;
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+    padding: 14px 16px;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    touch-action: manipulation;
+    position: relative;
+    transition: background-color 120ms ease;
+  }
+
+  .list-row:active {
+    background: var(--bg-elevated-press);
+  }
+
+  .row-divider {
+    height: 0.5px;
+    background: var(--separator);
+    margin-left: 16px;
+  }
+
+  .row-divider.inset-icon {
+    margin-left: 60px;
+  }
+
+  .row-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .row-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .row-label {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    color: var(--label-primary);
+  }
+
+  .row-sub {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--label-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .row-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--label-secondary);
+    max-width: 155px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chevron {
+    color: var(--label-tertiary);
+    flex-shrink: 0;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .chevron.open {
+    transform: rotate(180deg);
+  }
+
+  /* Expandable Request Textarea Block */
+  .request-block {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .request-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .request-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--label-secondary);
+  }
+
+  .request-edit-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .request-textarea {
+    width: 100%;
+    min-height: 76px;
+    resize: none;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 0 -4px;
+    background: var(--bg-elevated);
+    color: var(--label-primary);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+    outline: none;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .request-textarea:focus {
+    border-color: var(--accent);
+    background: var(--bg-canvas);
+  }
+
+  .request-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--label-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Spring-Animated Expandable Category Drawer */
+  .drawer-clip {
+    overflow: hidden;
+    height: 0;
+  }
+
+  .category-list {
+    padding: 4px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cat-option {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--label-primary);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    padding: 10px 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 120ms ease, transform 100ms ease-out;
+  }
+
+  .cat-option:active {
+    transform: scale(0.985);
+    background: var(--bg-elevated-press);
+  }
+
+  .cat-option.selected {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .cat-check {
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cat-option.selected .cat-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Fluid Direct-Manipulation Slider Cards */
+  .slider-section {
+    padding: 16px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .slider-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .slider-meta-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .slider-caption {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--label-secondary);
+  }
+
+  .slider-readout {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--label-primary);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .slider-unit {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--label-secondary);
+  }
+
+  .stepper-group {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg-elevated);
+    border-radius: 10px;
+    border: 0.5px solid var(--card-border);
+    overflow: hidden;
+  }
+
+  .stepper-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--label-primary);
+    width: 34px;
+    height: 30px;
+    font-size: 17px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 100ms ease, transform 90ms ease-out;
+  }
+
+  .stepper-btn:active {
+    background: var(--bg-elevated-press);
+    transform: scale(0.9);
+  }
+
+  .stepper-sep {
+    width: 0.5px;
+    height: 16px;
+    background: var(--separator);
+  }
+
+  /* Custom Fluid Track */
+  .fluid-slider {
+    position: relative;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .fluid-slider.dragging {
+    cursor: grabbing;
+  }
+
+  .slider-track-wrap {
+    position: relative;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--slider-track);
+    overflow: visible;
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .slider-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-fill), var(--accent));
+    pointer-events: none;
+  }
+
+  .slider-ticks {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3px;
+    pointer-events: none;
+  }
+
+  .slider-tick {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.32);
+    transition: transform 160ms ease, background-color 160ms ease;
+  }
+
+  [data-theme="light"] .slider-tick {
+    background: rgba(60, 60, 67, 0.28);
+  }
+
+  .slider-tick.passed {
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .slider-thumb {
+    position: absolute;
+    top: 50%;
+    width: 26px;
+    height: 26px;
+    margin-left: -13px;
+    margin-top: -13px;
+    border-radius: 50%;
+    background: var(--slider-thumb);
+    box-shadow: var(--slider-thumb-shadow);
+    will-change: transform, left;
+    pointer-events: none;
+  }
+
+  .slider-range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    color: var(--label-tertiary);
+    font-variant-numeric: tabular-nums;
+    margin-top: -6px;
+  }
+
+  /* Translucent Floating Bottom Action Dock (§12) */
+  .bottom-dock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 14px 16px 32px;
+    background: var(--bg-chrome);
+    backdrop-filter: var(--chrome-blur);
+    -webkit-backdrop-filter: var(--chrome-blur);
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 10px;
+    z-index: 40;
+    transition: background-color 280ms ease;
+  }
+
+  .bottom-dock::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -22px;
+    height: 22px;
+    background: linear-gradient(to top, var(--bg-chrome), transparent);
+    pointer-events: none;
+  }
+
+  .btn-pill {
+    appearance: none;
+    border: none;
+    text-decoration: none;
+    height: 50px;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 100ms ease-out, background-color 140ms ease, opacity 140ms ease;
+  }
+
+  .btn-pill:active {
+    transform: scale(0.97);
+  }
+
+  .btn-secondary {
+    background: var(--secondary-btn-bg);
+    color: var(--secondary-btn-text);
+    box-shadow: inset 0 0.5px 0 var(--rim-light);
+  }
+
+  .btn-secondary:active {
+    background: var(--bg-glass-btn-press);
+  }
+
+  .btn-primary {
+    background: var(--cta-bg);
+    color: var(--cta-text);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+  }
+
+  .btn-primary:active {
+    background: var(--cta-press);
+  }
+
+  .btn-primary.saved {
+    background: var(--ios-green);
+    color: #06210E;
+  }
+
+  /* Fluid Interruptible iOS Bottom Sheet */
+  .sheet-scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--scrim);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 48;
+  }
+
+  .sheet-scrim.active {
+    pointer-events: auto;
+  }
+
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-sheet);
+    border-radius: 28px 28px 0 0;
+    border-top: 0.5px solid var(--rim-light);
+    box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.45);
+    z-index: 52;
+    transform: translateY(105%);
+    will-change: transform;
+    display: flex;
+    flex-direction: column;
+    max-height: 82%;
+    touch-action: none;
+  }
+
+  .sheet-grab-area {
+    padding: 10px 0 8px;
+    display: flex;
+    justify-content: center;
+    cursor: grab;
+  }
+
+  .sheet-grabber {
+    width: 38px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--label-tertiary);
+    opacity: 0.7;
+  }
+
+  .sheet-header {
+    padding: 4px 20px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sheet-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .sheet-body {
+    padding: 0 18px 34px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sheet-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 13px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-elevated);
+    color: var(--label-primary);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 160ms ease;
+  }
+
+  .sheet-input:focus {
+    border-color: var(--accent);
+  }
+
+  .suggestion-chip {
+    appearance: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg-grouped);
+    border: 0.5px solid var(--card-border);
+    color: var(--label-primary);
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 100ms ease-out, background-color 120ms ease;
+  }
+
+  .suggestion-chip:active {
+    transform: scale(0.98);
+    background: var(--bg-elevated-press);
+  }
+
+  /* Interactive Full Map inside Sheet */
+  .full-map-box {
+    position: relative;
+    height: 330px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--map-land);
+    border: 0.5px solid var(--card-border);
+  }
+
+  .map-zoom-controls {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(20, 20, 30, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 0.5px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .map-zoom-btn {
+    appearance: none;
+    border: none;
+    width: 38px;
+    height: 38px;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 500;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .map-zoom-btn:active {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  /* Floating Status Toast */
+  .toast {
+    position: absolute;
+    top: 108px;
+    left: 50%;
+    transform: translate(-50%, -18px) scale(0.94);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(28, 28, 38, 0.90);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 0.5px solid rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow-float);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 58;
+    transition: opacity 220ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  /* Accessibility Media Queries (Apple §14) */
+  @media (prefers-reduced-motion: reduce) {
+    .map-pin-halo { animation: none; opacity: 0.4; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+    .sheet { transition: opacity 180ms ease !important; }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .nav-bar, .bottom-dock, .studio-bar, .toast, .map-expand-btn {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: var(--bg-grouped) !important;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .inset-card, .glass-circle-btn, .btn-secondary {
+      border: 1.5px solid var(--label-secondary) !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="studio">
+  <div class="frames-stage">
+    <main class="device-frame" aria-label="VÖR Rediger skjermbilde">
+    <div class="dynamic-island" aria-hidden="true"></div>
+
+    <div class="app-viewport" id="appViewport">
+      <!-- Authentic iOS Status Bar (13:57 · 70%) -->
+      <header class="status-bar" aria-hidden="true">
+        <span>13:57</span>
+        <div class="status-icons">
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+            <rect x="0" y="7" width="3" height="5" rx="1"/>
+            <rect x="4.5" y="5" width="3" height="7" rx="1"/>
+            <rect x="9" y="2.5" width="3" height="9.5" rx="1"/>
+            <rect x="13.5" y="0" width="3" height="12" rx="1"/>
+          </svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M1.5 4.2C5.1 1 10.9 1 14.5 4.2"/>
+            <path d="M4.2 7C6.4 5.1 9.6 5.1 11.8 7"/>
+            <circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/>
+          </svg>
+          <div class="battery-pill">
+            <div class="battery-body"><div class="battery-fill"></div></div>
+            <div class="battery-cap"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Translucent Frosted Navigation Bar -->
+      <nav class="nav-bar" id="navBar" aria-label="Navigasjon">
+        <div class="nav-leading">
+          <a href="tjeneste.html" class="glass-circle-btn" id="backBtn" aria-label="Tilbake">
+            <svg width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 1.5L1.5 9L8.5 16.5"/>
+            </svg>
+          </a>
+        </div>
+        <div class="nav-center">
+          <h1 class="nav-title">Rediger</h1>
+          <span class="nav-dirty-pill" id="dirtyBadge">Ulagrede endringer</span>
+        </div>
+        <div class="nav-trailing">
+          <button class="nav-text-btn" id="resetBtn" type="button">Nullstill</button>
+        </div>
+      </nav>
+
+      <!-- Scrollable Form Surface -->
+      <div class="scroll-content" id="scrollArea">
+
+        <!-- Section 1: Location Map + Address (Unified Inset Grouped Card) -->
+        <section class="section-group" aria-label="Sted og adresse">
+          <div class="inset-card">
+            <div class="map-hero" id="mapPreview" role="button" tabindex="0" aria-label="Åpne fullskjermkart">
+              <svg class="map-svg" viewBox="0 0 361 154" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="361" height="154" fill="var(--map-land)"/>
+                <!-- Fjord / water edge -->
+                <path d="M-10,122 Q52,110 92,138 T180,162 L-10,162 Z" fill="var(--map-water)"/>
+                <!-- Urban Park -->
+                <path d="M244,-6 L370,-6 L370,74 Q314,82 276,62 Q242,45 244,-6 Z" fill="var(--map-park)"/>
+                <!-- Building blocks -->
+                <g fill="var(--map-building)">
+                  <rect x="28" y="18" width="44" height="26" rx="4"/>
+                  <rect x="82" y="16" width="38" height="32" rx="4"/>
+                  <rect x="134" y="22" width="48" height="24" rx="4"/>
+                  <rect x="200" y="14" width="34" height="36" rx="4"/>
+                  <rect x="44" y="62" width="52" height="32" rx="4"/>
+                  <rect x="112" y="64" width="42" height="28" rx="4"/>
+                  <rect x="212" y="72" width="46" height="34" rx="4"/>
+                  <rect x="272" y="92" width="54" height="30" rx="4"/>
+                  <rect x="148" y="108" width="48" height="28" rx="4"/>
+                </g>
+                <!-- Minor roads -->
+                <g stroke="var(--map-road-minor)" stroke-width="4" fill="none" stroke-linecap="round">
+                  <path d="M-10,54 L370,54"/>
+                  <path d="M126,-10 L118,164"/>
+                  <path d="M254,-10 L264,164"/>
+                  <path d="M-10,104 L370,114"/>
+                </g>
+                <!-- Major arterial roads -->
+                <g stroke="var(--map-road-major)" stroke-width="7.5" fill="none" stroke-linecap="round">
+                  <path d="M-10,16 Q140,36 184,78 T374,132"/>
+                  <path d="M196,-10 Q188,68 182,164"/>
+                </g>
+                <text x="20" y="47" fill="var(--map-label)" font-size="8.5" font-weight="600" font-family="-apple-system, sans-serif" letter-spacing="0.06em">STORGATA</text>
+                <text x="276" y="42" fill="var(--map-label)" font-size="8" font-weight="600" font-family="-apple-system, sans-serif" letter-spacing="0.06em">SOFIENBERG</text>
+              </svg>
+              <div class="map-vignette"></div>
+              <div class="map-pin-wrap">
+                <div class="map-pin-halo"></div>
+                <div class="map-avatar-pin">
+                  <img src="data:image/jpeg;base64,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" alt="Kundens plassering">
+                </div>
+              </div>
+              <span class="map-coords-chip" id="mapChipLabel">Oslo · Valgt sted</span>
+              <button class="map-expand-btn" id="expandMapBtn" type="button" aria-label="Utvid kart">
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 6.5V2.5H6.5M11.5 2.5H15.5V6.5M15.5 11.5V15.5H11.5M6.5 15.5H2.5V11.5"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="row-divider" style="margin-left:0"></div>
+
+            <button class="list-row" id="addressRow" type="button">
+              <span class="row-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 17.5s6-4.7 6-9.5a6 6 0 1 0-12 0c0 4.8 6 9.5 6 9.5z"/>
+                  <circle cx="10" cy="8" r="2.2"/>
+                </svg>
+              </span>
+              <span class="row-body">
+                <span class="row-label">Adresse</span>
+                <span class="row-sub" id="addressDisplay">Storgata 14B, 0184 Oslo</span>
+              </span>
+              <svg class="chevron" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1.5 1.5L6.5 7L1.5 12.5"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 2: Request Description & Categories -->
+        <section class="section-group" aria-label="Detaljer om oppdraget">
+          <h2 class="section-label">Oppdrag</h2>
+          <div class="inset-card">
+            <div class="request-block">
+              <div class="request-header" id="focusRequestBtn">
+                <span class="request-title">Tjenesteforespørsel</span>
+                <span class="request-edit-tag">
+                  Rediger tekst
+                </span>
+              </div>
+              <textarea
+                id="requestInput"
+                class="request-textarea"
+                rows="3"
+                maxlength="240"
+                aria-label="Tjenesteforespørsel"
+              >Kunden ønsker å montere en ny stikkontakt i eksisterende hull ved siden av eksisterende uttak.</textarea>
+              <div class="request-meta">
+                <span>Beskriv kort hva som skal utføres</span>
+                <span id="charCount">93 / 240</span>
+              </div>
+            </div>
+
+            <div class="row-divider"></div>
+
+            <button class="list-row" id="categoryToggle" type="button" aria-expanded="false" aria-controls="categoryDrawer">
+              <span class="row-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M3 6h14M3 14h14"/>
+                  <circle cx="7.5" cy="6" r="2.2" fill="var(--bg-grouped)"/>
+                  <circle cx="13" cy="14" r="2.2" fill="var(--bg-grouped)"/>
+                </svg>
+              </span>
+              <span class="row-body">
+                <span class="row-label">Kategorier</span>
+              </span>
+              <span class="row-value" id="selectedCategoryLabel">Autorisert elektriker</span>
+              <svg class="chevron" id="categoryChevron" width="13" height="8" viewBox="0 0 13 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1.5 1.5L6.5 6.5L11.5 1.5"/>
+              </svg>
+            </button>
+
+            <div class="drawer-clip" id="categoryDrawer">
+              <div class="category-list" id="categoryList" role="listbox" aria-label="Velg fagkategori">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Price & Duration Fluid Sliders -->
+        <section class="section-group" aria-label="Pris og arbeidstid">
+          <h2 class="section-label">Estimat og varighet</h2>
+          <div class="inset-card">
+            <!-- Price Slider -->
+            <div class="slider-section">
+              <div class="slider-top">
+                <div class="slider-meta-left">
+                  <span class="slider-caption">Pris (inkl. mva)</span>
+                  <div class="slider-readout">
+                    <span id="priceValue">3 278</span>
+                    <span class="slider-unit">NOK</span>
+                  </div>
+                </div>
+                <div class="stepper-group" aria-label="Finjuster pris">
+                  <button class="stepper-btn" id="priceMinus" type="button" aria-label="Reduser pris med 100 kr">−</button>
+                  <div class="stepper-sep"></div>
+                  <button class="stepper-btn" id="pricePlus" type="button" aria-label="Øk pris med 100 kr">+</button>
+                </div>
+              </div>
+
+              <div class="fluid-slider" id="priceSlider" role="slider" tabindex="0" aria-label="Pris i NOK" aria-valuemin="500" aria-valuemax="10000" aria-valuenow="3278">
+                <div class="slider-track-wrap" id="priceTrack">
+                  <div class="slider-fill" id="priceFill"></div>
+                  <div class="slider-thumb" id="priceThumb"></div>
+                </div>
+              </div>
+              <div class="slider-range-labels">
+                <span>500 NOK</span>
+                <span>10 000 NOK</span>
+              </div>
+            </div>
+
+            <div class="row-divider"></div>
+
+            <!-- Duration Stepped Fluid Slider -->
+            <div class="slider-section">
+              <div class="slider-top">
+                <div class="slider-meta-left">
+                  <span class="slider-caption">Arbeidstid</span>
+                  <div class="slider-readout">
+                    <span id="durationValue">1–2 timer</span>
+                  </div>
+                </div>
+                <span class="slider-caption" id="durationStepNote" style="font-variant-numeric: tabular-nums;">Trinn 2 av 8</span>
+              </div>
+
+              <div class="fluid-slider" id="durationSlider" role="slider" tabindex="0" aria-label="Estimert arbeidstid" aria-valuemin="0" aria-valuemax="7" aria-valuenow="1">
+                <div class="slider-track-wrap" id="durationTrack">
+                  <div class="slider-fill" id="durationFill"></div>
+                  <div class="slider-ticks" id="durationTicks"></div>
+                  <div class="slider-thumb" id="durationThumb"></div>
+                </div>
+              </div>
+              <div class="slider-range-labels">
+                <span>&lt; 1 time</span>
+                <span>1 uke+</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Translucent Floating Bottom Action Dock -->
+      <footer class="bottom-dock">
+        <a href="tjeneste.html" class="btn-pill btn-secondary" id="closeBtn">Lukk</a>
+        <button class="btn-pill btn-primary" id="confirmBtn" type="button">
+          <span id="confirmLabel">Bekreft</span>
+        </button>
+      </footer>
+
+      <!-- Live Feedback Toast -->
+      <div class="toast" id="toast" role="status" aria-live="polite">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--ios-green)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 10.5L8.2 14.2L15.8 6.5"/>
+        </svg>
+        <span id="toastText">Endringer lagret</span>
+      </div>
+    </div>
+
+    <!-- Sheet Scrim -->
+    <div class="sheet-scrim" id="sheetScrim"></div>
+
+    <!-- Interruptible Sheet 1: Full Map -->
+    <div class="sheet" id="mapSheet" role="dialog" aria-modal="true" aria-labelledby="mapSheetTitle">
+      <div class="sheet-grab-area" data-sheet-handle><div class="sheet-grabber"></div></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="mapSheetTitle">Plassering</h2>
+        <button class="glass-circle-btn" data-close-sheet aria-label="Lukk kart">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <path d="M2 2l10 10M12 2L2 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="full-map-box">
+          <svg id="fullMapSvg" class="map-svg" viewBox="0 0 360 330" preserveAspectRatio="xMidYMid slice" style="transform-origin:center;transition:transform 320ms cubic-bezier(0.22,1,0.36,1);">
+            <rect width="360" height="330" fill="var(--map-land)"/>
+            <path d="M-20,255 Q90,232 145,275 T375,305 L375,340 L-20,340 Z" fill="var(--map-water)"/>
+            <path d="M225,-10 L370,-10 L370,135 Q300,145 256,112 Q220,85 225,-10 Z" fill="var(--map-park)"/>
+            <g fill="var(--map-building)">
+              <rect x="24" y="28" width="54" height="36" rx="5"/>
+              <rect x="92" y="24" width="46" height="44" rx="5"/>
+              <rect x="150" y="34" width="54" height="32" rx="5"/>
+              <rect x="36" y="92" width="60" height="40" rx="5"/>
+              <rect x="114" y="96" width="50" height="36" rx="5"/>
+              <rect x="206" y="116" width="58" height="42" rx="5"/>
+              <rect x="278" y="156" width="62" height="38" rx="5"/>
+              <rect x="48" y="164" width="54" height="38" rx="5"/>
+              <rect x="130" y="176" width="56" height="40" rx="5"/>
+            </g>
+            <g stroke="var(--map-road-minor)" stroke-width="5" fill="none" stroke-linecap="round">
+              <path d="M-10,80 L370,80"/>
+              <path d="M-10,152 L370,164"/>
+              <path d="M110,-10 L102,340"/>
+              <path d="M266,-10 L276,340"/>
+            </g>
+            <g stroke="var(--map-road-major)" stroke-width="9" fill="none" stroke-linecap="round">
+              <path d="M-10,40 Q140,80 185,165 T375,260"/>
+              <path d="M196,-10 Q186,160 176,340"/>
+            </g>
+            <text x="18" y="72" fill="var(--map-label)" font-size="10" font-weight="600" font-family="-apple-system, sans-serif" letter-spacing="0.06em">STORGATA</text>
+            <text x="260" y="64" fill="var(--map-label)" font-size="9.5" font-weight="600" font-family="-apple-system, sans-serif" letter-spacing="0.06em">SOFIENBERGPARKEN</text>
+            <text x="24" y="294" fill="var(--map-label)" font-size="9" font-weight="600" font-family="-apple-system, sans-serif" letter-spacing="0.08em">AKSELVA</text>
+          </svg>
+          <div class="map-pin-wrap">
+            <div class="map-pin-halo"></div>
+            <div class="map-avatar-pin">
+              <img src="data:image/jpeg;base64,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" alt="Valgt lokasjon">
+            </div>
+          </div>
+          <div class="map-zoom-controls">
+            <button class="map-zoom-btn" id="zoomInBtn" type="button" aria-label="Zoom inn">+</button>
+            <div style="height:0.5px;background:rgba(255,255,255,0.16)"></div>
+            <button class="map-zoom-btn" id="zoomOutBtn" type="button" aria-label="Zoom ut">−</button>
+          </div>
+        </div>
+        <button class="btn-pill btn-primary" data-close-sheet type="button" style="width:100%">Ferdig</button>
+      </div>
+    </div>
+
+    <!-- Interruptible Sheet 2: Edit Address -->
+    <div class="sheet" id="addressSheet" role="dialog" aria-modal="true" aria-labelledby="addressSheetTitle">
+      <div class="sheet-grab-area" data-sheet-handle><div class="sheet-grabber"></div></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="addressSheetTitle">Endre adresse</h2>
+        <button class="glass-circle-btn" data-close-sheet aria-label="Lukk">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <path d="M2 2l10 10M12 2L2 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <input class="sheet-input" id="addressInput" type="text" placeholder="Skriv inn gateadresse og postnummer" value="Storgata 14B, 0184 Oslo">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span class="section-label" style="padding:0 4px;">Forslag i nærheten</span>
+          <button class="suggestion-chip" type="button" data-addr="Storgata 14B, 0184 Oslo">
+            <span class="row-icon" style="width:28px;height:28px;border-radius:8px;">📍</span>
+            <span class="row-body"><span class="row-label">Storgata 14B</span><span class="row-sub">0184 Oslo · Nåværende posisjon</span></span>
+          </button>
+          <button class="suggestion-chip" type="button" data-addr="Thorvald Meyers gate 44, 0552 Oslo">
+            <span class="row-icon" style="width:28px;height:28px;border-radius:8px;">📍</span>
+            <span class="row-body"><span class="row-label">Thorvald Meyers gate 44</span><span class="row-sub">0552 Oslo · Grünerløkka</span></span>
+          </button>
+          <button class="suggestion-chip" type="button" data-addr="Bogstadveien 22, 0355 Oslo">
+            <span class="row-icon" style="width:28px;height:28px;border-radius:8px;">📍</span>
+            <span class="row-body"><span class="row-label">Bogstadveien 22</span><span class="row-sub">0355 Oslo · Majorstuen</span></span>
+          </button>
+        </div>
+        <button class="btn-pill btn-primary" id="saveAddressBtn" type="button" style="width:100%">Lagre adresse</button>
+      </div>
+    </div>
+
+    <!-- Interruptible Sheet 3: Unsaved Changes Confirmation (Apple HIG Agency & Forgiveness) -->
+    <div class="sheet" id="discardSheet" role="dialog" aria-modal="true" aria-labelledby="discardTitle">
+      <div class="sheet-grab-area" data-sheet-handle><div class="sheet-grabber"></div></div>
+      <div class="sheet-header" style="padding-bottom:6px;">
+        <h2 class="sheet-title" id="discardTitle">Forkaste endringer?</h2>
+      </div>
+      <div class="sheet-body">
+        <p style="margin:0 0 6px;font-size:15px;color:var(--label-secondary);line-height:1.45;">
+          Du har ulagrede endringer i denne tjenesteforespørselen. Hvis du lukker nå, går endringene tapt.
+        </p>
+        <button class="btn-pill" id="confirmDiscardBtn" type="button" style="width:100%;background:rgba(255,69,58,0.16);color:var(--ios-red);">
+          Forkast endringer
+        </button>
+        <button class="btn-pill btn-secondary" data-close-sheet type="button" style="width:100%;">
+          Fortsett redigering
+        </button>
+      </div>
+    </div>
+
+    <div class="home-indicator" aria-hidden="true"></div>
+    </main>
+
+    <main class="device-frame reference-frame" aria-label="Original skjermbilde IMG_4506">
+      <div class="dynamic-island" aria-hidden="true"></div>
+      <div class="reference-viewport">
+        <img class="reference-screenshot" src="IMG_4506.PNG" alt="Original skjermbilde av Rediger (IMG_4506)">
+      </div>
+      <div class="home-indicator" aria-hidden="true"></div>
+    </main>
+  </div>
+
+  <div class="studio-bar" aria-label="Visningskontroller">
+    <span>IMG_4506 · Rediger</span>
+    <span class="dot"></span>
+    <span>Rediger sted, kategori, pris &amp; tid</span>
+    <span class="dot"></span>
+    <button class="theme-toggle" id="themeToggle" type="button">☀︎ Lys</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* =========================================================
+     Apple Fluid Physics Engine (WWDC 2018: Designing Fluid Interfaces)
+     - Spring solver parameterized by (dampingRatio, response)
+     - Exponential momentum projection: project(v, d)
+     - Progressive rubber-banding: rubberband(overshoot, dim, c)
+     - Velocity-preserving mid-flight interruption
+     ========================================================= */
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function project(velocityPxPerSec, decelerationRate = 0.998) {
+    return (velocityPxPerSec / 1000) * decelerationRate / (1 - decelerationRate);
+  }
+
+  function rubberband(overshoot, dimension, constant = 0.55) {
+    if (overshoot === 0) return 0;
+    return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
+  }
+
+  class AppleSpring {
+    constructor(initialValue, { dampingRatio = 1.0, response = 0.36, onUpdate, onRest } = {}) {
+      this.value = initialValue;
+      this.target = initialValue;
+      this.velocity = 0;
+      this.dampingRatio = dampingRatio;
+      this.response = response;
+      this.onUpdate = onUpdate || (() => {});
+      this.onRest = onRest || (() => {});
+      this.rafId = null;
+      this.lastTime = 0;
+    }
+
+    setImmediate(val) {
+      this.stop();
+      this.value = val;
+      this.target = val;
+      this.velocity = 0;
+      this.onUpdate(this.value);
+    }
+
+    animateTo(target, { velocity = null, dampingRatio, response } = {}) {
+      this.target = target;
+      if (velocity !== null) this.velocity = velocity;
+      if (dampingRatio !== undefined) this.dampingRatio = dampingRatio;
+      if (response !== undefined) this.response = response;
+
+      if (prefersReducedMotion()) {
+        this.setImmediate(target);
+        this.onRest();
+        return;
+      }
+      if (!this.rafId) {
+        this.lastTime = performance.now();
+        this.rafId = requestAnimationFrame(this._step);
+      }
+    }
+
+    stop() {
+      if (this.rafId) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+    }
+
+    _step = (now) => {
+      const dt = Math.min((now - this.lastTime) / 1000, 0.032);
+      this.lastTime = now;
+
+      const omega = (2 * Math.PI) / Math.max(0.08, this.response);
+      const zeta = this.dampingRatio;
+      const x = this.value - this.target;
+      const v = this.velocity;
+
+      // Semi-implicit sub-stepped spring integration for unconditional stability
+      const substeps = 2;
+      const h = dt / substeps;
+      let curX = x, curV = v;
+      for (let i = 0; i < substeps; i++) {
+        const accel = -omega * omega * curX - 2 * zeta * omega * curV;
+        curV += accel * h;
+        curX += curV * h;
+      }
+
+      this.value = this.target + curX;
+      this.velocity = curV;
+      this.onUpdate(this.value);
+
+      if (Math.abs(curX) < 0.08 && Math.abs(curV) < 0.4) {
+        this.value = this.target;
+        this.velocity = 0;
+        this.onUpdate(this.value);
+        this.rafId = null;
+        this.onRest();
+        return;
+      }
+      this.rafId = requestAnimationFrame(this._step);
+    };
+  }
+
+  /* =========================================================
+     Interruptible Draggable iOS Sheet Controller
+     ========================================================= */
+  const appViewport = document.getElementById('appViewport');
+  const scrim = document.getElementById('sheetScrim');
+  let activeSheet = null;
+
+  class FluidSheet {
+    constructor(el) {
+      this.el = el;
+      this.isOpen = false;
+      this.height = 420;
+      this.samples = [];
+      this.dragging = false;
+      this.startY = 0;
+      this.startSheetY = 0;
+
+      this.spring = new AppleSpring(600, {
+        dampingRatio: 1.0,
+        response: 0.36,
+        onUpdate: (y) => this._applyTransform(y),
+        onRest: () => {
+          if (!this.isOpen) {
+            this.el.style.visibility = 'hidden';
+            scrim.classList.remove('active');
+            if (activeSheet === this) activeSheet = null;
+          }
+        }
+      });
+
+      this.el.style.visibility = 'hidden';
+      this._bindGestures();
+    }
+
+    _applyTransform(y) {
+      this.el.style.transform = `translate3d(0, ${y}px, 0)`;
+      const progress = Math.max(0, Math.min(1, 1 - y / Math.max(this.height, 260)));
+      scrim.style.opacity = (progress * 1).toFixed(3);
+      if (!prefersReducedMotion()) {
+        const scale = 1 - progress * 0.045;
+        const radius = progress * 16;
+        appViewport.style.transform = `scale(${scale.toFixed(4)}) translate3d(0, ${(progress * 8).toFixed(2)}px, 0)`;
+        appViewport.style.borderRadius = `${radius.toFixed(1)}px`;
+      }
+    }
+
+    open() {
+      if (activeSheet && activeSheet !== this) activeSheet.close();
+      activeSheet = this;
+      this.el.style.visibility = 'visible';
+      this.height = this.el.offsetHeight || 420;
+      if (!this.isOpen && this.spring.value > this.height) {
+        this.spring.setImmediate(this.height + 24);
+      }
+      this.isOpen = true;
+      scrim.classList.add('active');
+      this.spring.animateTo(0, { dampingRatio: 0.94, response: 0.36 });
+    }
+
+    close(velocity = 0) {
+      this.isOpen = false;
+      this.height = this.el.offsetHeight || 420;
+      this.spring.animateTo(this.height + 36, {
+        velocity,
+        dampingRatio: 1.0,
+        response: 0.32
+      });
+    }
+
+    _bindGestures() {
+      const handle = this.el.querySelector('[data-sheet-handle]') || this.el;
+      handle.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, input, textarea')) return;
+        // Interrupt mid-flight!
+        this.spring.stop();
+        this.dragging = true;
+        this.height = this.el.offsetHeight || 420;
+        this.startY = e.clientY;
+        this.startSheetY = this.spring.value;
+        this.samples = [{ y: e.clientY, t: performance.now() }];
+        handle.setPointerCapture(e.pointerId);
+      });
+
+      handle.addEventListener('pointermove', (e) => {
+        if (!this.dragging) return;
+        const dy = e.clientY - this.startY;
+        let nextY = this.startSheetY + dy;
+        if (nextY < 0) {
+          // Rubber-band upward past top resting bound
+          nextY = rubberband(nextY, 220, 0.45);
+        }
+        this.spring.value = nextY;
+        this._applyTransform(nextY);
+        const now = performance.now();
+        this.samples.push({ y: e.clientY, t: now });
+        while (this.samples.length > 6 || (this.samples.length > 2 && now - this.samples[0].t > 90)) {
+          this.samples.shift();
+        }
+      });
+
+      const endDrag = () => {
+        if (!this.dragging) return;
+        this.dragging = false;
+        let vy = 0;
+        if (this.samples.length >= 2) {
+          const first = this.samples[0];
+          const last = this.samples[this.samples.length - 1];
+          const dt = (last.t - first.t) / 1000;
+          if (dt > 0.002) vy = (last.y - first.y) / dt;
+        }
+        const projected = this.spring.value + project(vy, 0.992);
+        if (projected > this.height * 0.38) {
+          this.close(vy);
+        } else {
+          this.isOpen = true;
+          this.spring.animateTo(0, { velocity: vy, dampingRatio: 0.84, response: 0.34 });
+        }
+      };
+
+      handle.addEventListener('pointerup', endDrag);
+      handle.addEventListener('pointercancel', endDrag);
+
+      this.el.querySelectorAll('[data-close-sheet]').forEach((btn) => {
+        btn.addEventListener('click', () => this.close());
+      });
+    }
+  }
+
+  const mapSheet = new FluidSheet(document.getElementById('mapSheet'));
+  const addressSheet = new FluidSheet(document.getElementById('addressSheet'));
+  const discardSheet = new FluidSheet(document.getElementById('discardSheet'));
+
+  scrim.addEventListener('click', () => {
+    if (activeSheet) activeSheet.close();
+  });
+
+  /* =========================================================
+     App State & Dirty Tracking
+     ========================================================= */
+  const INITIAL = {
+    address: 'Storgata 14B, 0184 Oslo',
+    request: 'Kunden ønsker å montere en ny stikkontakt i eksisterende hull ved siden av eksisterende uttak.',
+    category: 'Autorisert elektriker',
+    price: 3278,
+    durationIdx: 1
+  };
+
+  const state = { ...INITIAL };
+
+  const dirtyBadge = document.getElementById('dirtyBadge');
+  const resetBtn = document.getElementById('resetBtn');
+
+  function isDirty() {
+    return (
+      state.address !== INITIAL.address ||
+      state.request !== INITIAL.request ||
+      state.category !== INITIAL.category ||
+      state.price !== INITIAL.price ||
+      state.durationIdx !== INITIAL.durationIdx
+    );
+  }
+
+  function syncDirtyUI() {
+    const dirty = isDirty();
+    dirtyBadge.classList.toggle('visible', dirty);
+    resetBtn.classList.toggle('visible', dirty);
+  }
+
+  /* Scroll Edge Fade Effect (§12) */
+  const scrollArea = document.getElementById('scrollArea');
+  const navBar = document.getElementById('navBar');
+  scrollArea.addEventListener('scroll', () => {
+    navBar.classList.toggle('scrolled', scrollArea.scrollTop > 8);
+  }, { passive: true });
+
+  /* =========================================================
+     Toast Feedback
+     ========================================================= */
+  const toastEl = document.getElementById('toast');
+  const toastText = document.getElementById('toastText');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastText.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  /* =========================================================
+     Map & Address Interactions
+     ========================================================= */
+  document.getElementById('mapPreview').addEventListener('click', () => mapSheet.open());
+  document.getElementById('expandMapBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    mapSheet.open();
+  });
+
+  let mapZoom = 1;
+  const fullMapSvg = document.getElementById('fullMapSvg');
+  document.getElementById('zoomInBtn').addEventListener('click', () => {
+    mapZoom = Math.min(1.65, mapZoom + 0.22);
+    fullMapSvg.style.transform = `scale(${mapZoom})`;
+  });
+  document.getElementById('zoomOutBtn').addEventListener('click', () => {
+    mapZoom = Math.max(1, mapZoom - 0.22);
+    fullMapSvg.style.transform = `scale(${mapZoom})`;
+  });
+
+  const addressDisplay = document.getElementById('addressDisplay');
+  const mapChipLabel = document.getElementById('mapChipLabel');
+  const addressInput = document.getElementById('addressInput');
+
+  function applyAddress(val) {
+    const clean = val.trim() || INITIAL.address;
+    state.address = clean;
+    addressDisplay.textContent = clean;
+    mapChipLabel.textContent = clean.split(',')[0];
+    addressInput.value = clean;
+    syncDirtyUI();
+  }
+
+  document.getElementById('addressRow').addEventListener('click', () => {
+    addressInput.value = state.address;
+    addressSheet.open();
+  });
+
+  document.querySelectorAll('.suggestion-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyAddress(btn.dataset.addr);
+      addressSheet.close();
+      showToast('Adresse oppdatert');
+    });
+  });
+
+  document.getElementById('saveAddressBtn').addEventListener('click', () => {
+    applyAddress(addressInput.value);
+    addressSheet.close();
+    showToast('Adresse oppdatert');
+  });
+
+  /* =========================================================
+     Request Description Textarea
+     ========================================================= */
+  const requestInput = document.getElementById('requestInput');
+  const charCount = document.getElementById('charCount');
+
+  function updateRequestMeta() {
+    charCount.textContent = `${requestInput.value.length} / 240`;
+  }
+
+  requestInput.addEventListener('input', () => {
+    state.request = requestInput.value;
+    updateRequestMeta();
+    syncDirtyUI();
+  });
+
+  document.getElementById('focusRequestBtn').addEventListener('click', () => {
+    requestInput.focus();
+  });
+  updateRequestMeta();
+
+  /* =========================================================
+     Spring-Animated Category Picker
+     ========================================================= */
+  const CATEGORIES = [
+    'Autorisert elektriker',
+    'Rørlegger og VVS',
+    'Maler og overflate',
+    'Snekker og tømrer',
+    'Flislegger og mur',
+    'Generell håndverker'
+  ];
+
+  const categoryDrawer = document.getElementById('categoryDrawer');
+  const categoryList = document.getElementById('categoryList');
+  const categoryToggle = document.getElementById('categoryToggle');
+  const categoryChevron = document.getElementById('categoryChevron');
+  const selectedCategoryLabel = document.getElementById('selectedCategoryLabel');
+  let catOpen = false;
+
+  const catSpring = new AppleSpring(0, {
+    dampingRatio: 1.0,
+    response: 0.34,
+    onUpdate: (h) => {
+      categoryDrawer.style.height = `${Math.max(0, h).toFixed(1)}px`;
+    }
+  });
+
+  function renderCategories() {
+    categoryList.innerHTML = '';
+    CATEGORIES.forEach((cat) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cat-option' + (state.category === cat ? ' selected' : '');
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', state.category === cat ? 'true' : 'false');
+      btn.innerHTML = `
+        <span>${cat}</span>
+        <svg class="cat-check" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 10.5L8.2 14.2L15.8 6.5"/>
+        </svg>`;
+      btn.addEventListener('click', () => {
+        state.category = cat;
+        selectedCategoryLabel.textContent = cat;
+        renderCategories();
+        syncDirtyUI();
+        setTimeout(() => toggleCategoryDrawer(false), 120);
+      });
+      categoryList.appendChild(btn);
+    });
+  }
+
+  function toggleCategoryDrawer(force) {
+    catOpen = typeof force === 'boolean' ? force : !catOpen;
+    categoryToggle.setAttribute('aria-expanded', String(catOpen));
+    categoryChevron.classList.toggle('open', catOpen);
+    catSpring.animateTo(catOpen ? categoryList.scrollHeight : 0, {
+      dampingRatio: 1.0,
+      response: 0.34
+    });
+  }
+
+  categoryToggle.addEventListener('click', () => toggleCategoryDrawer());
+  renderCategories();
+
+  /* =========================================================
+     Fluid Direct-Manipulation Sliders (Price & Duration)
+     ========================================================= */
+  function formatNOK(n) {
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+
+  function setupFluidSlider({
+    container,
+    track,
+    fill,
+    thumb,
+    min,
+    max,
+    initial,
+    discreteSteps = null,
+    onValue
+  }) {
+    let ratio = (initial - min) / (max - min);
+    let dragging = false;
+    let samples = [];
+
+    const posSpring = new AppleSpring(ratio, {
+      dampingRatio: 0.88,
+      response: 0.28,
+      onUpdate: (r) => render(r, thumbScaleSpring.value, stretchSpring.value)
+    });
+
+    const thumbScaleSpring = new AppleSpring(1, {
+      dampingRatio: 0.82,
+      response: 0.22,
+      onUpdate: (s) => render(posSpring.value, s, stretchSpring.value)
+    });
+
+    const stretchSpring = new AppleSpring(0, {
+      dampingRatio: 0.82,
+      response: 0.28,
+      onUpdate: (ox) => render(posSpring.value, thumbScaleSpring.value, ox)
+    });
+
+    function render(r, scale, stretchPx) {
+      const clamped = Math.max(0, Math.min(1, r));
+      const pct = (clamped * 100).toFixed(3) + '%';
+      fill.style.width = pct;
+      thumb.style.left = pct;
+      thumb.style.transform = `scale(${scale.toFixed(3)})`;
+      if (Math.abs(stretchPx) > 0.05) {
+        const stretchRatio = 1 + Math.abs(stretchPx) / 260;
+        const origin = stretchPx < 0 ? 'right center' : 'left center';
+        track.style.transformOrigin = origin;
+        track.style.transform = `translate3d(${(stretchPx * 0.35).toFixed(2)}px, 0, 0) scaleX(${stretchRatio.toFixed(4)})`;
+      } else {
+        track.style.transform = 'none';
+      }
+    }
+
+    function updateFromClientX(clientX, commit = false) {
+      const rect = track.getBoundingClientRect();
+      const raw = (clientX - rect.left) / rect.width;
+      let overshootPx = 0;
+      if (raw < 0) overshootPx = rubberband(raw * rect.width, 90, 0.32);
+      else if (raw > 1) overshootPx = rubberband((raw - 1) * rect.width, 90, 0.32);
+
+      const clamped = Math.max(0, Math.min(1, raw));
+      posSpring.setImmediate(clamped);
+      stretchSpring.setImmediate(overshootPx);
+
+      const val = min + clamped * (max - min);
+      const output = discreteSteps ? Math.round(val) : Math.round(val);
+      onValue(output, commit);
+    }
+
+    container.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      container.classList.add('dragging');
+      container.setPointerCapture(e.pointerId);
+      posSpring.stop();
+      stretchSpring.stop();
+      thumbScaleSpring.animateTo(1.22, { dampingRatio: 0.85, response: 0.2 });
+      samples = [{ x: e.clientX, t: performance.now() }];
+      updateFromClientX(e.clientX, false);
+    });
+
+    container.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const now = performance.now();
+      samples.push({ x: e.clientX, t: now });
+      while (samples.length > 5 || (samples.length > 2 && now - samples[0].t > 80)) {
+        samples.shift();
+      }
+      updateFromClientX(e.clientX, false);
+    });
+
+    const release = () => {
+      if (!dragging) return;
+      dragging = false;
+      container.classList.remove('dragging');
+      thumbScaleSpring.animateTo(1, { dampingRatio: 0.86, response: 0.24 });
+      stretchSpring.animateTo(0, { dampingRatio: 0.78, response: 0.3 });
+
+      if (discreteSteps) {
+        const rect = track.getBoundingClientRect();
+        let vx = 0;
+        if (samples.length >= 2) {
+          const dt = (samples[samples.length - 1].t - samples[0].t) / 1000;
+          if (dt > 0.003) vx = (samples[samples.length - 1].x - samples[0].x) / dt;
+        }
+        // Apple momentum projection to nearest discrete detent!
+        const currentPx = posSpring.value * rect.width;
+        const projectedPx = currentPx + project(vx, 0.99);
+        const projectedRatio = Math.max(0, Math.min(1, projectedPx / rect.width));
+        const stepIdx = Math.round(projectedRatio * (max - min));
+        const targetRatio = stepIdx / (max - min);
+        posSpring.animateTo(targetRatio, {
+          velocity: vx / rect.width,
+          dampingRatio: 0.82,
+          response: 0.28
+        });
+        onValue(min + stepIdx, true);
+      } else {
+        onValue(Math.round(min + posSpring.value * (max - min)), true);
+      }
+    };
+
+    container.addEventListener('pointerup', release);
+    container.addEventListener('pointercancel', release);
+
+    // Keyboard accessibility
+    container.addEventListener('keydown', (e) => {
+      const step = discreteSteps ? 1 : 100;
+      const cur = min + posSpring.value * (max - min);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        setValue(Math.min(max, cur + step), true);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        setValue(Math.max(min, cur - step), true);
+      }
+    });
+
+    function setValue(val, animate = true) {
+      const clamped = Math.max(min, Math.min(max, val));
+      const r = (clamped - min) / (max - min);
+      if (animate) posSpring.animateTo(r, { dampingRatio: 0.92, response: 0.28 });
+      else posSpring.setImmediate(r);
+      onValue(clamped, true);
+    }
+
+    render(ratio, 1, 0);
+    return { setValue };
+  }
+
+  // Price Slider (500 - 10 000 NOK, starts at exact 3 278 NOK from IMG_4506!)
+  const priceValueEl = document.getElementById('priceValue');
+  const priceSliderEl = document.getElementById('priceSlider');
+
+  const priceCtrl = setupFluidSlider({
+    container: priceSliderEl,
+    track: document.getElementById('priceTrack'),
+    fill: document.getElementById('priceFill'),
+    thumb: document.getElementById('priceThumb'),
+    min: 500,
+    max: 10000,
+    initial: INITIAL.price,
+    onValue: (val) => {
+      state.price = val;
+      priceValueEl.textContent = formatNOK(val);
+      priceSliderEl.setAttribute('aria-valuenow', String(val));
+      syncDirtyUI();
+    }
+  });
+
+  document.getElementById('priceMinus').addEventListener('click', () => {
+    priceCtrl.setValue(Math.max(500, Math.round((state.price - 100) / 50) * 50), true);
+  });
+  document.getElementById('pricePlus').addEventListener('click', () => {
+    priceCtrl.setValue(Math.min(10000, Math.round((state.price + 100) / 50) * 50), true);
+  });
+
+  // Duration Stepped Slider (8 meaningful detents, starts at "1–2 timer"!)
+  const DURATIONS = [
+    '< 1 time',
+    '1–2 timer',
+    '2–4 timer',
+    '4–6 timer',
+    '1 dag',
+    '2 dager',
+    '3–5 dager',
+    '1 uke+'
+  ];
+
+  const durationValueEl = document.getElementById('durationValue');
+  const durationStepNote = document.getElementById('durationStepNote');
+  const durationTicks = document.getElementById('durationTicks');
+  const durationSliderEl = document.getElementById('durationSlider');
+
+  DURATIONS.forEach(() => {
+    const dot = document.createElement('span');
+    dot.className = 'slider-tick';
+    durationTicks.appendChild(dot);
+  });
+
+  function updateDurationTicks(idx) {
+    Array.from(durationTicks.children).forEach((dot, i) => {
+      dot.classList.toggle('passed', i <= idx);
+    });
+  }
+
+  const durationCtrl = setupFluidSlider({
+    container: durationSliderEl,
+    track: document.getElementById('durationTrack'),
+    fill: document.getElementById('durationFill'),
+    thumb: document.getElementById('durationThumb'),
+    min: 0,
+    max: DURATIONS.length - 1,
+    initial: INITIAL.durationIdx,
+    discreteSteps: true,
+    onValue: (idx) => {
+      state.durationIdx = idx;
+      durationValueEl.textContent = DURATIONS[idx];
+      durationStepNote.textContent = `Trinn ${idx + 1} av ${DURATIONS.length}`;
+      durationSliderEl.setAttribute('aria-valuenow', String(idx));
+      durationSliderEl.setAttribute('aria-valuetext', DURATIONS[idx]);
+      updateDurationTicks(idx);
+      syncDirtyUI();
+    }
+  });
+  updateDurationTicks(INITIAL.durationIdx);
+
+  /* =========================================================
+     Reset / Close / Confirm Actions
+     ========================================================= */
+  function resetAll() {
+    applyAddress(INITIAL.address);
+    requestInput.value = INITIAL.request;
+    state.request = INITIAL.request;
+    updateRequestMeta();
+    state.category = INITIAL.category;
+    selectedCategoryLabel.textContent = INITIAL.category;
+    renderCategories();
+    priceCtrl.setValue(INITIAL.price, true);
+    durationCtrl.setValue(INITIAL.durationIdx, true);
+    syncDirtyUI();
+  }
+
+  resetBtn.addEventListener('click', () => {
+    resetAll();
+    showToast('Tilbakestilt til opprinnelig');
+  });
+
+  function handleExitAttempt(e) {
+    if (isDirty()) {
+      e.preventDefault();
+      discardSheet.open();
+    }
+  }
+
+  document.getElementById('backBtn').addEventListener('click', handleExitAttempt);
+  document.getElementById('closeBtn').addEventListener('click', handleExitAttempt);
+
+  document.getElementById('confirmDiscardBtn').addEventListener('click', () => {
+    window.location.href = 'tjeneste.html';
+  });
+
+  const confirmBtn = document.getElementById('confirmBtn');
+  const confirmLabel = document.getElementById('confirmLabel');
+  confirmBtn.addEventListener('click', () => {
+    Object.assign(INITIAL, state);
+    syncDirtyUI();
+    confirmBtn.classList.add('saved');
+    confirmLabel.textContent = 'Lagret ✓';
+    showToast('Forespørsel oppdatert');
+    setTimeout(() => {
+      confirmBtn.classList.remove('saved');
+      confirmLabel.textContent = 'Bekreft';
+    }, 1500);
+  });
+
+  /* Studio Theme Switcher */
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    themeToggle.textContent = next === 'dark' ? '☀︎ Lys' : '☾ Mørk';
+  });
+})();
+</script>
+</body>
+</html>

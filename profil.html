@@ -1,0 +1,3062 @@
+<!DOCTYPE html>
+<html lang="no" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>VÖR — Profil &amp; Meny (IMG_4511 · Apple HIG)</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — APPLE iOS 18 DARK MODE + VÖR LAVENDER SYSTEM
+       ========================================================================= */
+    :root {
+      --studio-bg: #08070C;
+      --canvas: #111016;
+      --surface: #1C1B24;
+      --surface-elevated: #23222E;
+      --surface-nested: #252431;
+      --surface-tertiary: #2F2D3E;
+
+      --hairline: rgba(255, 255, 255, 0.08);
+      --border-card: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.14);
+
+      --accent: #C6B7FF;
+      --accent-deep: #AF9BFF;
+      --accent-soft: rgba(198, 183, 255, 0.14);
+      --accent-border: rgba(198, 183, 255, 0.30);
+      --accent-ink: #151126;
+
+      --text-primary: #F5F4FA;
+      --text-body: #E5E3F0;
+      --text-secondary: #9E9AB2;
+      --text-tertiary: #6E6A82;
+
+      --ios-green: #30D158;
+      --ios-green-soft: rgba(48, 209, 88, 0.14);
+      --ios-amber: #FF9F0A;
+      --ios-amber-soft: rgba(255, 159, 10, 0.15);
+      --ios-gold: #FFD60A;
+      --ios-gold-soft: rgba(255, 214, 10, 0.14);
+      --ios-red: #FF453A;
+      --ios-coral: #FF6961;
+      --ios-red-soft: rgba(255, 69, 58, 0.14);
+      --ios-blue: #64D2FF;
+      --ios-blue-soft: rgba(100, 210, 255, 0.14);
+
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --nav-spring: cubic-bezier(0.32, 0.72, 0, 1);
+      --font-ios: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+      --bg-chrome: rgba(17, 16, 22, 0.82);
+      --bg-glass-btn: rgba(255, 255, 255, 0.09);
+      --bg-glass-btn-press: rgba(255, 255, 255, 0.17);
+    }
+
+    [data-theme="light"] {
+      --studio-bg: #E7E7EE;
+      --canvas: #F2F2F7;
+      --surface: #FFFFFF;
+      --surface-elevated: #F8F8FB;
+      --surface-nested: #F4F4F9;
+      --surface-tertiary: #E5E5ED;
+
+      --hairline: rgba(60, 60, 67, 0.11);
+      --border-card: rgba(60, 60, 67, 0.08);
+      --border-strong: rgba(60, 60, 67, 0.16);
+
+      --accent: #5B46E8;
+      --accent-deep: #4A36D4;
+      --accent-soft: rgba(91, 70, 232, 0.11);
+      --accent-border: rgba(91, 70, 232, 0.24);
+      --accent-ink: #FFFFFF;
+
+      --text-primary: #1C1C1E;
+      --text-body: #2C2C2E;
+      --text-secondary: rgba(60, 60, 67, 0.66);
+      --text-tertiary: rgba(60, 60, 67, 0.42);
+
+      --ios-green: #248A3D;
+      --ios-green-soft: rgba(36, 138, 61, 0.12);
+      --ios-amber: #C97A00;
+      --ios-amber-soft: rgba(201, 122, 0, 0.12);
+      --ios-gold: #C97A00;
+      --ios-gold-soft: rgba(201, 122, 0, 0.12);
+      --ios-red: #D70015;
+      --ios-coral: #D70015;
+      --ios-red-soft: rgba(215, 0, 21, 0.10);
+      --ios-blue: #007AFF;
+      --ios-blue-soft: rgba(0, 122, 255, 0.12);
+
+      --bg-chrome: rgba(242, 242, 247, 0.84);
+      --bg-glass-btn: rgba(120, 120, 128, 0.12);
+      --bg-glass-btn-press: rgba(120, 120, 128, 0.22);
+    }
+
+    [data-theme="light"] .ios-status-bar,
+    [data-theme="light"] .ios-navbar {
+      background: rgba(242, 242, 247, 0.84);
+    }
+    [data-theme="light"] .ios-navbar::after {
+      background: linear-gradient(to bottom, rgba(242, 242, 247, 0.84), transparent);
+    }
+    [data-theme="light"] .ios-tab-bar {
+      background: rgba(242, 242, 247, 0.88);
+    }
+    [data-theme="light"] .ios-red-badge {
+      border-color: #F2F2F7;
+    }
+    [data-theme="light"] .ios-sheet {
+      background: #F8F8FB;
+    }
+    [data-theme="light"] .ios-alert-dialog,
+    [data-theme="light"] .ios-toast {
+      background: rgba(255, 255, 255, 0.96);
+    }
+    [data-theme="light"] .pill-group,
+    [data-theme="light"] .hig-inspector {
+      background: rgba(255, 255, 255, 0.86);
+      border-color: rgba(60, 60, 67, 0.12);
+    }
+    [data-theme="light"] .battery-body {
+      border-color: rgba(28, 28, 30, 0.48);
+    }
+    [data-theme="light"] .battery-fill {
+      background: #1C1C1E;
+    }
+    [data-theme="light"] .battery-cap {
+      background: rgba(28, 28, 30, 0.45);
+    }
+    [data-theme="light"] .home-indicator {
+      background: rgba(28, 28, 30, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--studio-bg);
+      color: var(--text-primary);
+      font-family: var(--font-ios);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Ambient Studio Backdrop */
+    .studio-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .studio-glow::before {
+      content: "";
+      position: absolute;
+      top: -190px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 860px;
+      height: 520px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(198, 183, 255, 0.09) 0%, rgba(198, 183, 255, 0) 70%);
+    }
+    .studio-glow::after {
+      content: "";
+      position: absolute;
+      bottom: -210px;
+      right: -130px;
+      width: 580px;
+      height: 440px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(100, 110, 255, 0.07) 0%, rgba(100, 110, 255, 0) 70%);
+    }
+
+    /* =========================================================================
+       2. STUDIO SHELL & EXTERNAL CONTROL TOOLBAR
+       ========================================================================= */
+    .studio-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .studio-header {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .studio-brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+
+    .studio-brand-meta h1 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .studio-pill-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--hairline);
+      color: var(--text-secondary);
+    }
+
+    .studio-brand-meta p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 999px;
+      background: #14131D;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .pill-btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease-out;
+      white-space: nowrap;
+    }
+    .pill-btn:hover { color: var(--text-primary); }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 2px 10px rgba(198, 183, 255, 0.28);
+    }
+
+    .pill-count {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .pill-btn.active .pill-count {
+      background: rgba(21, 17, 38, 0.16);
+      color: var(--accent-ink);
+    }
+
+    /* Main Stage */
+    .studio-stage {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .frames-stage {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    @media (max-width: 920px) {
+      .studio-stage {
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+      }
+      .studio-header { justify-content: center; }
+    }
+
+    /* =========================================================================
+       3. REALISTIC IPHONE 16 PRO CHASSIS (393x852 LOGICAL)
+       ========================================================================= */
+    .iphone-stage-slot {
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .iphone-chassis {
+      position: relative;
+      width: 413px;
+      height: 872px;
+      padding: 10px;
+      border-radius: 56px;
+      background: linear-gradient(145deg, #2B2936 0%, #16151E 40%, #0D0C12 100%);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.16),
+        0 0 0 4px #1B1A23,
+        0 0 0 5.5px rgba(255, 255, 255, 0.08),
+        0 40px 100px -15px rgba(0, 0, 0, 0.88),
+        0 0 120px -30px rgba(198, 183, 255, 0.16);
+      transform-origin: top center;
+      user-select: none;
+    }
+
+    .hw-btn {
+      position: absolute;
+      background: #2E2C39;
+      border-radius: 2px;
+    }
+    .hw-action { left: -3.5px; top: 132px; width: 3px; height: 28px; }
+    .hw-vol-up { left: -3.5px; top: 184px; width: 3px; height: 50px; }
+    .hw-vol-dn { left: -3.5px; top: 248px; width: 3px; height: 50px; }
+    .hw-power  { right: -3.5px; top: 204px; width: 3px; height: 74px; }
+
+    @media (max-height: 980px) and (min-width: 520px) {
+      .frames-stage {
+        gap: 16px;
+      }
+      .iphone-chassis {
+        transform: scale(0.88);
+        margin-bottom: -104px;
+      }
+    }
+    @media (max-height: 840px) and (min-width: 520px) {
+      .frames-stage {
+        gap: 0;
+      }
+      .iphone-chassis {
+        transform: scale(0.80);
+        margin-bottom: -174px;
+      }
+    }
+
+    .reference-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      border-radius: inherit;
+      background: #2C293B;
+      scrollbar-width: none;
+    }
+    .reference-viewport::-webkit-scrollbar { display: none; }
+    .reference-screenshot {
+      width: 100%;
+      min-height: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .reference-dynamic-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 33px;
+      border-radius: 999px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 11px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    /* Full-bleed native mobile experience on narrow phone viewports */
+    @media (max-width: 500px) {
+      .studio-wrapper { padding: 0; }
+      .studio-header, .studio-bar, .studio-footer, .hig-inspector, .hw-btn, .studio-glow, .reference-slot { display: none !important; }
+      .studio-stage { width: 100%; gap: 0; }
+      .frames-stage { width: 100%; display: block; }
+      .iphone-stage-slot { width: 100%; }
+      .iphone-chassis {
+        width: 100%;
+        height: 100dvh;
+        padding: 0;
+        border-radius: 0;
+        background: var(--canvas);
+        box-shadow: none;
+        transform: none;
+        margin-bottom: 0;
+      }
+      .iphone-screen {
+        width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+      }
+      .ios-status-bar, .home-indicator { display: none; }
+      .ios-navbar { top: 0; padding-top: max(8px, env(safe-area-inset-top)); height: auto; min-height: 48px; }
+      .meny-content { padding-top: max(14px, env(safe-area-inset-top)); }
+      .ios-tab-bar { height: calc(64px + env(safe-area-inset-bottom)); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+    }
+
+    .iphone-screen {
+      position: relative;
+      width: 393px;
+      height: 852px;
+      border-radius: 46px;
+      background: var(--canvas);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+    }
+
+    /* Background Viewport — scales back smoothly when a modal sheet opens (Apple §12) */
+    .app-viewport {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--canvas);
+      transform-origin: center top;
+      will-change: transform;
+    }
+
+    /* =========================================================================
+       4. REALISTIC iOS STATUS BAR & DYNAMIC ISLAND (17:57 · 46% matching IMG_4511)
+       ========================================================================= */
+    .ios-status-bar {
+      position: relative;
+      z-index: 60;
+      height: 54px;
+      padding: 14px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      background: rgba(17, 16, 22, 0.82);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+    }
+
+    .status-time {
+      width: 60px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .dynamic-island {
+      width: 118px;
+      height: 33px;
+      border-radius: 999px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 11px;
+    }
+
+    .island-lens {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, #243354 0%, #0E1320 65%, #05070D 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .status-right {
+      width: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      color: var(--text-primary);
+    }
+
+    .battery-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.5px;
+    }
+    .battery-body {
+      position: relative;
+      width: 25px;
+      height: 13px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      padding: 1.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .battery-fill {
+      position: absolute;
+      left: 1.5px;
+      top: 1.5px;
+      bottom: 1.5px;
+      width: 48%;
+      border-radius: 2px;
+      background: #FFFFFF;
+    }
+    .battery-pct {
+      position: relative;
+      z-index: 2;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #F5F4FA;
+      text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .battery-cap {
+      width: 1.5px;
+      height: 4px;
+      border-radius: 0 2px 2px 0;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    /* =========================================================================
+       5. FROSTED NAVIGATION BAR & SCROLL EDGE EFFECT (§12)
+       ========================================================================= */
+    .ios-navbar {
+      position: absolute;
+      top: 54px;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      height: 46px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      background: rgba(17, 16, 22, 0.84);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Soft Scroll Edge Fade instead of a harsh static divider (§12) */
+    .ios-navbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -16px;
+      height: 16px;
+      background: linear-gradient(to bottom, rgba(17, 16, 22, 0.84), transparent);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .ios-navbar.scrolled {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .ios-navbar.scrolled::after {
+      opacity: 1;
+    }
+
+    .inline-nav-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .nav-text-action {
+      min-height: 44px;
+      padding: 0 4px;
+      font-size: 16.5px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      transition: opacity 0.14s ease, transform 0.1s ease-out;
+    }
+    .nav-text-action:active {
+      opacity: 0.55;
+      transform: scale(0.96);
+    }
+
+    .ios-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .ios-scroll::-webkit-scrollbar { display: none; }
+
+    .profile-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .large-title {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       6. PROFIL & MENY CONTENT (APPLE-ID SUMMARY CARD + INSET GROUPED LISTS)
+       ========================================================================= */
+    .meny-content {
+      padding: 10px 16px 108px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Compact Apple-ID–Style Profile Summary Card */
+    .profile-summary-card {
+      position: relative;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-card);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+    }
+
+    .profile-top-row {
+      padding: 14px 14px 13px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .profile-avatar-btn {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid rgba(198, 183, 255, 0.42);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+      background: var(--surface-nested);
+      transition: transform 0.12s ease-out;
+    }
+    .profile-avatar-btn:active {
+      transform: scale(0.94);
+    }
+    .profile-avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.06);
+    }
+
+    .profile-identity {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .profile-name-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .rating-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2.5px 7.5px;
+      border-radius: 999px;
+      background: var(--ios-gold-soft);
+      border: 1px solid rgba(255, 214, 10, 0.28);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ios-gold);
+      transition: transform 0.1s ease-out;
+    }
+    .rating-pill:active { transform: scale(0.94); }
+
+    /* Cleanly Truncated Tappable Email — Never Overflows Card Edge */
+    .profile-email-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      text-align: left;
+      padding: 2px 0;
+      border-radius: 6px;
+      transition: opacity 0.14s ease;
+    }
+    .profile-email-btn:active { opacity: 0.6; }
+    .profile-email-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+    .profile-email-copy-icon {
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+
+    .profile-card-divider {
+      height: 0.5px;
+      background: var(--hairline);
+      margin: 0 14px;
+    }
+
+    /* Inline 3-Item Status & Contact Strip */
+    .profile-strip {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.85fr 1.25fr 0.85fr;
+      align-items: stretch;
+    }
+
+    .strip-item {
+      position: relative;
+      min-height: 44px;
+      padding: 8px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-body);
+      min-width: 0;
+      transition: background 0.14s ease;
+    }
+    .strip-item:active { background: rgba(255, 255, 255, 0.06); }
+    .strip-item + .strip-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 0.5px;
+      background: var(--hairline);
+    }
+    .strip-item span.strip-txt {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .strip-item.action-lavender {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .strip-item.status-green {
+      color: var(--ios-green);
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ios-green);
+      box-shadow: 0 0 8px rgba(48, 209, 88, 0.65);
+      flex-shrink: 0;
+    }
+
+    /* Apple HIG Inset Grouped Sections */
+    .hig-section-header {
+      margin: 2px 0 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .grouped-card {
+      position: relative;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-card);
+    }
+
+    .grouped-card-inner {
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .grouped-row {
+      position: relative;
+      width: 100%;
+      min-height: 49px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: background 0.12s ease;
+    }
+    .grouped-row.clickable:active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .grouped-sep {
+      height: 0.5px;
+      margin-left: 54px;
+      background: var(--hairline);
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .icon-badge-28 {
+      width: 28px;
+      height: 28px;
+      border-radius: 7.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-badge-28.lavender { background: var(--accent-soft); color: var(--accent); }
+    .icon-badge-28.green    { background: var(--ios-green-soft); color: var(--ios-green); }
+    .icon-badge-28.amber    { background: var(--ios-amber-soft); color: var(--ios-amber); }
+    .icon-badge-28.blue     { background: var(--ios-blue-soft); color: var(--ios-blue); }
+    .icon-badge-28.neutral  { background: rgba(255, 255, 255, 0.08); color: var(--text-body); }
+
+    .row-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .row-title {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+    .row-sub {
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.32;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .row-trailing-val {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+    .row-trailing-green {
+      font-size: 14px;
+      font-weight: 500;
+      color: #63DA81;
+    }
+
+    /* Separated Session & Destructive Controls */
+    .session-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .logout-grouped-btn {
+      width: 100%;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-card);
+      color: var(--ios-coral);
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.14s ease, transform 0.12s ease-out;
+    }
+    .logout-grouped-btn:active {
+      background: rgba(255, 105, 97, 0.12);
+      transform: scale(0.975);
+    }
+
+    .destructive-separator {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .destructive-caption {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      text-align: center;
+      line-height: 1.38;
+      max-width: 280px;
+    }
+
+    .delete-account-btn {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ios-red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s ease, transform 0.1s ease-out;
+    }
+    .delete-account-btn:hover,
+    .delete-account-btn:active {
+      background: var(--ios-red-soft);
+    }
+    .delete-account-btn:active { transform: scale(0.96); }
+
+    .version-footer {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      text-align: center;
+      letter-spacing: -0.01em;
+    }
+
+    /* =========================================================================
+       7. FROSTED BOTTOM iOS TAB BAR & HOME INDICATOR
+       ========================================================================= */
+    .ios-tab-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      height: 82px;
+      padding: 6px 10px 22px;
+      background: rgba(19, 18, 26, 0.86);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border-top: 0.5px solid var(--hairline);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+    }
+
+    .tab-item {
+      min-height: 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-secondary);
+      transition: color 0.18s ease, transform 0.12s ease-out;
+    }
+    .tab-item:active { transform: scale(0.93); }
+    .tab-item.active { color: var(--accent); }
+    .tab-item span.tab-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .tab-icon-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ios-red-badge {
+      position: absolute;
+      top: -5px;
+      right: -13px;
+      min-width: 20px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--ios-red);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid #13121A;
+    }
+
+    .home-indicator {
+      position: absolute;
+      left: 50%;
+      bottom: 7px;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.30);
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    /* =========================================================================
+       8. INTERRUPTIBLE DRAGGABLE iOS BOTTOM SHEETS (APPLE FLUID PHYSICS)
+       ========================================================================= */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.60);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .sheet-backdrop.active {
+      pointer-events: auto;
+    }
+
+    .ios-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 95;
+      max-height: 86%;
+      border-radius: 26px 26px 0 0;
+      background: #1C1B24;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0 18px 34px;
+      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.68);
+      transform: translate3d(0, 105%, 0);
+      will-change: transform;
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+      touch-action: none;
+    }
+
+    .sheet-grab-area {
+      padding: 10px 0 12px;
+      display: flex;
+      justify-content: center;
+      cursor: grab;
+      flex-shrink: 0;
+    }
+    .sheet-grab-area:active { cursor: grabbing; }
+
+    .sheet-grabber {
+      width: 38px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .sheet-scroll-body {
+      overflow-y: auto;
+      scrollbar-width: none;
+      touch-action: pan-y;
+    }
+    .sheet-scroll-body::-webkit-scrollbar { display: none; }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      min-height: 36px;
+    }
+    .sheet-header h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .sheet-header.centered {
+      display: grid;
+      grid-template-columns: 76px 1fr 76px;
+      align-items: center;
+    }
+    .sheet-header.centered h3 {
+      text-align: center;
+      font-size: 16.5px;
+      font-weight: 600;
+    }
+    .sheet-action-link {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .sheet-action-link.primary {
+      justify-content: flex-end;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .sheet-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease-out, background 0.14s ease;
+    }
+    .sheet-close-btn:active {
+      transform: scale(0.92);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .ios-form-group {
+      border-radius: 14px;
+      background: var(--surface-nested);
+      border: 1px solid var(--border-card);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .ios-form-field {
+      padding: 10px 14px;
+      border-bottom: 0.5px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ios-form-field:last-child { border-bottom: none; }
+    .ios-form-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+    .ios-form-input, .ios-form-textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      color: var(--text-primary);
+      padding: 2px 0;
+    }
+    .ios-form-input::placeholder, .ios-form-textarea::placeholder {
+      color: var(--text-tertiary);
+    }
+    .ios-form-textarea {
+      resize: none;
+      min-height: 82px;
+      line-height: 1.42;
+    }
+
+    .sheet-option-list {
+      border-radius: 14px;
+      background: var(--surface-nested);
+      border: 1px solid var(--border-card);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .sheet-option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      border-bottom: 0.5px solid var(--hairline);
+      text-align: left;
+      transition: background 0.14s ease;
+    }
+    .sheet-option-btn:last-child { border-bottom: none; }
+    .sheet-option-btn:active { background: rgba(255, 255, 255, 0.06); }
+    .sheet-option-btn.highlighted {
+      background: rgba(198, 183, 255, 0.11);
+    }
+
+    .primary-full-btn {
+      width: 100%;
+      height: 50px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #D1C4FF 0%, #B4A0FF 100%);
+      color: var(--accent-ink);
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 10px 26px rgba(175, 155, 255, 0.28);
+      transition: transform 0.12s ease-out, filter 0.18s ease;
+    }
+    .primary-full-btn:active { transform: scale(0.97); }
+
+    .sheet-secondary-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface-nested);
+      border: 1px solid var(--border-card);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 0.12s ease-out, background 0.14s ease;
+    }
+    .sheet-secondary-btn:active { transform: scale(0.975); background: var(--surface-tertiary); }
+
+    .summary-grid {
+      border-radius: 14px;
+      background: var(--surface-nested);
+      border: 1px solid var(--border-card);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      gap: 12px;
+    }
+    .summary-row span:first-child { color: var(--text-secondary); }
+    .summary-row span:last-child  { color: var(--text-primary); font-weight: 600; text-align: right; }
+
+    .empty-card {
+      border-radius: 18px;
+      background: var(--surface-nested);
+      border: 1px solid var(--border-card);
+      padding: 30px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .empty-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .empty-card h4 { margin: 0; font-size: 16.5px; font-weight: 600; }
+    .empty-card p { margin: 6px 0 0; max-width: 260px; font-size: 13px; line-height: 1.44; color: var(--text-secondary); }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .step-item { display: flex; align-items: flex-start; gap: 12px; }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 11px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: var(--accent); font-size: 14px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-item h4 { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-primary); }
+    .step-item p { margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+
+    /* Native iOS Share Sheet Tiles */
+    .share-app-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .share-app-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .share-app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      transition: transform 0.12s ease-out;
+    }
+    .share-app-tile:active .share-app-icon { transform: scale(0.92); }
+
+    /* Feedback Star Rating */
+    .star-rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 0 16px;
+    }
+    .star-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-nested);
+      border: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--text-tertiary);
+      transition: transform 0.14s var(--spring), color 0.16s ease, border-color 0.16s ease;
+    }
+    .star-btn.lit {
+      color: var(--ios-gold);
+      border-color: rgba(255, 214, 10, 0.35);
+      background: var(--ios-gold-soft);
+    }
+    .star-btn:active { transform: scale(0.9); }
+
+    .reader-box {
+      border-radius: 14px;
+      background: var(--surface-nested);
+      border: 1px solid var(--border-card);
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-body);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .reader-box h4 { margin: 0; font-size: 14px; font-weight: 600; color: var(--accent); }
+    .reader-box p { margin: 0; color: var(--text-secondary); }
+
+    /* =========================================================================
+       9. NATIVE FROSTED DARK iOS ALERT DIALOG (LOGG UT & 2-STEP SLETT KONTO)
+       ========================================================================= */
+    .ios-alert-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 110;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .ios-alert-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ios-alert-dialog {
+      width: 274px;
+      border-radius: 16px;
+      background: rgba(34, 33, 46, 0.95);
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+      transform: scale(1.06);
+      transition: transform 0.26s var(--spring);
+    }
+    .ios-alert-overlay.open .ios-alert-dialog { transform: scale(1); }
+
+    .ios-alert-body { padding: 20px 18px 18px; text-align: center; }
+    .ios-alert-step-badge {
+      display: none;
+      margin: 0 auto 8px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--ios-red-soft);
+      border: 1px solid rgba(255, 69, 58, 0.30);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ios-red);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .ios-alert-step-badge.show { display: inline-block; }
+    .ios-alert-title { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--text-primary); }
+    .ios-alert-msg { margin: 6px 0 0; font-size: 13px; line-height: 1.42; color: var(--text-secondary); }
+
+    .ios-alert-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.14);
+    }
+    .ios-alert-btn {
+      height: 44px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s ease;
+    }
+    .ios-alert-btn:first-child { border-right: 0.5px solid rgba(255, 255, 255, 0.14); }
+    .ios-alert-btn.destructive { color: var(--ios-red); font-weight: 600; }
+    .ios-alert-btn:active { background: rgba(255, 255, 255, 0.08); }
+
+    /* Native iOS Toast Banner */
+    .ios-toast {
+      position: absolute;
+      top: 60px;
+      left: 16px;
+      right: 16px;
+      z-index: 125;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(34, 33, 46, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(198, 183, 255, 0.36);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(-16px);
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.3s var(--spring);
+    }
+    .ios-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* =========================================================================
+       10. HIG CALLOUTS MODE (NUMBERED PINS + SIDE INSPECTOR)
+       ========================================================================= */
+    .hig-pin {
+      position: absolute;
+      z-index: 55;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 800;
+      border: 2px solid var(--canvas);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s var(--spring), opacity 0.2s ease;
+    }
+
+    body.hig-mode .hig-pin { display: flex; }
+    body.hig-mode .hig-pin.dimmed { opacity: 0.68; }
+    body.hig-mode .hig-pin.selected {
+      transform: scale(1.18);
+      opacity: 1;
+      animation: pinPulse 1.9s infinite;
+    }
+
+    @keyframes pinPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(198, 183, 255, 0.65), 0 4px 14px rgba(0, 0, 0, 0.6); }
+      50%      { box-shadow: 0 0 0 8px rgba(198, 183, 255, 0), 0 4px 14px rgba(0, 0, 0, 0.6); }
+    }
+
+    .hig-ring {
+      box-shadow: 0 0 0 2px var(--accent), 0 0 22px rgba(198, 183, 255, 0.30) !important;
+      border-radius: 16px;
+    }
+
+    .hig-inspector {
+      display: none;
+      width: 416px;
+      max-width: 100%;
+      flex-shrink: 0;
+      border-radius: 24px;
+      background: #14131D;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    body.hig-mode .hig-inspector { display: block; }
+
+    .inspector-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .inspector-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .inspector-head h2 { margin: 4px 0 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .inspector-close {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .inspector-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 675px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .inspector-list::-webkit-scrollbar { display: none; }
+
+    .callout-card {
+      width: 100%;
+      text-align: left;
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--hairline);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .callout-card:hover { background: rgba(255, 255, 255, 0.05); }
+    .callout-card.active {
+      background: rgba(198, 183, 255, 0.11);
+      border-color: rgba(198, 183, 255, 0.45);
+    }
+    .callout-card-row { display: flex; align-items: flex-start; gap: 11px; }
+    .callout-badge {
+      width: 24px; height: 24px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10); color: var(--text-secondary);
+      font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .callout-card.active .callout-badge { background: var(--accent); color: var(--accent-ink); }
+    .callout-title { font-size: 14px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+    .callout-ref { margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--accent); }
+    .callout-issue { margin-top: 7px; font-size: 12px; line-height: 1.44; color: var(--text-secondary); }
+    .callout-issue strong { color: var(--text-body); }
+
+    .studio-bar {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bg-chrome);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-card);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .studio-bar .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+    }
+    .theme-toggle {
+      appearance: none;
+      border: none;
+      background: var(--bg-glass-btn);
+      color: var(--text-primary);
+      font: inherit;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease-out, background-color 0.14s ease;
+    }
+    .theme-toggle:active {
+      transform: scale(0.95);
+      background: var(--bg-glass-btn-press);
+    }
+
+    /* =========================================================================
+       11. ACCESSIBILITY — REDUCED MOTION, TRANSPARENCY & HIGH CONTRAST (§14)
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .ios-sheet { transition: opacity 180ms ease !important; }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .ios-status-bar, .ios-navbar, .ios-tab-bar, .ios-alert-dialog, .ios-toast, .studio-bar {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: var(--surface) !important;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      .profile-summary-card, .grouped-card, .logout-grouped-btn {
+        border: 1.5px solid var(--text-secondary) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-glow" aria-hidden="true"></div>
+
+  <div class="studio-wrapper">
+    <!-- External Studio Header & Mode Switcher -->
+    <header class="studio-header">
+      <div class="studio-brand">
+        <div class="studio-brand-mark">VÖR</div>
+        <div class="studio-brand-meta">
+          <h1>
+            <span>Profil &amp; utvidet kontomeny</span>
+            <span class="studio-pill-tag">IMG_4511 + IMG_4512 · Apple HIG</span>
+          </h1>
+          <p>Alle profil- og undermenyvalg reorganisert i iOS 18 Inset Grouped-seksjoner</p>
+        </div>
+      </div>
+
+      <div class="studio-controls">
+        <div class="pill-group" role="tablist" aria-label="Visningsmodus">
+          <button id="modeInteractiveBtn" type="button" class="pill-btn active" role="tab" aria-selected="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+            <span>Interaktiv app</span>
+          </button>
+          <button id="modeCalloutsBtn" type="button" class="pill-btn" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>HIG Callouts</span>
+            <span class="pill-count tabular">6</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Stage: HIG Inspector (Left) + Dual Centered iPhone 16 Pro Frames -->
+    <main class="studio-stage">
+      <!-- Dynamic HIG Callouts Inspector Card (Opens to the Left of the Two Frames) -->
+      <aside id="higInspector" class="hig-inspector" aria-label="Apple HIG Forklaringer">
+        <div class="inspector-head">
+          <div>
+            <div class="inspector-kicker">Apple HIG · Profil (IMG_4511 + 4512)</div>
+            <h2>6 forbedringer på Profil</h2>
+          </div>
+          <button id="closeCalloutsBtn" type="button" class="inspector-close">Lukk</button>
+        </div>
+        <div id="inspectorList" class="inspector-list"></div>
+      </aside>
+
+      <div class="frames-stage">
+        <div class="iphone-stage-slot">
+        <div class="iphone-chassis">
+          <div class="hw-btn hw-action"></div>
+          <div class="hw-btn hw-vol-up"></div>
+          <div class="hw-btn hw-vol-dn"></div>
+          <div class="hw-btn hw-power"></div>
+
+          <div class="iphone-screen">
+            <div id="appViewport" class="app-viewport">
+              <!-- Realistic iOS Status Bar (17:57 · 46% matching IMG_4511) -->
+              <div class="ios-status-bar" aria-hidden="true">
+                <span class="status-time tabular">17:57</span>
+                <div class="dynamic-island"><div class="island-lens"></div></div>
+                <div class="status-right">
+                  <svg width="16" height="11" viewBox="0 0 18 12" fill="currentColor">
+                    <rect x="0.5" y="7.5" width="2.8" height="4" rx="1"/>
+                    <rect x="4.8" y="5.2" width="2.8" height="6.3" rx="1"/>
+                    <rect x="9.1" y="2.8" width="2.8" height="8.7" rx="1"/>
+                    <rect x="13.4" y="0.5" width="2.8" height="11" rx="1" opacity="0.38"/>
+                  </svg>
+                  <svg width="14" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M1.5 4.2C5.2 1 10.8 1 14.5 4.2"/>
+                    <path d="M4.2 7C6.4 5.1 9.6 5.1 11.8 7"/>
+                    <circle cx="8" cy="10.2" r="1.15" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <div class="battery-wrap">
+                    <div class="battery-body">
+                      <div class="battery-fill"></div>
+                      <span class="battery-pct tabular">46</span>
+                    </div>
+                    <div class="battery-cap"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 1. Collapsing Frosted Sticky Navigation Bar (appears on scroll) -->
+              <nav id="navBar" class="ios-navbar" aria-label="Navigasjon" aria-hidden="true">
+                <span id="inlineTitle" class="inline-nav-title">Profil</span>
+                <button id="editStickyBtn" type="button" class="nav-text-action">Rediger</button>
+              </nav>
+
+              <!-- Scrollable Profile & Expanded Submenu Surface -->
+              <div id="mainScroll" class="ios-scroll">
+                <div class="meny-content">
+                  <div class="profile-header-row">
+                    <h2 class="large-title">Profil</h2>
+                    <div id="higTarget1" style="position:relative;">
+                      <button id="editTopBtn" type="button" class="nav-text-action">Rediger</button>
+                      <button type="button" class="hig-pin" data-pin="1" style="top:9px; left:-24px;">1</button>
+                    </div>
+                  </div>
+
+                  <!-- 2. COMPACT APPLE-ID–STYLE PROFILE SUMMARY CARD [HIG #2 & #3] -->
+                  <section id="higTarget2" class="profile-summary-card" aria-label="Brukerprofil">
+                    <div class="profile-top-row">
+                      <button id="profileAvatarBtn" type="button" class="profile-avatar-btn" aria-label="Rediger profilbilde og detaljer">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCACQAJADASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABgcFCAACBAMB/8QAPxAAAgECBQIEBAMFBgUFAAAAAQIDBBEABQYSITFBBxNRYSIycYEUkaEjQlKx0RUWYoLB4QgzQ3LwNESSovH/xAAbAQADAQEBAQEAAAAAAAAAAAAEBQYDAgEAB//EACsRAAEEAQQCAQMEAwEAAAAAAAEAAgMRBBIhMUEFE1EGIqEyYXHBI4GR0f/aAAwDAQACEQMRAD8AuBjMZjMfL5Zj4zBVLEgAAkk9gO+OHOM5oshy+avzCcQ00Q5NrknsqjqWPYDCC1nq3MNezR0Ms0mWZNLuIpt20ygd5G/e9gOB9cegWLXw32Rbrjx8yjT0r0OSQrm2YXKeaHC00beha93PsLA/xYQOq/ETWWrJpY6+ql/Du4U00d44QpI/6Y+a3qSx98dud5dQZTReXNueaM33kKQyDsCOjDsTgZz/AFvTVVfStSRutRBazKfmYCwHuCODjz3Bp+0Lb0WN1FZhlkBzaWqriJqNl2RF1IVQXsLL3It798fJclpoYjU0dNPSTAWL00dhwerIeNpv3GCXTdDnGoFc0FGKuvEg8+d/gjiBHyoegFz1HIBIFhg1yTwV8krPnmczVUw6RUw2RqPQnv8Apjh3kS0aTVoiLxjpCCBt+El2zSri8tfJWG5PlyA8PexsLni1jwePoOcc9TnGZxV1VSSIAkblbBQAQD/S5/P1xY2Pws0tTFI2ywSBCT+0ndrm49/bH3MfDPTlZDLuoPLZxtZ45mUkDob3xkPIu7KKPiCBwqzf27UIwjqE3+pJNhY3sRjpGtZ6ez+YNiuUaPYQRYX63v0I7YaeovC2mhbz8vnDIvPlSryvPPIH88LTMNNimkaGWENJGQGI9LdvXB8GY936SlmRhCM08JlaM8RMyoS75JmMtOgszIrB42J7lDcE27kXw89J+OFPVtHS6hp1pJTYCrgBMRP+JeSv1F/oBipGSUkeTTmqmnaMbBaJT8TfX1wwInE0SSL8rAG3ph3HDHlsuQU757SZ8joH0w2FdKCeKqhjmglSWGQbkkjYMrD1BHBx6Yqto/XWaaNqb0riaic3lpJD8De4/hb3H3vix+mNU5dq3LVrcvluB8MsTcPC38LD+R6H+SnKwn45s7j5RsOQ2UbcqaxmMxmA1usxwZ1nNFp/LKnMswmENJTruZjyT6ADuSeAMd/TFXvFnXjatzk0dJIDk9AxWIqbiZ+hk+nYe31OCcXHM79PXaymlEbbUVrDXVdrXOBVTLKlLCx/C0kb38setjwWI6nERVO8cCF6amqAT/7ifZ5Pp7XHr74zKfIjniVo3lmlkCKi/Xpb8x9b+mCLPcjnzh4oEo4klUFd/UqF6i3QH3x55CdjHCOMUAt8GFzhredylNWy12b1vkwng/BYyhgR6cDnDP0b4KQJFFV50pLMQwp14JHYMf8AQYLfD7w8iy11zGrhRpF/5YZP1wzUp/NY8fF6Yn5sgk01UuLhtAtyiqLKqbL6ZIYYUjRBZY41sBjWVVXcQtrYl3TYSQDwLceuOVkVlYMy+uA7J5TNtDZQ00YZlbpbrjjnmLAqWsB7Y6ahgSVPUYjZWs3PAv0x00rtR2YJ56ssdizA2v0wtNVZXC8UrSxnsCQ3Nz3BwznkCE3Fja174BtVQtIrBRw3PPcYLgkLXbIHKia8G0lMxefKalQFWRR8pZ7Dg9vQ4Lck1VRTQxQyfsmvtF2DC/pfERnNLHJI0ciq8TfFa17H1wMCJhWmnESXX4hGRYOPUHr9sUuHmuZuFH5uEAaKc6gMAQeCLjEtp7UFfpfMkr8ul2yjh0PySrf5WHcYEdIySyZUEnjmSSJyLOOLdtpPUYngLYpGls0e42KQm43bchWv0tqei1ZlMdfRNYH4ZYmPxQv3Vv8AQ9xiaxVzQ2rJ9IZ0lSt3o5rJUxfxJ6j/ABDqPy74s9T1EVXTxVEEiywSqHR1NwykXBH2xM5uKcd9Dg8JvjziVv7hLvxn1adP6ZNBTuVrs13Qgg2KRW+M/cEL/mNumKzEW9Tgw8TtQ/3m1jXzq+6mpj+FgsQRsQkXBHUFtzf5sCOHWDB6ohfJ3KAyJNb/ANgijTUZeSmWlUCZSQJSpYji77R2PQX/AJd2nkulo5SrRxbKc2LMeCwHr/oML/w4EUlcYyGEtiSx6Wt29P8AbD2ymZVoY0ICKgO0dyL/AK4k/LjTO4Km8V90bSthDHHHsUbY4+BbHZS0w/DNIwsCL8YTPid42/3RzKpyLJsvWtzyONXlnnbbT024XG63xM1v3Ra3c4UMXjD4lRSvONVRMGO7yJKGIxL7AAXA+98KmwOcLOyflziKYLVqq9WWVtlirDixvbEDVl4BvS/uLYQtP/xH6zy9j+PyrIsxRehh3wMT+bD+WO7Kv+J6jmcx6h09PQB+s1M5lj/2x47Fk5C1bktaaeCE1J6kNKbnnpbHkxEim3XoD6YHcv1Tk2oQcwy+sE9ICQJFIZFb0LLcA89L4kaSuSWUqkiyALf4CDjLQRsUWXMcLYVpVhygKC7Ai4wN6h+Clepaxu2xQBf74MNtmVnttbgfX64hdQmJaRlBUMo4v0x2zYoeUbWkfmh82oYX5UWtiAzZJRTiqgIFRSsJFI4Nu/OCrOoI4JXcWG/oMRUUayGxUFWFiDhvC8ikhnZrBBRvkWbxZxl9PMm5XZBuVhyDax+3H64ldowvdFStlubzZY7nyzcw36c9Pv2wxwl+l8WeHP7og7tRuTD6ZC1aBbdsOzwY1MaiknyGoYl6cGanJ7oT8S/Ym4/7j6YTG04k9PZtLkGdUWZRAlqaQMVFrsvRl59VJF/fHuZB74i3vr+VxBL63goL6YzG+0YzaD3tfGhK8RvpDN6XS2QZpnNao8tBsRu7tawVfcnBDp3OazUvhzW09Ok4zKvr1qZKtz5apCpF0jJ5uFBHHHvhYajzCmircqyeoWeeihpxUmmhQs8rvY246GxAv2GJ+ep8Qa3Lauemy6PL6MQOsVKiL8CbCAtzz0xE+QmEkzq7Pas/H4g9I13sOksKurbUmY5nn9QLHMKuScArY7b7U4HsuI2tpKh1JhiYLY256YhMlzupoqKjEiI6JHxvFrcm/Q+t8aZnr1J18qGFYwepLG32AwIWOvZPIZo2RNBNbIbzerq6QsxtccGxwNzZ7UzDarJGfUDk49s1zo1ZIHlG59DiFWTcTdQDf0wYxtDdLZpy40x2yNNC6xzLTubM9JUbWql8t128SegI6H69sPDT2tqnO6j/ANHFVOilmCja33IxXvR+W/2nqChWVytNE5nqG/hijG5z/wDEHDi0rlOqK3LPx1JQmGhIaRLQIAb3J5IuevXA2S1p3WuJJICW8hMXMNZTU9LE+2sp9th8cnmKCPZv9DhfZ74pxUTtFmMsiTEk7FF2APcjt98QWb63mptMZ6ZI2hzXLpIYKdB8Ue6QveQ35BAXgdLtfsMJKapkmkeSUl5HJZmY3Zj7nHmPj2LcuMzMN6YwnWNY5Rmc1xmcSFiAomVkJ/Qj9cTVDJHO10dGA/eRrj8xivUc1l2m4Hpe4xI0E8tPMslNPLTyDo0TFSMGeoDhANmceVYSGkJzjKpVBVlqFBa3Ve4ww1X0GEZ4e65qxndPSZxOs0Enwx1EigMrEW5I/nh8BSO2KLw4qJ2/an/LH/KNul57TjcJ6DGwX1GNgvphslKGFUsQALkmwGDDKs+y2gz6l0zHlDVssvwzyx8yBivJHsOMDuVw78zolA5Mycf5hg48IcpjyfUGo9V5oLr5zUlMT1J6uR+YGJX6gnc3RG00Nyrf6Vx4yyad7dRFAf7tEf8AdPLMqnbM41JrKlEjCk8qqi1iPyt98FuV3KxAqWUckEDr6c4iKmqos4WWroXvFDJ5bbgAR8R/XE5kyfByxtt4PUg4lHuLqJVK1oa1wArdVv1jpTL9K6hrcnzKggkyLMqg1FBUE2jpnc3eB37WPK897YiNQeEeSZhTCeklSnkVbXd/hf0t/W/OLP5zklDW0b09XDHUU5BDQOoKPfub9ThR5x4ZZVSyv/ZlRW5TcXtTS7oz7eW1x+uNBKbu6KybAS3SBY/KqbqTQxyOpZJVWRL/ADI9x/tgf/sSOR1WFZLn1a4w+tQZZW5fmr5fTy0GYysLGWootrofqptj5kvhpmryq9qJ5GI2JEju7MewBFsGDINblCuwxqoNr/n/AKovwm8OGzPMIMlZGvW7anMJBx5FIrAiO/ZpGCkj+EL6nFo9SZWsOXpDSrHHFFHsWNOFCgWAGM8PtBjRmRrBOVWtqm8+tqmO6SSQjkfQDgY4NUZxFTTSCKVhCgNy3U/bAcshkfaY48TYWEDkqkHiTVy0+aV9IyhBVOjvcfvR7gD+THABut0PGHL40UMdbUtmdMl0QgvbsDwcKJaVnI+GwPQjDeIjSFN5DCJCFqm1yOcSECbdrDvjxgypmawuB74lKaikjXabsCfmA6e2OnPHS8Yw9qa03S/i84oo9t1eRQQe/OLQZSTU5dHMF2xjai3Jv0/2xXPSdNPT1FZUrGzNSU7SRgfvSH4UUe5Y2w+tC6fqtO6ep6SsqZJqsjfLvcsFb0H0/rhl4sTGYes/b2lPlTGGHX+rpT4W/bH0LbHqq27Y32e2KZTagcmumb0DccTxn/7DBFrWtqMlynKo6a6wjzHJ9WZ2J+/OBykkEFVBL2jdWP2Iw26XLKbO4ZaLMKYT0o/aRN1vu6DjviP+o2nVG7rf+l+gfSEjRHKD8g/ghe2msijochSYy3SriWoZyL3bqFW3N7HEvBUPFCigdgTbHTp+gjpaSOiSY+VToVhDLYd+Ld7Dgc9scBdQBGxN1HVPTE1JwE7Dj7Hg/Km1q4vJk3FWcAgFjwBgPzOVWe45upJY8W9re+OyWWSUMxS0fVixsLe/pheag1fDHMKGOTfUStsCLc39gMcg2FrGdJXJqGkymVzPNeOq6+dGbNxiV0vKmkNP5hntR5k1Q42U+4chfX2J4x55LpRKuojqszcDZZvJJufa/rgoznNcsShWkFP5igqFCWa3PB/XHVnhal7OSkjlvir4p6x1dU5Rk+W0X4OMGRnngayJ6l7gDkgWx2a1rswoNq5pJGlW8IeVI2uIzbkXwQ534nV1BRywo0BRTsdLbVU/FYcDk8fz+6aevqtZU1VXrURBw3xRzyBF2XPNyfYi2NmjV1VJfJkNaDvZKgaXUtBqaeeki3sACPjHD/TANNkstJUOKdlEYJ/ZuLgfQ9sEmWZdQ5BWTsvEyk3W4bk9uMdNPH+JkZyPiJuRg5pq64S97Q8C+UMRtUx8NQh/eNgf0xO5fR+cQTFMHNrqYmH69MS65ZGRuCjEhSQrEo4FgMdFwK59ddqWyOuj01LSv5MRVp1RhIt2J/iB7MOx7YdaqCoIHB5wgnpZMx1BktJEL+bOCe9iLf6YsGVuxIPGKPwbnFjweApvzsbGuYRybteQTnpjcJftj12fTH0Jz2w8SBcOtdPnTup8woRGEgD+ZBYGxjblQL9bX2/UHE1pTVwoolpKpyu0WSQGxI7DDB8Y9MHMspizinS9RQDbLYctCT1/ynn6Mx7YRsaREHzWYD0Vd18JRFH5DGDJOR+CnePly+OyPZHweuiFYPIM2gziikeGViiny2a4+L1Uj7g4ijGu2RgzPLcgX4598c+gkkGm4440YQ72lYlug9b269/p6YkGjMEku8gWUS3J6Ei/OIzMg9chjBulZYeT7gZCKvekDeJeftpTTM7xLeplbaoJNxcYW+isseKeWsqnWfMJFDyO/LRAi4VfQ373GDPxDFDnMsKTtFKI3DhXJJ4F+np7/bCyrs9rY6R443QyVAQREgkJe/bpxxbj19MDhh00FpJL9wAR3LW1sNU6rKVjkRgomJJPNub9RyfTpiNfZGyA1myoeNrcWKu1wbDoOCB3+X2wNZJonxJWojrZZKPMaSX9ptlk8t+vUdre2JfODnUWbQ0C5bBLO8RYOoO0BebXta9z0x22Eju1rTS23mkEapoJzVSV/mSKZITcRXBFjbk24uFFz6YFskp1gyutk2BoyAvxttIUsQCLAE/Q3+U97YZGo2zWjpN9VlhjMyA+oPGFdUSSx7lmAUHggjb9sExi20g5oGuNsdah84q1GbSI/nGqjOyRHUH5Rybjrz7DHfQTxTW2XHsRbEbXQrVTrOjkVCA2JNw3tjipTPTsXUsCp229Mb7HZCAujNFGgYEEDrjdTt4PcY5Mvm/EIsnNtuPTzAJgoIFzxccY4BN0iC6wiDw/K1mtaQW3JAJWW5vyE64efl/TCb8H6AvqTMakL+xpqfYH7bma1vyw7dnviv8ADt049/JUh5t15On4AXls+mOigy+XMa2Ckgt5s7hFJUkC/c27DqcfNojUk8AC5vg+8Mcj82ebOJQCkd4oD6t0ZvsPh49SO2DcrIEMRf3/AGlsERkeGpmSRpNG8ciK8bqVZWFwwPBB9sVt1zpGTSmdNEiscvnJemkvf4e6k/xD+h74spiJ1Hp6j1NlclDWLwfijkX5on7MP6dxxicxMkwPvo8pzPEJG12ltR5u+X5LTA/O8Pwxhb3a5NrD14Fv64GtaaneJFPnERWDSW6c3HPtwPzxI53SVunsjmgzGphp6ynlCQeStwyX4YX9gbD3wpM9zKPOtS0lCi1SwEGSSUddgBsCB3+UW98LMuNpkcR8ptjyFrG/whDPs4zPPpJ4aWCpMIRl3IxAjF+Sbfl9McsFLLHmeXUks7KzzqskL8GwAAJ9AOeMNagySjy2kkoqK1TWLEJ3UkGQOTxHx0sefiwHagpI8kqIqoH8RWK3mSP1KuTcgn2v2wG4Vwi4XgmyrE5Bm9LTRU0GyGVBGFIJ4IHA+htbHFqHK8ump5ZISyo3DK/r6A4S1PrJKJqZXdGmWICokJIRD6f+d8eVd4pTIsiwypIgNy28XI9Lev6YGZq4pOG5Ubd3FSOoUgHlU71tUkKfs40jlOwD3B9LYV2r9PrUQmWmzljbdcSxqCffjvgjra+bM6+FfPQQ1G8mRxbYV/xdOnb3xB5hksE0U8seYmoC/E0ZQxv8Xy8N0ucFxnSd0PPLiyD7RulBV5TVmoDtXSgLxZLLf8sSr1DTRIdyq8drg/vD/wDcTWcUNNQU+5KkyzfvKq/KfT7cexvxgZemEZjkWqicSG5RTuYLz+71GCq1bpTI5o4RBlEzk7CzH17c4n9PZZPqLNoqKmdFla43P0HHU4EKDMY54ZfK+DYtwxPP/nXDV8DsonrM0qMzZP2MK7dxHBY9B9cbY0Ptlaw9lYz5PqhLh0jOg8N8zyXL40yrPZKeq+aR1UhZG9x0I+uPGeu8R8idt+V5fndGvTynEc1voLDDRRDY25GPWCjkrZ4qaBDJUSmyIOL/ANPrit9DI200loClTO+V9vFkoL8P9T1Gv9RR5DHkGZ0FYEMtQ9SlooowQGYt35IAA5JIxaegoYMto4KSmTZBCu1R3+p9STck9yTiK0vpuLTtDs3CWrlsZpfX0Ueijt+eJ3CDLyXTOq7A4TSCERi63KzGYzGYEW6h9SabotUZa9FWKwvykqfPG3Yj+nf9cVgrPDfOtC6sU1AU09TLI0FTAjGOXgm5N/hYXBIPPS2Lb4562hpsypZaSrgjnppl2vHIt1YfT/y2OXNDloyQtVf9H5dTrltS43IocvJZQhntwCx6tdrmwxA57lL5t5gpYmfzXACtYLCvUX9CbGw9Rhq5j4Wvk1PM2lxFsbewpahzuUsP+nI1+PRWsP8AFgKrcubK1anqYZaefeto5EKs/Fiw9epFwSCemApoyNyjIZQSlnX6JjeKaVCYBTkh9liJJbg2uL8AEfywt9S0YSqkWkiVYonKvJci1rA7R9b2+hw7tWZ5Hk0VW8cRdkjSRiRYRsE4HPUdCf8AXC3lpTLl8DSRoZJ1ZyW7FQ+0H23A398Yxg8oouBFIUyw12Wmpgl86qiVRZZiQ6EdSLWvY9R15BxDVmqZcxqSz06NIN6B4JdqP1IPxckG/S3pz6nJrmpKSQSsppqqCOpU8AO3yv8A9vKHn1tweSA7MqKiip45YDvqnUSeWV2ktuJDAdgbfTk84IG/KwO3CH5Mx3FVnu5C7Qp2rYWPbqT+mNbJMEqSjNIpsV6Ltta1vYHHTmdHTz1okpmJjK7iWHygm3r3xqrtS1JO2PY4+XaBcd7fa+NmhYONofhp5WqFSn4knJAA9QbYuJ4baa/u3pWip5CpndfMkIFuT2wsPBnw1fNcyjzqqp2dEJko4ES7Ox/e29bDFrsk8P6iRUavb8LCOfKjIaRvqeQv6/QYdYQZjj3SmieB2lOY50x9cfHaGsuyupzOpWno4WlkPLHoqD1Y9h/PDR07pmmyCJmB82slH7Scjr/hX0X+fU+0nQ5fS5ZTiCkhSKIc2UdT6k9Sfc46cZZWa6fYbNXsGM2Lc7lZjMZjMAolf//Z" alt="Profilbilde" />
+                      </button>
+
+                      <div class="profile-identity">
+                        <div class="profile-name-line">
+                          <span id="profileNameDisplay" class="profile-name">Vör teknisk testkunde 8.10.</span>
+                          <button id="ratingBtn" type="button" class="rating-pill tabular" aria-label="Vurdering 5.0 av 5">★ 5.0</button>
+                        </div>
+                        <button id="copyEmailBtn" type="button" class="profile-email-btn" title="Trykk for å kopiere e-post">
+                          <span id="profileEmailDisplay" class="profile-email-text">rudicarl+fred-kunde-1791448949834@gmail.com</span>
+                          <svg class="profile-email-copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="profile-card-divider"></div>
+
+                    <!-- Inline 3-Item Status & Contact Strip -->
+                    <div class="profile-strip">
+                      <button id="stripLocBtn" type="button" class="strip-item" aria-label="Rediger sted">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C6B7FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span id="profileLocDisplay" class="strip-txt">Rud</span>
+                      </button>
+
+                      <div id="higTarget3" style="position:relative; display:flex;">
+                        <button id="stripPhoneBtn" type="button" class="strip-item action-lavender" style="width:100%;" aria-label="Legg til telefonnummer">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                          <span id="profilePhoneDisplay" class="strip-txt">Legg til tlf.</span>
+                        </button>
+                        <button type="button" class="hig-pin" data-pin="3" style="top:-10px; right:2px;">3</button>
+                      </div>
+
+                      <button id="stripStatusBtn" type="button" class="strip-item status-green" aria-label="Se status">
+                        <span class="live-dot"></span>
+                        <span class="strip-txt">Aktiv</span>
+                      </button>
+                    </div>
+
+                    <button type="button" class="hig-pin" data-pin="2" style="top:10px; right:10px;">2</button>
+                  </section>
+
+                  <!-- 3. SECTION 1: KONTO & OPPDRAG (Preserves Tildelt meg + expanded IMG_4512 Se status & Endre passord) [HIG #5] -->
+                  <section id="higTarget5" style="position:relative;" aria-label="Konto og oppdrag">
+                    <div class="hig-section-header">Konto og oppdrag</div>
+                    <div class="grouped-card">
+                      <div class="grouped-card-inner">
+                        <!-- Tildelt meg -->
+                        <button id="rowTildeltMeg" type="button" class="grouped-row clickable">
+                          <div class="row-left">
+                            <div class="icon-badge-28 lavender">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 17.5a4 4 0 0 1 7 0"/></svg>
+                            </div>
+                            <div class="row-text"><div class="row-title">Tildelt meg</div></div>
+                          </div>
+                          <div class="row-right">
+                            <span class="row-trailing-val tabular">0</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                          </div>
+                        </button>
+
+                        <div class="grouped-sep"></div>
+
+                        <!-- Se status (expanded from IMG_4512 submenu) -->
+                        <button id="rowSeStatus" type="button" class="grouped-row clickable">
+                          <div class="row-left">
+                            <div class="icon-badge-28 green">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                            </div>
+                            <div class="row-text"><div class="row-title">Se status</div></div>
+                          </div>
+                          <div class="row-right">
+                            <span class="row-trailing-green">Verifisert</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                          </div>
+                        </button>
+
+                        <div class="grouped-sep"></div>
+
+                        <!-- Endre passord (expanded from IMG_4512 submenu) -->
+                        <button id="rowChangePassword" type="button" class="grouped-row clickable">
+                          <div class="row-left">
+                            <div class="icon-badge-28 lavender">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            </div>
+                            <div class="row-text"><div class="row-title">Endre passord</div></div>
+                          </div>
+                          <div class="row-right">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                    <button type="button" class="hig-pin" data-pin="5" style="top:-6px; right:4px;">5</button>
+                  </section>
+
+                  <!-- 4. SECTION 2: DELING OG HJELP (Preserves BOTH Del & Del Vör med en venn + Slik fungerer Vör + Gi tilbakemelding) [HIG #4] -->
+                  <section id="higTarget4" style="position:relative;" aria-label="Deling og hjelp">
+                    <div class="hig-section-header">Deling og hjelp</div>
+                    <div class="grouped-card">
+                      <div class="grouped-card-inner">
+                        <!-- Del (Del profil — preserved from IMG_4511) -->
+                        <button id="rowShareProfile" type="button" class="grouped-row clickable">
+                          <div class="row-left">
+                            <div class="icon-badge-28 blue">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+                            </div>
+                            <div class="row-text">
+                              <div class="row-title">Del profil</div>
+                              <div class="row-sub">Send profilen din direkte til en leverandør</div>
+                            </div>
+                          </div>
+                          <div class="row-right">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                          </div>
+                        </button>
+
+                        <div class="grouped-sep"></div>
+
+                        <!-- Del Vör med en venn (preserved from IMG_4511) -->
+                        <button id="rowShareVor" type="button" class="grouped-row clickable">
+                          <div class="row-left">
+                            <div class="icon-badge-28 blue">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                            </div>
+                            <div class="row-text">
+                              <div class="row-title">Del Vör med en venn</div>
+                              <div class="row-sub">Inviter venner til enkel håndverkerhjelp</div>
+                            </div>
+                          </div>
+                          <div class="row-right">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                          </div>
+                        </button>
+
+                        <div class="grouped-sep"></div>
+
+                        <!-- Slik fungerer Vör -->
+                        <button id="rowHelp" type="button" class="grouped-row clickable">
+                          <div class="row-left">
+                            <div class="icon-badge-28 lavender">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+                            </div>
+                            <div class="row-text"><div class="row-title">Slik fungerer Vör</div></div>
+                          </div>
+                          <div class="row-right">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                          </div>
+                        </button>
+
+                        <div class="grouped-sep"></div>
+
+                        <!-- Gi tilbakemelding -->
+                        <button id="rowFeedback" type="button" class="grouped-row clickable">
+                          <div class="row-left">
+                            <div class="icon-badge-28 amber">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M10 9h4"/></svg>
+                            </div>
+                            <div class="row-text"><div class="row-title">Gi tilbakemelding</div></div>
+                          </div>
+                          <div class="row-right">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                    <button type="button" class="hig-pin" data-pin="4" style="top:-6px; right:4px;">4</button>
+                  </section>
+
+                  <!-- 5. SECTION 3: JURIDISK (Expanded from IMG_4512 submenu) -->
+                  <section aria-label="Juridisk">
+                    <div class="hig-section-header">Juridisk</div>
+                    <div class="grouped-card">
+                      <div class="grouped-card-inner">
+                        <!-- Vilkår for bruk -->
+                        <button id="rowTerms" type="button" class="grouped-row clickable">
+                          <div class="row-left">
+                            <div class="icon-badge-28 neutral">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            </div>
+                            <div class="row-text"><div class="row-title">Vilkår for bruk</div></div>
+                          </div>
+                          <div class="row-right">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                          </div>
+                        </button>
+
+                        <div class="grouped-sep"></div>
+
+                        <!-- Personvernerklæring -->
+                        <button id="rowPrivacy" type="button" class="grouped-row clickable">
+                          <div class="row-left">
+                            <div class="icon-badge-28 neutral">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div class="row-text"><div class="row-title">Personvernerklæring</div></div>
+                          </div>
+                          <div class="row-right">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6A82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- 6. SEPARATED SESSION & DESTRUCTIVE CONTROLS (Expanded from IMG_4512) [HIG #6] -->
+                  <section id="higTarget6" class="session-zone" aria-label="Økt og kontosletting">
+                    <button id="logoutBtn" type="button" class="logout-grouped-btn">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                      <span>Logg ut</span>
+                    </button>
+
+                    <div class="destructive-separator">
+                      <span class="destructive-caption">Permanent sletting fjerner profil, jobber og lagrede estimater.</span>
+                      <button id="deleteAccountBtn" type="button" class="delete-account-btn">Slett konto</button>
+                    </div>
+
+                    <div class="version-footer">Vör · Versjon 2.9</div>
+                    <button type="button" class="hig-pin" data-pin="6" style="top:-10px; right:-4px;">6</button>
+                  </section>
+
+                </div>
+              </div>
+
+              <!-- Native Frosted Bottom iOS Tab Bar -->
+              <nav class="ios-tab-bar" aria-label="Hovednavigasjon">
+                <a href="index.html" class="tab-item" data-tab="Jobber" style="text-decoration:none;">
+                  <span class="tab-icon-wrap">
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 12h20"/></svg>
+                  </span>
+                  <span class="tab-lbl">Jobber</span>
+                </a>
+
+                <a href="varsler.html" class="tab-item" data-tab="Varsler" style="text-decoration:none;">
+                  <span class="tab-icon-wrap">
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span class="ios-red-badge tabular">9+</span>
+                  </span>
+                  <span class="tab-lbl">Varsler</span>
+                </a>
+
+                <button type="button" class="tab-item active" data-tab="Profil">
+                  <span class="tab-icon-wrap">
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.5" r="2.7"/><path d="M7.2 18.2a5.5 5.5 0 0 1 9.6 0"/></svg>
+                  </span>
+                  <span class="tab-lbl">Profil</span>
+                </button>
+              </nav>
+            </div>
+
+            <!-- Home Indicator -->
+            <div class="home-indicator" aria-hidden="true"></div>
+
+            <!-- iOS Toast Banner -->
+            <div id="iosToast" class="ios-toast" role="status" aria-live="polite">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#30D158" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+              <span id="iosToastText">Oppdatert</span>
+            </div>
+
+            <!-- Interruptible Bottom Sheets Backdrop -->
+            <div id="sheetBackdrop" class="sheet-backdrop"></div>
+
+            <!-- Sheet 1: Rediger profil -->
+            <div id="sheetEditProfile" class="ios-sheet" role="dialog" aria-modal="true" aria-label="Rediger profil">
+              <div class="sheet-grab-area" data-sheet-handle><div class="sheet-grabber"></div></div>
+              <div class="sheet-scroll-body">
+                <div class="sheet-header centered">
+                  <button type="button" class="sheet-action-link" data-close-sheet>Avbryt</button>
+                  <h3>Rediger profil</h3>
+                  <button id="saveProfileBtn" type="button" class="sheet-action-link primary">Lagre</button>
+                </div>
+                <div class="ios-form-group">
+                  <div class="ios-form-field">
+                    <label class="ios-form-label" for="inputName">Navn</label>
+                    <input id="inputName" class="ios-form-input" type="text" value="Vör teknisk testkunde 8.10." />
+                  </div>
+                  <div class="ios-form-field">
+                    <label class="ios-form-label" for="inputEmail">E-post</label>
+                    <input id="inputEmail" class="ios-form-input" type="email" value="rudicarl+fred-kunde-1791448949834@gmail.com" />
+                  </div>
+                  <div class="ios-form-field">
+                    <label class="ios-form-label" for="inputPhone">Telefonnummer</label>
+                    <input id="inputPhone" class="ios-form-input tabular" type="tel" value="" placeholder="+47 900 00 000" />
+                  </div>
+                  <div class="ios-form-field">
+                    <label class="ios-form-label" for="inputLocation">Sted</label>
+                    <input id="inputLocation" class="ios-form-input" type="text" value="Rud" />
+                  </div>
+                </div>
+                <p style="margin:0; font-size:12px; color:var(--text-tertiary); text-align:center; line-height:1.42;">
+                  Kontaktinformasjonen deles kun med leverandører når du selv velger å godta et forslag.
+                </p>
+              </div>
+            </div>
+
+            <!-- Sheet 2: Tildelt meg -->
+            <div id="sheetAssigned" class="ios-sheet" role="dialog" aria-modal="true" aria-label="Tildelt meg">
+              <div class="sheet-grab-area" data-sheet-handle><div class="sheet-grabber"></div></div>
+              <div class="sheet-scroll-body">
+                <div class="sheet-header">
+                  <h3>Tildelt meg</h3>
+                  <button type="button" class="sheet-close-btn" data-close-sheet aria-label="Lukk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+                <div class="empty-card">
+                  <div class="empty-icon-box">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 17.5a4 4 0 0 1 7 0"/></svg>
+                  </div>
+                  <h4>Ingen tildelte oppdrag</h4>
+                  <p>Oppdrag og oppgaver som er tildelt direkte til din konto vises her. Du har for øyeblikket 0 aktive tildelinger.</p>
+                </div>
+                <button type="button" class="sheet-secondary-btn" data-close-sheet>Lukk</button>
+              </div>
+            </div>
+
+            <!-- Sheet 3: Se status / Kontostatus -->
+            <div id="sheetAccountStatus" class="ios-sheet" role="dialog" aria-modal="true" aria-label="Se status">
+              <div class="sheet-grab-area" data-sheet-handle><div class="sheet-grabber"></div></div>
+              <div class="sheet-scroll-body">
+                <div class="sheet-header">
+                  <h3>Kontostatus</h3>
+                  <button type="button" class="sheet-close-btn" data-close-sheet aria-label="Lukk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:14px; background:var(--ios-green-soft); border:1px solid rgba(48,209,88,0.28); margin-bottom:14px;">
+                  <span class="live-dot"></span>
+                  <span style="font-size:14px; font-weight:600; color:var(--ios-green);">Kontoen er verifisert og aktiv</span>
+                </div>
+                <div class="summary-grid">
+                  <div class="summary-row"><span>Kontotype</span><span>Kunde</span></div>
+                  <div class="summary-row"><span>E-postverifisering</span><span style="color:var(--ios-green);">Verifisert</span></div>
+                  <div class="summary-row"><span>Kundevurdering</span><span style="color:var(--ios-gold);">★ 5.0</span></div>
+                  <div class="summary-row"><span>Tjenestestatus</span><span style="color:var(--ios-green);">Normal drift</span></div>
+                </div>
+                <button type="button" class="sheet-secondary-btn" data-close-sheet>Ferdig</button>
+              </div>
+            </div>
+
+            <!-- Sheet 4: Endre passord -->
+            <div id="sheetPassword" class="ios-sheet" role="dialog" aria-modal="true" aria-label="Endre passord">
+              <div class="sheet-grab-area" data-sheet-handle><div class="sheet-grabber"></div></div>
+              <div class="sheet-scroll-body">
+                <div class="sheet-header centered">
+                  <button type="button" class="sheet-action-link" data-close-sheet>Avbryt</button>
+                  <h3>Endre passord</h3>
+                  <button id="savePasswordBtn" type="button" class="sheet-action-link primary">Lagre</button>
+                </div>
+                <div class="ios-form-group">
+                  <div class="ios-form-field">
+                    <label class="ios-form-label" for="pwCurrent">Nåværende passord</label>
+                    <input id="pwCurrent" class="ios-form-input" type="password" placeholder="••••••••" />
+                  </div>
+                  <div class="ios-form-field">
+                    <label class="ios-form-label" for="pwNew">Nytt passord</label>
+                    <input id="pwNew" class="ios-form-input" type="password" placeholder="Minst 8 tegn" />
+                  </div>
+                  <div class="ios-form-field">
+                    <label class="ios-form-label" for="pwConfirm">Bekreft nytt passord</label>
+                    <input id="pwConfirm" class="ios-form-input" type="password" placeholder="Gjenta nytt passord" />
+                  </div>
+                </div>
+                <p id="pwErrorMsg" style="margin:0 4px 12px; font-size:12.5px; color:var(--ios-red); display:none;"></p>
+              </div>
+            </div>
+
+            <!-- Sheet 5: Native iOS Share Sheet (Del profil & Del Vör med en venn) -->
+            <div id="sheetShare" class="ios-sheet" role="dialog" aria-modal="true" aria-label="Del">
+              <div class="sheet-grab-area" data-sheet-handle><div class="sheet-grabber"></div></div>
+              <div class="sheet-scroll-body">
+                <div class="sheet-header">
+                  <h3 id="shareSheetTitle">Del Vör</h3>
+                  <button type="button" class="sheet-close-btn" data-close-sheet aria-label="Lukk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+
+                <div class="share-app-row">
+                  <button type="button" class="share-app-tile" data-copy-text="https://vor.no/inviter" data-copy-msg="Delingslenke klar for Meldinger">
+                    <span class="share-app-icon" style="background:rgba(48,209,88,0.18); color:#30D158;">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    </span>
+                    <span>Meldinger</span>
+                  </button>
+                  <button type="button" class="share-app-tile" data-copy-text="https://vor.no/inviter" data-copy-msg="Delingslenke klar for Mail">
+                    <span class="share-app-icon" style="background:rgba(100,210,255,0.18); color:#64D2FF;">
+                      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </span>
+                    <span>Mail</span>
+                  </button>
+                  <button type="button" class="share-app-tile" data-copy-text="https://vor.no/inviter" data-copy-msg="AirDrop-deling aktivert">
+                    <span class="share-app-icon" style="background:rgba(198,183,255,0.18); color:#C6B7FF;">
+                      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>
+                    </span>
+                    <span>AirDrop</span>
+                  </button>
+                  <button type="button" class="share-app-tile" data-copy-text="https://vor.no/inviter" data-copy-msg="Lenke kopiert til utklippstavlen">
+                    <span class="share-app-icon" style="background:rgba(255,255,255,0.08); color:var(--text-primary);">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    </span>
+                    <span>Kopier</span>
+                  </button>
+                </div>
+
+                <div class="sheet-option-list">
+                  <button id="shareOptProfile" type="button" class="sheet-option-btn" data-copy-text="https://vor.no/u/testkunde-810" data-copy-msg="Profillenken din ble kopiert!">
+                    <div>
+                      <div style="font-size:15px; font-weight:500;">Del min profil</div>
+                      <div style="font-size:12px; color:var(--text-secondary);">vor.no/u/testkunde-810</div>
+                    </div>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C6B7FF" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  </button>
+                  <button id="shareOptFriend" type="button" class="sheet-option-btn" data-copy-text="https://vor.no/inviter" data-copy-msg="Invitasjonslenke til Vör kopiert!">
+                    <div>
+                      <div style="font-size:15px; font-weight:500;">Del Vör med en venn</div>
+                      <div style="font-size:12px; color:var(--text-secondary);">vor.no/inviter</div>
+                    </div>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C6B7FF" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                </div>
+                <button type="button" class="sheet-secondary-btn" data-close-sheet>Avbryt</button>
+              </div>
+            </div>
+
+            <!-- Sheet 6: Slik fungerer Vör -->
+            <div id="sheetHelp" class="ios-sheet" role="dialog" aria-modal="true" aria-label="Slik fungerer Vör">
+              <div class="sheet-grab-area" data-sheet-handle><div class="sheet-grabber"></div></div>
+              <div class="sheet-scroll-body">
+                <div class="sheet-header">
+                  <h3>Slik fungerer Vör</h3>
+                  <button type="button" class="sheet-close-btn" data-close-sheet aria-label="Lukk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+                <div class="step-list">
+                  <div class="step-item">
+                    <div class="step-num">1</div>
+                    <div>
+                      <h4>Film jobben på 20–30 sekunder</h4>
+                      <p>Vis området og forklar kort hva du trenger hjelp til. Vör beregner AI-estimat og arbeidsbeskrivelse automatisk.</p>
+                    </div>
+                  </div>
+                  <div class="step-item">
+                    <div class="step-num">2</div>
+                    <div>
+                      <h4>Tilpass kvalitet og materialer</h4>
+                      <p>Velg Budsjett, Normalt eller Premium og se hvordan prisestimatet oppdateres umiddelbart før du deler med fagfolk.</p>
+                    </div>
+                  </div>
+                  <div class="step-item">
+                    <div class="step-num">3</div>
+                    <div>
+                      <h4>Motta uforpliktende forslag</h4>
+                      <p>Kun når du sender forespørselen blir lokale, godkjente leverandører varslet og kan sende deg tilbud.</p>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="primary-full-btn" data-close-sheet>Forstått</button>
+              </div>
+            </div>
+
+            <!-- Sheet 7: Gi tilbakemelding -->
+            <div id="sheetFeedback" class="ios-sheet" role="dialog" aria-modal="true" aria-label="Gi tilbakemelding">
+              <div class="sheet-grab-area" data-sheet-handle><div class="sheet-grabber"></div></div>
+              <div class="sheet-scroll-body">
+                <div class="sheet-header">
+                  <h3>Gi tilbakemelding</h3>
+                  <button type="button" class="sheet-close-btn" data-close-sheet aria-label="Lukk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+                <p style="margin:0 0 4px; font-size:13.5px; color:var(--text-secondary); text-align:center;">
+                  Hvordan opplever du Vör-appen så langt?
+                </p>
+                <div class="star-rating-row" role="radiogroup" aria-label="Stjernevurdering">
+                  <button type="button" class="star-btn lit" data-star="1" aria-label="1 stjerne">★</button>
+                  <button type="button" class="star-btn lit" data-star="2" aria-label="2 stjerner">★</button>
+                  <button type="button" class="star-btn lit" data-star="3" aria-label="3 stjerner">★</button>
+                  <button type="button" class="star-btn lit" data-star="4" aria-label="4 stjerner">★</button>
+                  <button type="button" class="star-btn lit" data-star="5" aria-label="5 stjerner">★</button>
+                </div>
+                <div class="ios-form-group">
+                  <div class="ios-form-field">
+                    <label class="ios-form-label" for="feedbackInput">Din tilbakemelding</label>
+                    <textarea id="feedbackInput" class="ios-form-textarea" placeholder="Fortell oss hva som fungerer bra eller hva vi kan forbedre..."></textarea>
+                  </div>
+                </div>
+                <button id="sendFeedbackBtn" type="button" class="primary-full-btn">Send tilbakemelding</button>
+              </div>
+            </div>
+
+            <!-- Sheet 8: Vilkår for bruk -->
+            <div id="sheetTerms" class="ios-sheet" role="dialog" aria-modal="true" aria-label="Vilkår for bruk">
+              <div class="sheet-grab-area" data-sheet-handle><div class="sheet-grabber"></div></div>
+              <div class="sheet-scroll-body">
+                <div class="sheet-header">
+                  <h3>Vilkår for bruk</h3>
+                  <button type="button" class="sheet-close-btn" data-close-sheet aria-label="Lukk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+                <div class="reader-box">
+                  <div>
+                    <h4>1. Formål og formidling</h4>
+                    <p>Vör gjør det enkelt for privatpersoner å filme små og mellomstore håndverkerjobber, motta uforpliktende AI-estimater og innhente tilbud fra kvalifiserte fagfolk i Norge.</p>
+                  </div>
+                  <div>
+                    <h4>2. Veiledende AI-estimater</h4>
+                    <p>Alle pris- og tidsestimater i appen er veiledende og ikke bindende tilbud. Endelig pris og omfang avtales direkte mellom deg og valgt leverandør før arbeidet starter.</p>
+                  </div>
+                  <div>
+                    <h4>3. Avbestilling og ansvar</h4>
+                    <p>Du kan når som helst slette en forespørsel før et tilbud er akseptert uten kostnad.</p>
+                  </div>
+                </div>
+                <button type="button" class="sheet-secondary-btn" data-close-sheet>Lukk</button>
+              </div>
+            </div>
+
+            <!-- Sheet 9: Personvernerklæring -->
+            <div id="sheetPrivacy" class="ios-sheet" role="dialog" aria-modal="true" aria-label="Personvernerklæring">
+              <div class="sheet-grab-area" data-sheet-handle><div class="sheet-grabber"></div></div>
+              <div class="sheet-scroll-body">
+                <div class="sheet-header">
+                  <h3>Personvernerklæring</h3>
+                  <button type="button" class="sheet-close-btn" data-close-sheet aria-label="Lukk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+                <div class="reader-box">
+                  <div>
+                    <h4>Behandling etter GDPR</h4>
+                    <p>Vör behandler dine personopplysninger i samsvar med personvernforordningen (GDPR) og norsk personopplysningslov.</p>
+                  </div>
+                  <div>
+                    <h4>Videoer og kontaktdata</h4>
+                    <p>Opplastede jobbvideoer og estimater forblir private helt til du selv velger å sende forespørselen til lokale leverandører.</p>
+                  </div>
+                  <div>
+                    <h4>Innsyn og permanent sletting</h4>
+                    <p>Du har til enhver tid rett til innsyn, retting og permanent sletting av din konto og tilhørende data direkte under Profil → Slett konto.</p>
+                  </div>
+                </div>
+                <button type="button" class="sheet-secondary-btn" data-close-sheet>Lukk</button>
+              </div>
+            </div>
+
+            <!-- Native Frosted Dark iOS Alert Dialog (Logg ut & 2-stegs Slett konto) -->
+            <div id="iosAlertOverlay" class="ios-alert-overlay" role="alertdialog" aria-modal="true" aria-labelledby="iosAlertTitle" aria-describedby="iosAlertMsg">
+              <div class="ios-alert-dialog">
+                <div class="ios-alert-body">
+                  <span id="iosAlertBadge" class="ios-alert-step-badge">Steg 1 av 2</span>
+                  <h3 id="iosAlertTitle" class="ios-alert-title">Logge ut av Vör?</h3>
+                  <p id="iosAlertMsg" class="ios-alert-msg">Du kan logge inn igjen når som helst med e-posten din.</p>
+                </div>
+                <div class="ios-alert-actions">
+                  <button id="iosAlertCancel" type="button" class="ios-alert-btn">Avbryt</button>
+                  <button id="iosAlertConfirm" type="button" class="ios-alert-btn destructive">Logg ut</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Duplicated iPhone 16 Pro Reference Frame (IMG_4511.PNG Masked Inside) -->
+      <div class="iphone-stage-slot reference-slot">
+        <div class="iphone-chassis">
+          <div class="hw-btn hw-action"></div>
+          <div class="hw-btn hw-vol-up"></div>
+          <div class="hw-btn hw-vol-dn"></div>
+          <div class="hw-btn hw-power"></div>
+
+          <div class="iphone-screen" aria-label="Original skjermbilde IMG_4511">
+            <div class="reference-dynamic-island" aria-hidden="true">
+              <div class="island-lens"></div>
+            </div>
+            <div class="reference-viewport">
+              <img class="reference-screenshot" src="IMG_4511.PNG" alt="Original skjermbilde av Profil (IMG_4511)" />
+            </div>
+            <div class="home-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <div class="studio-bar" aria-label="Visningskontroller">
+      <span>IMG_4511 · Profil</span>
+      <span class="dot"></span>
+      <span>Rediger profil, kontostatus, deling &amp; innstillinger</span>
+      <span class="dot"></span>
+      <button class="theme-toggle" id="themeToggle" type="button">☀︎ Lys</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+         1. APPLE FLUID PHYSICS ENGINE (WWDC 2018: Designing Fluid Interfaces)
+         ===================================================================== */
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const project = (v, d = 0.998) => (v / 1000) * d / (1 - d);
+      const rubberband = (x, dim, c = 0.55) => (x === 0 ? 0 : (x * dim * c) / (dim + c * Math.abs(x)));
+
+      class AppleSpring {
+        constructor(val, { dampingRatio = 1.0, response = 0.36, onUpdate, onRest } = {}) {
+          this.value = val;
+          this.target = val;
+          this.velocity = 0;
+          this.dampingRatio = dampingRatio;
+          this.response = response;
+          this.onUpdate = onUpdate || (() => {});
+          this.onRest = onRest || (() => {});
+          this.rafId = null;
+          this.lastTime = 0;
+        }
+        setImmediate(val) {
+          this.stop();
+          this.value = val;
+          this.target = val;
+          this.velocity = 0;
+          this.onUpdate(val);
+        }
+        animateTo(target, { velocity = null, dampingRatio, response } = {}) {
+          this.target = target;
+          if (velocity !== null) this.velocity = velocity;
+          if (dampingRatio !== undefined) this.dampingRatio = dampingRatio;
+          if (response !== undefined) this.response = response;
+          if (prefersReducedMotion()) {
+            this.setImmediate(target);
+            this.onRest();
+            return;
+          }
+          if (!this.rafId) {
+            this.lastTime = performance.now();
+            this.rafId = requestAnimationFrame(this._step);
+          }
+        }
+        stop() {
+          if (this.rafId) {
+            cancelAnimationFrame(this.rafId);
+            this.rafId = null;
+          }
+        }
+        _step = (now) => {
+          const dt = Math.min((now - this.lastTime) / 1000, 0.032);
+          this.lastTime = now;
+          const omega = (2 * Math.PI) / Math.max(0.08, this.response);
+          let x = this.value - this.target;
+          let v = this.velocity;
+          const h = dt / 2;
+          for (let i = 0; i < 2; i++) {
+            const a = -omega * omega * x - 2 * this.dampingRatio * omega * v;
+            v += a * h;
+            x += v * h;
+          }
+          this.value = this.target + x;
+          this.velocity = v;
+          this.onUpdate(this.value);
+          if (Math.abs(x) < 0.08 && Math.abs(v) < 0.4) {
+            this.value = this.target;
+            this.velocity = 0;
+            this.onUpdate(this.value);
+            this.rafId = null;
+            this.onRest();
+            return;
+          }
+          this.rafId = requestAnimationFrame(this._step);
+        };
+      }
+
+      /* =====================================================================
+         2. INTERRUPTIBLE DRAGGABLE iOS BOTTOM SHEETS
+         ===================================================================== */
+      const appViewport = document.getElementById('appViewport');
+      const sheetBackdrop = document.getElementById('sheetBackdrop');
+      const sheetInstances = new Map();
+      let activeSheet = null;
+
+      class FluidSheet {
+        constructor(el) {
+          this.el = el;
+          this.isOpen = false;
+          this.height = 420;
+          this.dragging = false;
+          this.samples = [];
+          this.spring = new AppleSpring(560, {
+            dampingRatio: 1.0,
+            response: 0.36,
+            onUpdate: (y) => this._apply(y),
+            onRest: () => {
+              if (!this.isOpen) {
+                this.el.style.visibility = 'hidden';
+                if (activeSheet === this) {
+                  activeSheet = null;
+                  sheetBackdrop.classList.remove('active');
+                }
+              }
+            }
+          });
+          this._bindDrag();
+        }
+
+        _apply(y) {
+          this.el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+          const p = Math.max(0, Math.min(1, 1 - y / Math.max(this.height, 260)));
+          sheetBackdrop.style.opacity = p.toFixed(3);
+          if (!prefersReducedMotion()) {
+            const scale = 1 - p * 0.042;
+            appViewport.style.transform = `scale(${scale.toFixed(4)}) translate3d(0, ${(p * 8).toFixed(2)}px, 0)`;
+            appViewport.style.borderRadius = `${(p * 16).toFixed(1)}px`;
+          }
+        }
+
+        open() {
+          if (activeSheet && activeSheet !== this) activeSheet.close();
+          activeSheet = this;
+          this.el.style.visibility = 'visible';
+          this.height = this.el.offsetHeight || 420;
+          if (!this.isOpen && this.spring.value > this.height) {
+            this.spring.setImmediate(this.height + 28);
+          }
+          this.isOpen = true;
+          sheetBackdrop.classList.add('active');
+          this.spring.animateTo(0, { dampingRatio: 0.94, response: 0.36 });
+        }
+
+        close(vy = 0) {
+          this.isOpen = false;
+          this.height = this.el.offsetHeight || 420;
+          this.spring.animateTo(this.height + 40, { velocity: vy, dampingRatio: 1.0, response: 0.32 });
+        }
+
+        _bindDrag() {
+          const handle = this.el.querySelector('[data-sheet-handle]') || this.el;
+          handle.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button, input, textarea')) return;
+            this.spring.stop();
+            this.dragging = true;
+            this.height = this.el.offsetHeight || 420;
+            this.startY = e.clientY;
+            this.startSheetY = this.spring.value;
+            this.samples = [{ y: e.clientY, t: performance.now() }];
+            handle.setPointerCapture(e.pointerId);
+          });
+          handle.addEventListener('pointermove', (e) => {
+            if (!this.dragging) return;
+            let nextY = this.startSheetY + (e.clientY - this.startY);
+            if (nextY < 0) nextY = rubberband(nextY, 200, 0.42);
+            this.spring.value = nextY;
+            this._apply(nextY);
+            const now = performance.now();
+            this.samples.push({ y: e.clientY, t: now });
+            while (this.samples.length > 6 || (this.samples.length > 2 && now - this.samples[0].t > 90)) {
+              this.samples.shift();
+            }
+          });
+          const end = () => {
+            if (!this.dragging) return;
+            this.dragging = false;
+            let vy = 0;
+            if (this.samples.length >= 2) {
+              const dt = (this.samples[this.samples.length - 1].t - this.samples[0].t) / 1000;
+              if (dt > 0.002) vy = (this.samples[this.samples.length - 1].y - this.samples[0].y) / dt;
+            }
+            if (this.spring.value + project(vy, 0.992) > this.height * 0.36) {
+              this.close(vy);
+            } else {
+              this.isOpen = true;
+              this.spring.animateTo(0, { velocity: vy, dampingRatio: 0.84, response: 0.34 });
+            }
+          };
+          handle.addEventListener('pointerup', end);
+          handle.addEventListener('pointercancel', end);
+          this.el.querySelectorAll('[data-close-sheet]').forEach((b) => b.addEventListener('click', () => this.close()));
+        }
+      }
+
+      document.querySelectorAll('.ios-sheet').forEach((el) => {
+        sheetInstances.set(el.id, new FluidSheet(el));
+      });
+
+      function openSheet(id) {
+        const inst = sheetInstances.get(id);
+        if (inst) inst.open();
+      }
+      function closeActiveSheet() {
+        if (activeSheet) activeSheet.close();
+      }
+      sheetBackdrop.addEventListener('click', closeActiveSheet);
+
+      /* =====================================================================
+         3. STATE, TOAST, CLIPBOARD & NATIVE iOS ALERT DIALOG
+         ===================================================================== */
+      const state = {
+        higMode: false,
+        activePin: '1',
+        feedbackStars: 5,
+        pendingAlertAction: null,
+        profile: {
+          name: 'Vör teknisk testkunde 8.10.',
+          email: 'rudicarl+fred-kunde-1791448949834@gmail.com',
+          phone: '',
+          location: 'Rud'
+        }
+      };
+
+      const iosToast = document.getElementById('iosToast');
+      const iosToastText = document.getElementById('iosToastText');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        iosToastText.textContent = msg;
+        iosToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => iosToast.classList.remove('show'), 2500);
+      }
+
+      function copyTextSafe(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+          return;
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (err) {}
+      }
+
+      const iosAlertOverlay = document.getElementById('iosAlertOverlay');
+      const iosAlertBadge = document.getElementById('iosAlertBadge');
+      const iosAlertTitle = document.getElementById('iosAlertTitle');
+      const iosAlertMsg = document.getElementById('iosAlertMsg');
+      const iosAlertCancel = document.getElementById('iosAlertCancel');
+      const iosAlertConfirm = document.getElementById('iosAlertConfirm');
+
+      function openNativeAlert({ title, message, confirmLabel, stepBadge, onConfirm }) {
+        closeActiveSheet();
+        if (stepBadge) {
+          iosAlertBadge.textContent = stepBadge;
+          iosAlertBadge.classList.add('show');
+        } else {
+          iosAlertBadge.classList.remove('show');
+        }
+        iosAlertTitle.textContent = title;
+        iosAlertMsg.textContent = message;
+        iosAlertConfirm.textContent = confirmLabel;
+        state.pendingAlertAction = onConfirm;
+        iosAlertOverlay.classList.add('open');
+      }
+
+      function closeNativeAlert() {
+        iosAlertOverlay.classList.remove('open');
+        state.pendingAlertAction = null;
+      }
+
+      iosAlertCancel.addEventListener('click', closeNativeAlert);
+      iosAlertOverlay.addEventListener('click', (e) => {
+        if (e.target === iosAlertOverlay) closeNativeAlert();
+      });
+      iosAlertConfirm.addEventListener('click', () => {
+        const fn = state.pendingAlertAction;
+        closeNativeAlert();
+        if (typeof fn === 'function') fn();
+      });
+
+      /* =====================================================================
+         4. PROFILE RENDERING & INTERACTIONS
+         ===================================================================== */
+      const mainScroll = document.getElementById('mainScroll');
+      const navBar = document.getElementById('navBar');
+      const profileNameDisplay = document.getElementById('profileNameDisplay');
+      const profileEmailDisplay = document.getElementById('profileEmailDisplay');
+      const profileLocDisplay = document.getElementById('profileLocDisplay');
+      const profilePhoneDisplay = document.getElementById('profilePhoneDisplay');
+      const stripPhoneBtn = document.getElementById('stripPhoneBtn');
+
+      mainScroll.addEventListener('scroll', () => {
+        const scrolled = mainScroll.scrollTop > 36;
+        navBar.classList.toggle('scrolled', scrolled);
+        navBar.setAttribute('aria-hidden', String(!scrolled));
+      }, { passive: true });
+
+      function renderProfileSummary() {
+        profileNameDisplay.textContent = state.profile.name || 'Vör-bruker';
+        profileEmailDisplay.textContent = state.profile.email || 'Ingen e-post';
+        profileLocDisplay.textContent = state.profile.location || 'Ikke angitt';
+        const cleanPhone = state.profile.phone.trim();
+        if (cleanPhone) {
+          profilePhoneDisplay.textContent = cleanPhone;
+          stripPhoneBtn.classList.remove('action-lavender');
+        } else {
+          profilePhoneDisplay.textContent = 'Legg til tlf.';
+          stripPhoneBtn.classList.add('action-lavender');
+        }
+      }
+
+      function openEditProfileSheet(focusFieldId) {
+        document.getElementById('inputName').value = state.profile.name;
+        document.getElementById('inputEmail').value = state.profile.email;
+        document.getElementById('inputPhone').value = state.profile.phone;
+        document.getElementById('inputLocation').value = state.profile.location;
+        openSheet('sheetEditProfile');
+        if (focusFieldId) {
+          setTimeout(() => {
+            const field = document.getElementById(focusFieldId);
+            if (field) field.focus();
+          }, 320);
+        }
+      }
+
+      document.getElementById('editTopBtn').addEventListener('click', () => openEditProfileSheet());
+      document.getElementById('editStickyBtn').addEventListener('click', () => openEditProfileSheet());
+      document.getElementById('profileAvatarBtn').addEventListener('click', () => openEditProfileSheet('inputName'));
+      document.getElementById('stripLocBtn').addEventListener('click', () => openEditProfileSheet('inputLocation'));
+      stripPhoneBtn.addEventListener('click', () => openEditProfileSheet('inputPhone'));
+      document.getElementById('stripStatusBtn').addEventListener('click', () => openSheet('sheetAccountStatus'));
+      document.getElementById('ratingBtn').addEventListener('click', () => showToast('★ 5.0 basert på fullførte oppdrag'));
+
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        copyTextSafe(state.profile.email);
+        showToast('E-post kopiert til utklippstavlen');
+      });
+
+      document.getElementById('saveProfileBtn').addEventListener('click', () => {
+        state.profile.name = document.getElementById('inputName').value.trim() || state.profile.name;
+        state.profile.email = document.getElementById('inputEmail').value.trim() || state.profile.email;
+        state.profile.phone = document.getElementById('inputPhone').value.trim();
+        state.profile.location = document.getElementById('inputLocation').value.trim() || 'Rud';
+        renderProfileSummary();
+        closeActiveSheet();
+        showToast('Profil oppdatert');
+      });
+
+      /* Inset Grouped Menu Items (All items from IMG_4511 + IMG_4512 preserved!) */
+      document.getElementById('rowTildeltMeg').addEventListener('click', () => openSheet('sheetAssigned'));
+      document.getElementById('rowSeStatus').addEventListener('click', () => openSheet('sheetAccountStatus'));
+      document.getElementById('rowChangePassword').addEventListener('click', () => {
+        document.getElementById('pwCurrent').value = '';
+        document.getElementById('pwNew').value = '';
+        document.getElementById('pwConfirm').value = '';
+        document.getElementById('pwErrorMsg').style.display = 'none';
+        openSheet('sheetPassword');
+      });
+
+      const shareSheetTitle = document.getElementById('shareSheetTitle');
+      const shareOptProfile = document.getElementById('shareOptProfile');
+      const shareOptFriend = document.getElementById('shareOptFriend');
+
+      document.getElementById('rowShareProfile').addEventListener('click', () => {
+        shareSheetTitle.textContent = 'Del profil';
+        shareOptProfile.classList.add('highlighted');
+        shareOptFriend.classList.remove('highlighted');
+        openSheet('sheetShare');
+      });
+      document.getElementById('rowShareVor').addEventListener('click', () => {
+        shareSheetTitle.textContent = 'Del Vör med en venn';
+        shareOptFriend.classList.add('highlighted');
+        shareOptProfile.classList.remove('highlighted');
+        openSheet('sheetShare');
+      });
+
+      document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          copyTextSafe(btn.dataset.copyText);
+          closeActiveSheet();
+          showToast(btn.dataset.copyMsg || 'Kopiert til utklippstavlen');
+        });
+      });
+
+      document.getElementById('rowHelp').addEventListener('click', () => openSheet('sheetHelp'));
+      document.getElementById('rowFeedback').addEventListener('click', () => {
+        document.getElementById('feedbackInput').value = '';
+        openSheet('sheetFeedback');
+      });
+      document.getElementById('rowTerms').addEventListener('click', () => openSheet('sheetTerms'));
+      document.getElementById('rowPrivacy').addEventListener('click', () => openSheet('sheetPrivacy'));
+
+      /* Password Validation */
+      document.getElementById('savePasswordBtn').addEventListener('click', () => {
+        const cur = document.getElementById('pwCurrent').value;
+        const nw = document.getElementById('pwNew').value;
+        const cf = document.getElementById('pwConfirm').value;
+        const errEl = document.getElementById('pwErrorMsg');
+        if (!cur || !nw || !cf) {
+          errEl.textContent = 'Vennligst fyll ut alle passordfeltene.';
+          errEl.style.display = 'block';
+          return;
+        }
+        if (nw.length < 8) {
+          errEl.textContent = 'Nytt passord må inneholde minst 8 tegn.';
+          errEl.style.display = 'block';
+          return;
+        }
+        if (nw !== cf) {
+          errEl.textContent = 'De nye passordene samsvarer ikke.';
+          errEl.style.display = 'block';
+          return;
+        }
+        errEl.style.display = 'none';
+        closeActiveSheet();
+        showToast('Passordet ditt er oppdatert');
+      });
+
+      /* Feedback Rating */
+      document.querySelectorAll('.star-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.dataset.star);
+          state.feedbackStars = val;
+          document.querySelectorAll('.star-btn').forEach((b) => {
+            b.classList.toggle('lit', Number(b.dataset.star) <= val);
+          });
+        });
+      });
+      document.getElementById('sendFeedbackBtn').addEventListener('click', () => {
+        closeActiveSheet();
+        showToast(`Takk for tilbakemeldingen (${state.feedbackStars}/5 ★)!`);
+      });
+
+      /* Logg ut & Strict 2-Step Slett konto */
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        openNativeAlert({
+          title: 'Logge ut av Vör?',
+          message: 'Du vil bli logget ut av kontoen på denne enheten og kan logge inn igjen når som helst.',
+          confirmLabel: 'Logg ut',
+          onConfirm: () => showToast('Du er nå logget ut (demo-modus)')
+        });
+      });
+
+      document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+        openNativeAlert({
+          stepBadge: 'Steg 1 av 2',
+          title: 'Slette kontoen din?',
+          message: 'Hvis du fortsetter, slettes profilen din, alle jobber og lagrede estimater permanent. Denne handlingen kan ikke angres.',
+          confirmLabel: 'Fortsett',
+          onConfirm: () => {
+            setTimeout(() => {
+              openNativeAlert({
+                stepBadge: 'Steg 2 av 2',
+                title: 'Endelig bekreftelse',
+                message: 'Er du helt sikker på at du vil slette Vör-kontoen og all tilknyttet historikk for godt?',
+                confirmLabel: 'Slett permanent',
+                onConfirm: () => showToast('Kontosletting simulert (beskyttet i prototype)')
+              });
+            }, 220);
+          }
+        });
+      });
+
+      /* Bottom Tab Bar Feedback */
+      document.querySelectorAll('.tab-item').forEach((tab) => {
+        if (tab.tagName === 'A') return;
+        tab.addEventListener('click', () => {
+          const name = tab.dataset.tab;
+          if (name === 'Profil') {
+            mainScroll.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            showToast(`Bytter til ${name}`);
+          }
+        });
+      });
+
+      /* =====================================================================
+         5. HIG CALLOUTS INSPECTOR MODE
+         ===================================================================== */
+      const HIG_CALLOUTS = [
+        {
+          id: '1',
+          targetId: 'higTarget1',
+          title: 'Eliminert skjult popup-meny (IMG_4512)',
+          ref: 'HIG · Navigation Bars & Discoverability',
+          issue: 'Før: Kryptisk glidebryter-ikon øverst til høyre som åpnet en sort boks med 7 skjulte valg over toppknappen.',
+          fix: 'Nå: Tydelig iOS «Rediger»-tekstknapp i VÖR-lavendel øverst til høyre, mens alle undermenyvalg er foldet ut i synlige grupper.'
+        },
+        {
+          id: '2',
+          targetId: 'higTarget2',
+          title: 'Apple-ID-inspirert profilkort',
+          ref: 'HIG · Layout, Truncation & Account Headers',
+          issue: 'Før: Lang e-post fløt utenfor pillekanten og skjermkanten, mens status lå skjult i toppmenyen.',
+          fix: 'Nå: Ett kompakt #1C1B24-kort som samler ekte profilbilde, navn, ★ 5.0, trygt avkortet e-post (trykk for kopi), sted, tlf. og grønn «Aktiv»-status.'
+        },
+        {
+          id: '3',
+          targetId: 'higTarget3',
+          title: 'Handlingsbart telefonfelt',
+          ref: 'HIG · Clarity & Actionable Empty States',
+          issue: 'Før: En stor, tom pilleknapp med bare en bindestrek («-») for manglende telefonnummer.',
+          fix: 'Nå: Tydelig lavendel oppfordring «Legg til tlf.» som åpner Rediger profil direkte med fokus på telefonnummer.'
+        },
+        {
+          id: '4',
+          targetId: 'higTarget4',
+          title: 'Tydelig skille på deling og hjelp',
+          ref: 'HIG · Clarity, Labeling & Native Share Sheets',
+          issue: 'Før: «Del ›» og «Del Vör med en venn» lå som uforklarte duplikatpiller uten beskrivelse.',
+          fix: 'Nå: Begge valg er bevart med klare undertitler («Del profil» og «Del Vör med en venn») og åpner et autentisk iOS Share Sheet.'
+        },
+        {
+          id: '5',
+          targetId: 'higTarget5',
+          title: 'Semantiske Inset Grouped-lister',
+          ref: 'HIG · Inset Grouped Lists & SF Icons',
+          issue: 'Før: 14 flate pilleknapper og skjulte popup-valg uten gruppering eller visuelt anker.',
+          fix: 'Nå: Reorganisert i logiske seksjoner (KONTO OG OPPDRAG, DELING OG HJELP, JURIDISK) med 28×28pt SF-ikonmerker og hairline-skiller.'
+        },
+        {
+          id: '6',
+          targetId: 'higTarget6',
+          title: 'Trygg separasjon av destruktive valg',
+          ref: 'HIG · Destructive Actions & Confirmation Alerts',
+          issue: 'Før: «Slett konto» og «Logg ut» sto rett ved siden av juridiske lenker i samme svarte popup.',
+          fix: 'Nå: «Logg ut» i eget kort og rød «Slett konto» tydelig skilt ut under med forklarende tekst og 2-stegs iOS-bekreftelsesdialog.'
+        }
+      ];
+
+      const modeInteractiveBtn = document.getElementById('modeInteractiveBtn');
+      const modeCalloutsBtn = document.getElementById('modeCalloutsBtn');
+      const closeCalloutsBtn = document.getElementById('closeCalloutsBtn');
+      const inspectorList = document.getElementById('inspectorList');
+
+      function renderInspector() {
+        inspectorList.innerHTML = HIG_CALLOUTS.map((c) => `
+          <button type="button" class="callout-card ${state.activePin === c.id ? 'active' : ''}" data-callout-id="${c.id}">
+            <div class="callout-card-row">
+              <span class="callout-badge">${c.id}</span>
+              <div style="flex:1; min-width:0;">
+                <div class="callout-title">${c.title}</div>
+                <div class="callout-ref">${c.ref}</div>
+                <div class="callout-issue"><strong>${c.issue}</strong><br>${c.fix}</div>
+              </div>
+            </div>
+          </button>
+        `).join('');
+
+        inspectorList.querySelectorAll('.callout-card').forEach((card) => {
+          card.addEventListener('click', () => selectPin(card.dataset.calloutId, true));
+        });
+      }
+
+      function selectPin(pinId, shouldScroll) {
+        state.activePin = pinId;
+        document.querySelectorAll('.hig-ring').forEach((el) => el.classList.remove('hig-ring'));
+        document.querySelectorAll('.hig-pin').forEach((p) => {
+          const isMatch = p.dataset.pin === pinId;
+          p.classList.toggle('selected', isMatch);
+          p.classList.toggle('dimmed', !isMatch);
+        });
+        inspectorList.querySelectorAll('.callout-card').forEach((card) => {
+          card.classList.toggle('active', card.dataset.calloutId === pinId);
+        });
+        const item = HIG_CALLOUTS.find((c) => c.id === pinId);
+        if (item) {
+          const target = document.getElementById(item.targetId);
+          if (target) {
+            target.classList.add('hig-ring');
+            if (shouldScroll) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+
+      function setHigMode(enabled) {
+        state.higMode = enabled;
+        document.body.classList.toggle('hig-mode', enabled);
+        modeInteractiveBtn.classList.toggle('active', !enabled);
+        modeInteractiveBtn.setAttribute('aria-selected', String(!enabled));
+        modeCalloutsBtn.classList.toggle('active', enabled);
+        modeCalloutsBtn.setAttribute('aria-selected', String(enabled));
+        if (enabled) {
+          renderInspector();
+          selectPin(state.activePin, false);
+        } else {
+          document.querySelectorAll('.hig-ring').forEach((el) => el.classList.remove('hig-ring'));
+        }
+      }
+
+      modeInteractiveBtn.addEventListener('click', () => setHigMode(false));
+      modeCalloutsBtn.addEventListener('click', () => setHigMode(true));
+      closeCalloutsBtn.addEventListener('click', () => setHigMode(false));
+
+      document.querySelectorAll('.hig-pin').forEach((pin) => {
+        pin.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectPin(pin.dataset.pin, false);
+        });
+      });
+
+      const themeToggle = document.getElementById('themeToggle');
+      themeToggle.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        themeToggle.textContent = next === 'dark' ? '☀︎ Lys' : '☾ Mørk';
+      });
+
+      renderProfileSummary();
+    })();
+  </script>
+</body>
+</html>
